@@ -24,7 +24,8 @@ const checks=[
       // 요청 처리 순서가 바뀌거나 응답만 사라져도 중복 승인되지 않는지 연습용 창까지 검사한다.
       'check-review-races','check-user-test',
       // 작성자와 다른 회원의 창을 분리해 승인 전부터 등록·공개 철회까지 확인한다.
-      'check-registration',
+      // 처음 가입한 회원의 한 건과 두 병원의 후기를 함께 읽는 경우를 모두 확인한다.
+      'check-registration','check-compare-reviews',
       // 고친 금액·결제 월을 검수자가 다시 확인해야만 승인 요청이 전달되는지 검사한다.
       'check-review-difference',
       // 화면을 가렸다가 돌아온 회원과 오래된 목록을 보고 있던 검수자도 같은 결과를 보는지 확인한다.

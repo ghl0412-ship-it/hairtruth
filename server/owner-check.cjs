@@ -2,9 +2,43 @@
 // 운영자 연습 전용이다. 외부로 통신하지 않는 기존 회원·검수자 창에 안내 탭 하나를 더한다.
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {practice}=require('./user-test.cjs');
-const {releaseSettings,readiness}=require('./prepare-release.cjs');
+const {releaseSettings,readiness,memberPage}=require('./prepare-release.cjs');
+const {renderComparison}=require('./care-comparison.mjs');
 const {documents}=require('./member-notices.cjs');
 const start='https://hairtruth.invalid/owner/index.html';
+const compare=new URL('compare.html',start).href;
+
+// 회원용 화면에서 꾸밈만 가져온다. 가입·사진·신고·서버 연결 코드는 넣지 않는다.
+function exampleHTML(){
+  const css=memberPage('a'.repeat(20),14,'individual').match(/<style>[\s\S]*?<\/style>/)[0];
+  return `<!doctype html><html lang="ko" class="service branded"><head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>헤어트루스 · 병원 후기 비교 예시</title>${css}
+    <style>
+      /* 긴 목록을 보다가도 안내 탭으로 돌아갈 수 있도록 위에 고정한다. */
+      main>a:first-child{display:block;position:sticky;top:0;z-index:3;background:var(--ink);color:var(--cream);padding:11px 5%;font-size:.9rem}
+      .branded #member #comparison .cp-result,.branded #member #comparison .cp-picker{scroll-margin-top:56px}
+      /* 병원이 세 곳뿐인 예시에서는 이동 버튼을 고정하지 않아 첫 병원 이름을 가리지 않는다. */
+      .branded #member #comparison .cp-jump{position:static}
+    </style></head><body><main><section id="member" data-panel="comparison">
+      <section class="sheet" id="comparison"></section></section></main></body></html>`;
+}
+
+// 신고용 번호가 없는 예시를 메모리에서만 읽는다. 연습 계정이나 접수 목록은 그대로 둔다.
+function showExamples(renderComparison){
+  const entry=(total,reviewText)=>({month:'2026-01',visitType:'consult',total,reviewText,costs:{}});
+  const rows=[
+    {id:1,name:'가상 A의원',address:'예시동 1길',entries:[entry(10000,'진료 전에 비용을 알려주셨어요.')]},
+    {id:2,name:'가상 B의원',address:'예시동 2길',entries:[entry(15000,'결제할 때 처방 비용을 설명해 주셨어요.')]},
+    {id:3,name:'가상 C의원',address:'예시동 3길',entries:[entry(12000,'접수할 때 대기 시간을 알려주셨어요.')]}
+  ];
+  // 첫 병원은 자동으로 선택된다. 두 번째도 미리 골라 바로 비교하고, 세 번째로 바꿔 볼 수 있다.
+  const panel=document.getElementById('comparison');
+  renderComparison(panel,rows,[]);
+  panel.querySelector('[data-compare-id="2"]').click();
+  // 작은 화면에서는 비교 결과까지 내려가되 버튼을 대신 누르거나 키보드 초점을 옮기지 않는다.
+  if(matchMedia('(max-width:900px)').matches)panel.querySelector('.cp-result').scrollIntoView({block:'start'});
+}
 
 // 미확인 항목의 정확한 이름은 실제 준비 검사에서 받는다. 설명은 쉬운 말로 덧붙인다.
 function explain(label){
@@ -25,6 +59,7 @@ async function addGuide(test){
   // 검토안은 이 탭의 메모리에서만 제공한다. 회원과 검수자 연습에는 기존 가상 담당자가 유지된다.
   const local=new Map([
     [start,fs.readFileSync(path.join(__dirname,'owner-check.html'),'utf8')],
+    [compare,exampleHTML()],
     [new URL('terms.html',start).href,docs[0]],[new URL('privacy.html',start).href,docs[1]]
   ]);
   await page.route('**/*',route=>{
@@ -76,9 +111,16 @@ async function addGuide(test){
       }
     },{once:true});
   },{start,checks:missing.map(label=>[label,explain(label)])});
+  // 이 탭의 비교 예시에만 회원 화면과 같은 함수를 연결한다. 외부 스크립트와 통신 차단은 계속 유지한다.
+  await page.addInitScript({content:`if(window===top&&location.href===${JSON.stringify(compare)}){
+    addEventListener('DOMContentLoaded',()=>{(${showExamples})(${renderComparison})},{once:true});
+  }`});
   await page.goto(start);
   await page.waitForSelector('#count:not(:empty)');
   await page.bringToFront();
+  // 창을 만든 것만으로 준비 완료라고 하지 않는다. 안내 탭에 비교 버튼이 보이는지도 확인한다.
+  await page.waitForFunction(()=>document.visibilityState==='visible'&&
+    document.querySelector('a[href="compare.html"]')?.getBoundingClientRect().height>0);
   return {page,missing};
 }
 
@@ -91,10 +133,39 @@ async function main(){
       // 실제 연락처와 비밀번호는 출력하지 않고 화면 배치, 문서 종류, 탭 이동만 확인한다.
       await page.click('summary');
       assert.deepEqual(await page.locator('dt').allTextContents(),missing);
+      // 예시에서 나가는 요청은 현재 탭의 페이지 이동 한 건뿐이어야 한다.
+      const traffic=[];
+      const record=request=>traffic.push([request.method(),request.url()]);
       for(const width of [320,390,1366]){
         await page.setViewportSize({width,height:800});
         assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+        const tabs=page.context().pages().length;
+        traffic.length=0;
+        page.on('request',record);
+        await page.click('a[href="compare.html"]');
+        await page.waitForSelector('.cp-pair .reviewCopy');
+        assert.equal(page.url(),compare);
+        const visible=await page.locator('.cp-pair .reviewCopy').evaluateAll(items=>items.every(item=>{
+          const rect=item.getBoundingClientRect();
+          return rect.top>0&&rect.bottom<=innerHeight;
+        }));
+        assert.ok(visible,'첫 화면에서 두 후기 모두 읽을 수 있어야 해요.');
+        assert.deepEqual(await page.locator('.cp-entry strong').allTextContents(),['10,000원','15,000원']);
+        assert.equal(await page.locator('form,img,canvas,input[type=file],.reportButton,#catalogRefresh').count(),0);
+        assert.equal(await page.evaluate(()=>window.openPractice('member')),false);
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+        // 비교할 병원을 바꿔도 다른 화면에 저장되지 않는다.
+        await page.click('[data-compare-id="1"]');
+        await page.click('[data-compare-id="3"]');
+        assert.deepEqual(await page.locator('.cp-entry strong').allTextContents(),['15,000원','12,000원']);
+        page.off('request',record);
+        assert.deepEqual(traffic,[['GET',compare]]);
+        assert.equal(page.context().pages().length,tabs);
+        await page.click('main a:first-child');
+        await page.waitForSelector('#count:not(:empty)');
+        assert.equal(page.url(),start);
       }
+      console.log('PASS 가입 없이 두 병원 비교, 병원 교체, 같은 탭 복귀, 외부 요청·신고·사진 없음');
       for(const name of ['terms','privacy']){
         await page.click('footer a[href="'+name+'.html"]');
         await page.waitForSelector('main[data-notice]');

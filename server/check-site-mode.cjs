@@ -26,13 +26,16 @@ for(const page of ['index','hospitals','reviews','ranking','price','qa','guide']
 }
 // 단순히 가입창만 여는 잘못된 연결도 잡도록 각 버튼의 도착 메뉴까지 대조한다.
 for(const [name,links] of Object.entries({
-  index:['receipt'],reviews:['receipt','records','reviews'],price:['reviews'],ranking:['reviews'],qa:['receipt']
+  index:['receipt','reviews'],reviews:['receipt','records','reviews'],price:['reviews'],ranking:['reviews'],qa:['receipt']
 })){
   const main=target(name).match(/<main\b[\s\S]*?<\/main>/)[0];
   assert.deepEqual([...main.matchAll(/href="\/account\.html([^"]*)"/g)].map(m=>m[1]),links.map(id=>'#'+id));
   assert.ok(target(name).includes('id="homeSignup" href="/account.html"'));
 }
 assert.match(target('reviews'),/내 접수 내역을 삭제하면/);
+// 후기를 읽을 때는 처음부터 비교로 이동한다. 접수 방법 안내는 필요할 때만 펼친다.
+assert.match(target('index'),/href="\/account.html#reviews">병원별 후기 비교/);
+assert.match(target('reviews'),/class="actions receipt-links"[\s\S]*?<details class="review-guide"><summary>접수부터 공개까지/);
 // 승인 한 건으로도 개별 후기와 금액이 표시되는 설정인지 안내문에서 확인한다.
 assert.match(target('reviews'),/후기와 비용 공개에 각각 동의하고 검수자가 승인하면 첫 사례부터 병원명, 결제 월, 결제 구분, 금액과 제출한 후기/);
 assert.match(target('reviews'),/문장을 선택하거나 후기를 직접 쓸 수 있어요\(최대 300자\)/);
@@ -42,13 +45,18 @@ for(const mode of ['private','grouped']){
   const reviews=pages.get('reviews.html').body;
   assert.doesNotMatch(reviews,/후기를 직접|최대 300자|첫 사례부터|승인된 후기 보기/);
   if(mode==='private'){
+    assert.doesNotMatch(pages.get('index.html').body,/account\.html#reviews/);
     assert.match(reviews,/접수부터 검수까지/);
     for(const name of ['reviews','ranking','price']){
       const html=pages.get(name+'.html').body;
       assert.doesNotMatch(html,/account\.html#reviews/);
       assert.match(html,/account\.html#records/);
     }
-  }else assert.match(reviews,/href="\/account.html#reviews">병원별 통계 보기/);
+  }else{
+    // 통계 방식에서는 전체 후기 대신 병원별 통계만 볼 수 있다.
+    assert.match(reviews,/href="\/account.html#reviews">병원별 통계 보기/);
+    assert.match(pages.get('index.html').body,/href="\/account.html#reviews">병원별 통계 보기/);
+  }
 }
 assert.match(target('ranking'),/순위를 매기지 않습니다/);
 assert.match(target('hospitals'),/지도에서 검색/);

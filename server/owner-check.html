@@ -26,6 +26,10 @@ h2{font-size:20px;margin:0 0 5px;line-height:1.5}
 li p{font-size:15px}
 button,summary{cursor:pointer;font:inherit;color:var(--teal);font-weight:600;min-height:46px}
 button{background:transparent;border:1px solid var(--teal);border-radius:6px;padding:10px 14px}
+.preview{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.preview a{border-radius:6px;background:var(--ink);padding:10px 16px;color:var(--paper);font-weight:600;text-decoration:none}
+.preview a:hover{background:var(--teal)}
+.preview small{color:#52504b}
 li:first-child button{background:var(--accent);color:var(--paper);border-color:var(--accent)}
 button:hover,li:first-child button:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:4px}
@@ -52,11 +56,13 @@ a{color:var(--teal);padding:9px 0;text-underline-offset:4px}
 <main>
   <h1>후기 한 건을 직접 등록해 보세요</h1>
   <p>연습 계정과 가상 영수증만 사용하세요. 처음에는 검수 대기가 0건이에요.</p>
+  <!-- 가입 없이도 현재 안내 탭에서 두 병원의 후기부터 볼 수 있다. -->
+  <div class="preview"><a href="compare.html">두 병원 후기 비교하기 →</a><small>가입 없이 보는 가상 예시</small></div>
   <!-- 버튼은 연습 탭으로 이동만 한다. 실제 계정이나 승인 상태는 바꾸지 않는다. -->
   <ol>
     <li><span>01</span><div><h2>회원가입부터 검수 요청까지</h2>
       <p>회원가입 → 연습 계정 채우기 → 만 19세 이상을 선택하세요. 가입 후 가상 영수증을 불러와 병원을 고르고 후기를 써 보세요.</p>
-      <p><b>비공개로 접수</b>한 뒤 내역에서 후기와 비용 공개에 동의하고 <b>검수 요청</b>을 누르세요.</p>
+      <p><b>비공개 접수 후 후기 확인</b>을 눌러 글을 확인하고, 두 항목에 동의한 뒤 <b>검수 요청</b>을 누르세요.</p>
     </div><button data-go="member">회원 화면 열기 →</button></li>
     <li><span>02</span><div><h2>영수증과 후기 대조</h2>
       <p>검수 대기에서 새로고침을 누르고 사진을 여세요. 병원과 후기, <b>2026년 1월 · 10,000원</b>이 맞는지 확인하세요.</p>

@@ -963,7 +963,8 @@ function receipt(r){
   if((r.choice||r.reviewText)&&!(r.state==='private'&&r.hasPhoto))row.append(node('p',reviewContent(r),'reviewCopy'));
   if(r.reason)row.append(node('p','반려 사유 · '+reasons[r.reason-1]));
   if(r.hasPhoto){
-    row.append(node('small','사진 열람 기한 · '+date(r.expires)+'까지 (한국 시간)'));
+    // 짧은 화면에서도 사진을 언제까지 볼 수 있는지 한 줄로 읽게 한다.
+    row.append(node('small',memberPanels?'사진 만료 · '+date(r.expires)+' (한국 시간)':'사진 열람 기한 · '+date(r.expires)+'까지 (한국 시간)'));
     button(row,'사진 보기','showPhoto action',()=>run(async call=>{
       closePhoto();
       const epoch=photoEpoch;
@@ -1006,7 +1007,7 @@ function receipt(r){
     const hospital=node('select','','correctClinic');
     const fields=node('div','','reviewFields');
     if(serviceMode){
-      const title=node('label','병원 확인·수정');
+      const title=node('label',memberPanels?'병원 변경':'병원 확인·수정');
       for(const [id,clinic] of clinicMap)hospital.add(new Option(clinic.name,String(id)));
       hospital.value=String(r.clinic);
       hospital.onchange=()=>{share.checked=priceConsent.checked=false};
@@ -1352,7 +1353,8 @@ $('upload').onsubmit=e=>{
     // 영수증 번호가 발급된 뒤에만 해당 내역에 글을 옮긴다. 동의 전에는 본문을 전송하지 않는다.
     if(draft)reviewWriter.remember(saved.id,draft,clinic);
     $('historyFilter').value='all';
-    const note=draft?'영수증을 저장했어요. 후기를 확인한 뒤 검수를 요청해 주세요.':'비공개로 접수했어요. 내역에서 후기를 작성할 수 있어요.';
+    // 사진만 접수한 사람에게는 공개나 검수 요청을 요구하지 않는다.
+    const note=draft?'사진을 저장했어요. 이제 후기를 확인해 주세요.':'비공개로 접수했어요. 사진 만료 전까지 후기를 쓸 수 있어요.';
     if(!await refreshSaved(call,note,'영수증을 비공개로 접수했어요.'))return;
     if(draft)reviewWriter.expand(saved.id);
     if(!memberPanels)$('items').scrollIntoView({block:'nearest'});

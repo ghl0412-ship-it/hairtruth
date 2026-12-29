@@ -25,7 +25,14 @@ const entry=new Map([
 ]).get(location.hash);
 if(entry){
   memberDestination=entry[0];
-  const lead=node('p',entry[1]+' 화면으로 이어집니다.','entryGoal');
+  // 회원가입과 로그인 모두 처음 선택한 메뉴로 이동한다. 긴 안내 대신 도착지만 한 줄로 알려 준다.
+  const lead=node('p','','entryGoal');
+  const updateGoal=()=>{
+    lead.hidden=mode==='reset';
+    lead.textContent=(mode==='signup'?'가입 후 ':'로그인 후 ')+entry[1];
+  };
+  new MutationObserver(updateGoal).observe($('login'),{attributes:true,attributeFilter:['aria-pressed']});
+  updateGoal();
   $('guest').prepend(lead);
 }
 

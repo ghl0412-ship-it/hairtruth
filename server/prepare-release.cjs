@@ -144,7 +144,13 @@ function memberPage(project,age,visibility='private'){
     // 제안 문구와 화면에 표시되는 공개 범위, 서버로 보내는 동의가 서로 다르면 안 된다.
     .replace('검수에 동의한 뒤 승인되면 병원명, 결제 월, 비용 내역과 후기 문장이 이 PC의 다른 회원에게 표시돼요.',policy.notice)
     // 세부 안내를 열지 않아도 전송 직전에 누가 사진을 볼 수 있는지 확인하게 한다.
-    .replace('<!--PHOTO_AUDIENCE-->','<p class="photoAudience">검수를 요청하지 않으면 본인만 볼 수 있어요. 요청하면 담당 검수자도 확인합니다. 가린 사진으로도 진료 사실을 짐작할 수 있습니다.</p><small>만 14~18세는 접수와 공개 범위를 법정대리인과 확인하세요.</small>')
+    .replace('<!--PHOTO_AUDIENCE-->','<p class="photoAudience">검수를 요청하지 않으면 본인만 볼 수 있어요. 요청하면 검수자도 사진을 봐요.</p><small>만 14~18세는 접수·공개 전에 법정대리인과 확인하세요.</small>')
+    // 사진과 건강정보를 별도로 동의받고, 지우는 시점과 거부 시 영향은 접수 전에 바로 보여 준다.
+    .replace('영수증 사진의 비공개 저장에 동의합니다.','사진 비공개 저장 동의')
+    .replace('확인을 위해 가린 사진을 ','가린 사진만 ')
+    .replace('건강정보 이용에 동의합니다.','건강정보 이용 동의')
+    .replace('진료·조제 여부와 날짜, 비용을 자동 판독과 검수에 사용합니다.','진료·조제 여부와 날짜·비용을 자동 판독하고 검수해요.')
+    .replace('두 동의 중 하나라도 거부하면','가린 사진으로도 진료 사실을 짐작할 수 있습니다. 두 동의 중 하나라도 거부하면')
     .replace('승인된 후기 문장을 해당 병원과 함께 이 PC의 회원들에게 표시하는 데 동의합니다.',policy.text)
     .replace('관리자가 확인·수정한 병원, 결제 월, 항목별 금액과 총액을 이 PC의 회원에게 표시하고 비용 비교에 사용하는 데 동의합니다.',policy.costs)
     .replace('priceConsent:true,clinic:',"priceConsent:true,visibility:'"+visibility+"',clinic:")

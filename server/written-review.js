@@ -59,14 +59,14 @@ reviewWriter=(()=>{
     const input=node('textarea','','reviewText');
     input.id=id;
     label.htmlFor=id;
-    input.rows=3;
+    input.rows=2;
     // 이모지도 서버와 똑같이 한 글자로 센다. 붙여 넣은 문장이 잘리면 사용자가 모르므로 넘친 경우 안내한다.
     input.maxLength=600;
     input.autocomplete='off';
-    input.placeholder='대기 시간이나 진료비 안내가 어땠는지 적어 주세요.';
+    input.placeholder='대기 시간이나 비용 안내는 어땠나요?';
     input.value=initial;
     const hints=node('div','','reviewHints');
-    const note=node('small','이름, 연락처, 병명, 약 이름은 빼 주세요.');
+    const note=node('small','이름·연락처·병명·약 이름은 빼 주세요.');
     note.id=id+'-note';
     input.setAttribute('aria-describedby',note.id);
     hints.append(note,count);
@@ -112,15 +112,25 @@ reviewWriter=(()=>{
       event.stopImmediatePropagation();
     }
   },true);
-  const saveNote=node('small','글은 다음 화면에서 검수를 요청할 때 저장돼요.');
+  // 글이 있을 때만 다음 단계가 달라진다. 사진과 달리 글은 검수를 요청해야 전송한다.
+  const saveNote=node('small','후기는 다음 화면에서 검수를 요청해야 저장돼요.');
   upload.box.append(saveNote);
+  function showNext(){
+    const hasText=Boolean(upload.input.value.trim());
+    saveNote.hidden=!hasText;
+    $('send').textContent=hasText?'비공개 접수 후 후기 확인':'비공개로 접수';
+  }
+  upload.input.addEventListener('input',showNext);
+  showNext();
   const reset=()=>{
     drafts.clear();
     drop();
     upload.input.value='';
     upload.update();
+    showNext();
   };
-  $('upload').addEventListener('reset',()=>queueMicrotask(upload.update));
+  // 브라우저가 양식을 비운 다음 새 사진에 맞게 글자 수와 단추를 함께 되돌린다.
+  $('upload').addEventListener('reset',()=>queueMicrotask(()=>{upload.update();showNext()}));
 
   function attach(row,r,choice,share,costs){
     const draft=editorBox('review-'+r.id,'방문 후기',drafts.get(r.id)?.text??r.reviewText??'');
@@ -132,7 +142,7 @@ reviewWriter=(()=>{
       row.querySelector('.reviewFields').before(recover);
     }
     row.querySelector('.selectedChoice').after(draft.box);
-    choice.parentNode.firstChild.textContent='한 줄 후기 (선택)';
+    choice.parentNode.firstChild.textContent='한 줄 후기';
     choice.options[0].textContent='직접 작성';
     // 수정 전 체크가 새 글에 쓰이지 않도록 입력할 때마다 두 동의를 모두 해제한다.
     draft.input.addEventListener('input',()=>{
@@ -147,10 +157,9 @@ reviewWriter=(()=>{
     const panel=row?.querySelector('.reviewDraft');
     if(!panel)return;
     panel.open=true;
-    // 첫 번째 접수라면 위쪽의 비공개 안내와 상태도 같이 보여 준다.
-    // 내역이 길 때만 이번에 고친 영수증으로 이동해 다른 건에 후기를 쓰지 않게 한다.
-    const start=panel.getBoundingClientRect().top+window.scrollY;
-    if(row===$('items').firstElementChild&&start<innerHeight*.75)window.scrollTo(0,0);
+    // 접수한 글이 길거나 화면이 작으면 병원명부터 보여 준다. 다른 영수증과 헷갈리지 않게 한다.
+    const end=row.querySelector('.feedback').getBoundingClientRect().bottom+window.scrollY;
+    if(row===$('items').firstElementChild&&end<=innerHeight)window.scrollTo(0,0);
     else row.scrollIntoView({block:'start'});
   }
   function prune(items){

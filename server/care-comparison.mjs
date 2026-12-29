@@ -111,6 +111,34 @@ SOFTWARE.
     #comparison .cp-outside span{font-size:.85rem;color:var(--mid)}
     #comparison .cp-outside button,#comparison .cp-empty .action{min-height:44px;color:var(--teal);text-decoration:underline;text-underline-offset:4px;padding:4px 2px}
     #comparison .cp-empty .action{display:block;margin:4px 0 0}
+    /* 두 병원의 후기를 같은 순서로 붙여 첫 번째 병원의 끝까지 내리지 않아도 된다. */
+    .branded #member #comparison .cp-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+    .branded #member #comparison .cp-pair [data-reviews-for]{padding:14px 16px}
+    .branded #member #comparison .cp-pair h3 small{margin:0;font:500 .83rem/1.6 'Noto Sans KR',sans-serif}
+    .branded #member #comparison .cp-entry .cp-line strong{font-size:1.06rem}
+    .branded #member #comparison .cp-entry details{border:0;padding:0;margin:4px 0 0}
+    .branded #member #comparison .cp-entry summary{font-weight:500;font-size:.85rem;line-height:1.5;padding:10px 0;min-height:44px}
+    .branded #member #comparison .cp-entry details+details{margin-top:0}
+    .branded #member #comparison .cp-entry .reviewCopy{white-space:pre-line;line-height:1.72;overflow-wrap:anywhere}
+    .branded #member #comparison .cp-back{display:none}
+    .branded #member #comparison .cp-picker .cp-outside span{font-size:.84rem}
+    .branded #member #comparison .cp-picker .cp-outside .action{font-size:.87rem}
+    @media(max-width:900px){
+      .branded #member #comparison .cp-back{display:block;margin:0 0 0 auto;font-size:.88rem}
+      .branded #member #comparison .cp-picker{scroll-margin-top:12px}
+    }
+    @container (max-width:600px){
+      /* 휴대폰에서도 두 후기를 함께 읽기 쉽게 카드 안쪽 여백을 줄인다. */
+      .branded #member #comparison .cp-pair{gap:8px}
+      .branded #member #comparison .cp-pair [data-reviews-for]{padding:12px 9px;border-radius:8px}
+      .branded #member #comparison .cp-pair h3{font-size:.94rem}
+      .branded #member #comparison .cp-pair .cp-entry .cp-line{display:grid;gap:4px;justify-content:stretch}
+      .branded #member #comparison .cp-pair .cp-entry .cp-line>span{font-size:.82rem}
+      .branded #member #comparison .cp-pair .cp-entry .cp-line strong{font-size:.96rem;white-space:normal}
+      .branded #member #comparison .cp-pair .cp-entry .cp-kind{display:block}
+      .branded #member #comparison .cp-pair .reviewCopy{font-size:.89rem;word-break:normal}
+      .branded #member #comparison .cp-pair .cp-entry summary{font-size:.8rem}
+    }
     @container (max-width:360px){
       #comparison .cp-table :is(th,td){padding:8px 3px;font-size:13px}
       #comparison .cp-table tr>:first-child{width:20%;font-size:12px}
@@ -158,10 +186,11 @@ SOFTWARE.
   const tools=element('div',undefined,'cp-line');
   const status=element('p');
   status.setAttribute('role','status');
-  const clear=button('선택 해제',()=>{
+  const clear=button(memberPage?'모두 해제':'선택 해제',()=>{
     selected.length=0;
     search.dataset.manual='yes';
     update();
+    if(memberPage)search.focus();
   });
   clear.className='action';clear.id='comparisonClear';
   tools.append(status,clear);
@@ -178,6 +207,17 @@ SOFTWARE.
   reset.className='action';
   empty.append(reset);
   const result=element('div',undefined,'cp-result');
+  // 긴 병원 목록과 결과 사이를 스크롤 대신 한 번에 이동할 수 있게 한다.
+  const jump=button('',()=>{
+    result.focus({preventScroll:true});
+    result.scrollIntoView({block:'start'});
+  });
+  jump.className='cp-jump';
+  const back=button('↑ 병원 다시 고르기',()=>{
+    search.focus({preventScroll:true});
+    search.closest('.cp-picker').scrollIntoView({block:'start'});
+  });
+  back.className='cp-back action';
 
   // 비교할 병원을 고른 순서대로 표시한다. 검색어를 바꿔도 이미 선택한 곳은 유지한다.
   const buttons=clinics.map(clinic=>{
@@ -211,12 +251,20 @@ SOFTWARE.
     }
     empty.hidden=visible>0;
     status.textContent=visible+'곳 검색 · '+selected.length+'/2곳 선택';
+    if(memberPage){
+      const noun=grouped?'통계':'후기';
+      jump.textContent=selected.length===2?'두 병원 비교하기 ↓':noun+' 보기 ↓';
+      if(!term&&!only.checked){
+        status.textContent=['최대 2곳을 고르세요','한 곳 더 고르면 비교할 수 있어요','2곳 선택 · 다시 누르면 해제'][selected.length];
+        if(!first&&!selected.length)status.textContent='';
+      }
+    }
     // 숨은 선택이 두 곳이면 검색한 병원이 눌리지 않는다. 새 검색 없이 하나를 해제할 수 있게 한다.
     const hiddenPicks=buttons.filter(({clinic,item})=>item.hidden&&selected.includes(clinic.id));
     outside.hidden=!hiddenPicks.length;
     outside.replaceChildren();
     if(hiddenPicks.length){
-      outside.append(element('span','검색 밖에서 선택한 병원'));
+      outside.append(element('span',memberPage?'선택 중':'검색 밖에서 선택한 병원'));
       for(const {clinic} of hiddenPicks){
         const remove=button(clinic.name+' ×',()=>{
           selected.splice(selected.indexOf(clinic.id),1);
@@ -298,7 +346,11 @@ SOFTWARE.
       return group;
     }
     const entries=[...clinic.entries].sort((a,b)=>b.month.localeCompare(a.month));
-    group.append(element('h3',clinic.name+' · '+entries.length+'건'));
+    const title=element('h3',clinic.name);
+    // 병원명이 긴 경우 건수만 따로 내려도 두 곳의 이름이 비슷한 높이에 보인다.
+    if(memberPage&&selected.length===2)title.append(element('small','후기 '+entries.length+'건'));
+    else title.append(' · '+entries.length+'건');
+    group.append(title);
     if(!entries.length){
       group.append(element('p','아직 승인된 가상 후기가 없어요.','cp-empty'));
       return group;
@@ -316,7 +368,8 @@ SOFTWARE.
         const when=element('span',month(entry.month));
         if(entry.visitType){
           item.dataset.visitType=entry.visitType;
-          when.append(' · ',element('span',types[entry.visitType]||types.unknown,'cp-kind'));
+          const compact=memberPage&&selected.length===2;
+          when.append(compact?' ':' · ',element('span',types[entry.visitType]||types.unknown,'cp-kind'));
         }
         row.append(when,element('strong',won(entry.total)));
         const detail=categories.filter(([key])=>Number.isSafeInteger(entry.costs[key]))
@@ -324,8 +377,14 @@ SOFTWARE.
         // 후기는 글자로만 표시한다. 태그가 들어와도 실행되지 않는다.
         const review=[choices[entry.choice-1],entry.reviewText].filter(Boolean).join('\n');
         item.append(row);
-        if(detail.length)item.append(element('small',detail.join(' · ')));
+        if(!memberPage&&detail.length)item.append(element('small',detail.join(' · ')));
         item.append(element('p',review,'reviewCopy'));
+        // 회원에게는 이번에 낸 금액과 본문을 먼저 보여 준다. 세부 항목은 실제 기록이 있을 때만 펼친다.
+        if(memberPage&&detail.length){
+          const costs=element('details',undefined,'cp-costs');
+          costs.append(element('summary','세부 금액'),element('small',detail.join(' · ')));
+          item.append(costs);
+        }
         // 계정이나 사진 번호를 드러내지 않는 신고용 번호가 발급된 항목만 접수한다.
         if(entry.ref&&typeof reportControl==='function')item.append(reportControl(entry));
         group.append(item);
@@ -339,6 +398,7 @@ SOFTWARE.
   function update(){
     search.dataset.picked=selected.join(',');
     clear.disabled=!selected.length;
+    clear.hidden=!!memberPage&&!selected.length;
     for(const {clinic,item} of buttons){
       const on=selected.includes(clinic.id);
       item.setAttribute('aria-pressed',String(on));
@@ -347,7 +407,13 @@ SOFTWARE.
     filter();
     const picked=selected.map(id=>clinics.find(clinic=>clinic.id===id));
     if(!picked.length){
-      result.replaceChildren(element('p',grouped?'한 곳을 고르면 통계를 보고, 두 곳을 고르면 평균 비용을 비교할 수 있어요.':'한 곳을 고르면 승인된 후기를 볼 수 있어요. 두 곳을 고르면 비용을 나란히 비교해요.','cp-empty'));
+      let hint=grouped?'한 곳을 고르면 통계를 보고, 두 곳을 고르면 평균 비용을 비교할 수 있어요.':'한 곳을 고르면 승인된 후기를 볼 수 있어요. 두 곳을 고르면 비용을 나란히 비교해요.';
+      if(memberPage){
+        // 공개된 자료가 하나도 없으면 병원을 골라 보라고 안내하지 않는다.
+        const noun=grouped?'통계가':'후기가';
+        hint=first?'병원을 선택하면 '+noun+' 보여요.':'아직 공개된 '+noun+' 없어요.';
+      }
+      result.replaceChildren(element('p',hint,'cp-empty'));
       return;
     }
     // 회원 화면에서는 이전 자료가 있는 항목만 남긴다. 이전 PC 연습 화면은 네 칸의 입력 방식에 맞춘다.
@@ -357,11 +423,18 @@ SOFTWARE.
       :clinic.entries.some(entry=>!entry.visitType&&Number.isSafeInteger(entry.costs[key]))));
     const tips=[];
     if(grouped)tips.push('평균은 천 원 단위로 반올림했어요.');
-    else if(showConsult)tips.push('진료·처방만 받은 건의 실결제액을 비교해요.');
+    else if(showConsult&&!memberPage)tips.push('진료·처방만 받은 건의 실결제액을 비교해요.');
     if(legacy.some(([key])=>key==='drug'))tips.push('약제비는 처방 병원별로 묶은 약국 결제액이에요.');
-    result.replaceChildren(averages(picked,showConsult,legacy));
+    const table=averages(picked,showConsult,legacy);
+    // 영수증이 한 장뿐이면 그 결제액을 평균으로 두 번 반복하지 않는다.
+    if(memberPage&&!grouped&&picked.length===1&&!legacy.length&&picked[0].entries.length<=1)table.hidden=true;
+    result.replaceChildren(table);
     if(tips.length)result.append(element('p',tips.join(' '),'cp-tips'));
-    result.append(...picked.map(reviews));
+    if(memberPage){
+      const pair=element('div',undefined,picked.length===2?'cp-pair':'cp-single');
+      pair.append(...picked.map(reviews));
+      result.append(pair,back);
+    }else result.append(...picked.map(reviews));
   }
   update();
   if(!memberPage){
@@ -374,12 +447,6 @@ SOFTWARE.
   result.tabIndex=-1;
   result.setAttribute('role','region');
   result.setAttribute('aria-label','선택한 병원의 비용과 후기');
-  // 목록을 끝까지 내리지 않아도 선택한 병원과 비용을 바로 대조할 수 있다.
-  const jump=button('비교 결과 보기 ↓',()=>{
-    result.focus({preventScroll:true});
-    result.scrollIntoView({block:'start'});
-  });
-  jump.className='cp-jump';
   const searchBox=element('div',undefined,'clinicLookup');
   if(typeof memberIcon==='function')searchBox.append(memberIcon('search'));
   searchBox.append(search);

@@ -95,7 +95,13 @@ memberPanels=(()=>{
     const fields=row.querySelector('.reviewFields');
     if(!fields)return;
     const draft=node('details','','reviewDraft');
-    draft.append(node('summary','후기 작성 및 검수 요청'));
+    const summary=node('summary','후기 쓰기');
+    // 본문을 먼저 써 둔 경우 다시 작성해야 하는 것처럼 보이지 않게 한다.
+    const refreshTitle=()=>{
+      const filled=row.querySelector('.reviewText')?.value.trim()||row.querySelector('.choice')?.value;
+      summary.textContent=filled?(draft.open?'후기 확인':'후기 이어 쓰기'):'후기 쓰기';
+    };
+    draft.append(summary);
     // 글과 공개 범위를 따로 묶는다. 기존 입력칸을 그대로 옮겨 동의 초기화 규칙을 유지한다.
     const inputs=Array.from(row.children).slice(Array.from(row.children).indexOf(fields));
     const form=node('div','','reviewForm');
@@ -104,10 +110,27 @@ memberPanels=(()=>{
     const start=inputs.findIndex(item=>item.classList.contains('agree'));
     writing.append(...inputs.slice(0,start));
     permission.append(...inputs.slice(start));
+    // 직접 쓴 후기를 공개하는 화면에만 적용한다. 통계 전용과 비공개 버전의 동의 범위는 다르다.
+    if(writing.querySelector('.reviewText')){
+      const scope=node('details','','scopeDetails');
+      scope.append(node('summary','공개 범위와 철회 방법'));
+      for(const info of permission.querySelectorAll('.agreementInfo')){
+        // 동의문 원문은 체크박스 밖으로 옮긴다. 세부 내용을 읽다가 동의가 바뀌지 않는다.
+        const detail=info.querySelector('small');
+        detail.id=(info.parentElement.querySelector('.share')?'reviewScope-':'priceScope-')+row.dataset.id;
+        info.parentElement.querySelector('input').setAttribute('aria-describedby',detail.id);
+        scope.append(detail);
+      }
+      const audience=node('p','승인 후 회원에게 병원명과 후기, 결제 월·구분·금액이 보여요. 내용으로 나를 알아볼 수 있어요.','reviewAudience');
+      permission.querySelector('.agree').before(audience);
+      permission.querySelector('.feedback').before(scope);
+    }
     form.append(writing,permission);
     draft.append(form);
     keepSelection(row,draft,writing,permission);
     row.append(draft);
+    draft.addEventListener('toggle',refreshTitle);
+    refreshTitle();
   }
   function keepSelection(row,draft,writing,permission){
     const id=row.dataset.id,clinic=writing.querySelector('.correctClinic');
@@ -125,7 +148,8 @@ memberPanels=(()=>{
     // 작성하던 화면과 동의 사이에서 정정한 병원명과 다음 행동을 다시 확인할 수 있다.
     const correction=node('strong','','clinicCorrection');
     const next=permission.querySelector(':scope > small');
-    const prompt=next.textContent;
+    const prompt=text?'공개하려면 두 항목에 동의해 주세요.':next.textContent;
+    next.textContent=prompt;
     next.classList.add('reviewNext');
     next.setAttribute('role','status');
     permission.prepend(correction,next);
@@ -151,7 +175,7 @@ memberPanels=(()=>{
       else if(draft.open&&text?.value.trim())remember();
     });
     // 본문·병원·문장이 바뀌면 기존 동의가 자동으로 풀린다. 해제되기 직전에 이유를 알린다.
-    const recheck='검수를 요청하려면 아래 두 항목에 다시 동의해 주세요.';
+    const recheck='변경한 내용을 확인하고 다시 동의해 주세요.';
     if(saved)next.textContent=recheck;
     writing.addEventListener('input',()=>{
       if(permission.querySelector('input:checked'))next.textContent=recheck;
@@ -252,11 +276,25 @@ memberPanels=(()=>{
   const photoChoice=document.querySelector('.choosePhoto');
   // 처음 사진을 올린 사람도 영역을 그리는 방법과 남겨야 할 정보를 바로 알 수 있도록 한다.
   $('maskHelp').replaceChildren(
-    node('strong','보이게'),'병원명, 결제일, 납부한 금액',
-    node('strong','가리기'),'이름, 연락처, 주소, 환자번호, 주민등록번호, 카드번호, 병명, 약 이름, 바코드·QR 코드');
-  $('maskAdvice').textContent='자동 가리기 후에도 빠진 곳은 직접 끌어서 가려 주세요.';
+    node('strong','남기기'),'병원명·결제일·결제금액',
+    node('strong','가리기'),'이름·연락처·주소·환자번호·주민번호·카드번호·병명·약 이름·바코드·QR');
+  $('maskAdvice').textContent='자동으로 가린 뒤에도 빠진 곳을 확인하세요.';
   $('undoMask').textContent='되돌리기 (60초)';
   $('undoMask').title='마지막으로 가린 영역만 60초 안에 되돌릴 수 있어요.';
+  // 사진 옆에 가릴 항목이 이미 있으므로 동의 칸에서는 확인만 받는다.
+  $('masked').nextElementSibling.textContent='개인정보를 모두 가렸어요.';
+  // 보관 기한은 원래 안내의 값을 그대로 쓴다. 더 긴 설명은 접수 전에 펼쳐 읽을 수 있다.
+  const details=$('upload').querySelector('.storage');
+  details.querySelector('summary').textContent='보관 기간과 동의 철회 방법';
+  details.querySelector('summary').after($('photoChoiceHint'));
+  // 잘못된 병원을 고른 채 동의 단계까지 갔다가 화면 맨 위에서 오류를 찾지 않게 한다.
+  $('clinic').required=true;
+  $('clinic').addEventListener('invalid',()=>$('clinic').setCustomValidity('진료받은 병원을 선택해 주세요.'));
+  $('clinic').addEventListener('change',()=>$('clinic').setCustomValidity(''));
+  $('upload').addEventListener('reset',()=>{
+    $('clinic').setCustomValidity('');
+    details.open=false;
+  });
   function sampleCaption(){
     if(!$('practiceSample'))return;
     slip.querySelector('.slipTitle span').textContent='연습용 예시';

@@ -61,14 +61,45 @@ async function check(){
 
     stage='영수증과 직접 작성한 후기';
     const text='결제하기 전에 비용을 항목별로 설명해 주셨어요.';
+    // 새 회원에게 빈 목록을 보여 주지 않는다. 기한과 거부 안내는 전송 전에 열 수 있어야 한다.
+    assert.ok(await member.isHidden('#submission .recentList'));
     await member.click('#practiceSample');
     await member.waitForSelector('#upload:visible');
+    assert.equal(await member.innerText('#send'),'비공개로 접수');
+    assert.equal(await member.locator('#upload input:checked').count(),0);
+    assert.ok(await member.isVisible('#upload .photoAudience'));
+    assert.match(await member.innerText('#upload .photoAgreements'),/24시간/);
+    await member.click('#upload .storage summary');
+    assert.match(await member.innerText('#photoChoiceHint'),/철회/);
+    await member.keyboard.press('Enter');
+    assert.ok(await member.isHidden('#photoChoiceHint'));
+    // 사진 가림과 동의를 마쳐도 병원을 빼먹으면 빠진 칸에서 멈춘다.
+    for(const name of ['masked','consent','sensitive'])await member.check('#'+name);
+    await member.click('#send');
+    assert.equal(await member.locator('#clinic:invalid').count(),1);
+    assert.equal(uploads,0);
     await member.selectOption('#clinic','1');
     await member.fill('#uploadReview',text);
+    assert.equal(await member.innerText('#send'),'비공개 접수 후 후기 확인');
+    // 390px 연습 화면에서 글을 입력한 뒤에도 접수 버튼까지 두 화면을 넘기지 않는다.
+    const bottom=el=>el.getBoundingClientRect().bottom+window.scrollY;
+    assert.ok(await member.locator('#send').evaluate(bottom)<=2*844);
     for(const name of ['masked','consent','sensitive'])await member.check('#'+name);
     await press(member,'#send');
     assert.ok(await member.isVisible('#items [data-state="private"] .reviewText'));
     assert.equal(await member.inputValue('#items .reviewText'),text);
+    // 글을 다시 쓰거나 병원을 다시 고르지 않아도 된다. 공개 동의는 반드시 새로 확인한다.
+    assert.equal(await member.inputValue('#items .correctClinic'),'1');
+    assert.equal(requests,0);
+    const scope='#items .scopeDetails';
+    assert.match(await member.innerText('#items .reviewAudience'),/승인 후 회원/);
+    await member.click(scope+' summary');
+    assert.match(await member.innerText(scope),/직접 쓴 후기/);
+    assert.match(await member.innerText(scope),/세부 금액 포함/);
+    await member.click(scope+' summary');
+    assert.equal(await member.locator('#items .agree input:checked').count(),0);
+    assert.equal(requests,0);
+    console.log('PASS 사진만 접수와 후기 확인 버튼 구분, 누락 병원 안내, 공개 범위 확인 전후 자동 동의·검수 요청 없음');
     await member.selectOption('#items .correctClinic','2');
     await member.check('#items .share');
     await member.check('#items .priceConsent');
