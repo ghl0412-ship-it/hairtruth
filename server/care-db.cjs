@@ -28,18 +28,6 @@ function upgradePrices(db,hasReports){
     'commit;'
   ].join('\n'));
 }
-// 표 순서가 바뀌어도 이미 승인한 가격이 다른 병원으로 옮겨 가지 않게 번호를 고정한다.
-function seedClinics(db){
-  const {clinics}=require('../scripts/clinic-data.mjs');
-  const ids=new Map(['061-283-7675','061-243-0096','061-279-3355','061-282-6855',
-    '061-285-2000','061-243-2074'].map((phone,i)=>[phone,i+1]));
-  const rows=clinics.map(([name,address,phone])=>({id:ids.get(phone),name,address,phone}));
-  if(rows.some(r=>!r.id)||new Set(rows.map(r=>r.id)).size!==ids.size)throw Error('병원 목록 확인 필요');
-  // 이름과 주소에 따옴표가 들어가도 SQL 문장과 섞이지 않도록 JSON을 바이트로 전달한다.
-  const hex=Buffer.from(JSON.stringify(rows)).toString('hex');
-  db.exec("insert into ht_care.clinics(id,name,address,phone) select id,name,address,phone from "+
-    "jsonb_to_recordset(convert_from(decode('"+hex+"','hex'),'UTF8')::jsonb) as c(id int,name text,address text,phone text);");
-}
 module.exports=({operations=false,service=false,storage,moderation=false}={})=>{
   if(storage&&(!service||!operations))throw Error('개발판 전용 저장 위치입니다.');
   const db=pgTest({storage});
@@ -70,8 +58,9 @@ module.exports=({operations=false,service=false,storage,moderation=false}={})=>{
     db.exec("alter table ht_care.audit alter column channel set default 'local';");
     if(operations)db.exec(fs.readFileSync(path.join(__dirname,'care-operations.sql'),'utf8'));
     if(service){
-      db.exec(fs.readFileSync(path.join(__dirname,'care-service.sql'),'utf8'));
-      seedClinics(db);
+      // 처음 만드는 시험 DB에서만 설치한다. 위에서 다시 연 DB는 이곳을 통과하지 않는다.
+      const {newClinicSQL}=require('./care-clinics.cjs');
+      db.exec('begin;\n'+fs.readFileSync(path.join(__dirname,'care-service.sql'),'utf8')+'\n'+newClinicSQL()+'\ncommit;');
     }
     return extend();
   }catch(e){db.close();throw e}

@@ -12,6 +12,8 @@ let old,active;
 async function run(){
   const owner=randomUUID(),receipt=randomUUID(),pending=randomUUID(),session=fresh();
   old=make(options);
+  // 이 검사에서 만든 빈 임시 DB만 이전 6곳과 전화번호 중복 금지 조건으로 돌려놓는다.
+  old.db.exec('delete from ht_care.clinics where id>=101;alter table ht_care.clinics add unique(phone);');
   // 신고 기능을 넣기 전과 같은 상태로 승인 1건과 대기 1건, 옛 로그인 및 검수표를 준비한다.
   old.db.exec("insert into ht_care.runs(scope,service,until_at) values('"+scope+"',true,'infinity');"+
     "insert into ht_care.members(id,scope,handle,salt,verifier,recovery,notices,session_hash,session_until) "+
@@ -39,7 +41,11 @@ async function run(){
     assert.match(db.exec("select count(*)=1 as valid from ht_care.receipts where state='pending' and sealed is not null and ticket_hash is null;"),/valid = "t"/);
     const current=fresh();
     db.exec("update ht_care.members set session_hash='"+current+"',session_until=now()+interval '1 hour';");
-    const rows=rpc('catalog',{scope,session:current}).clinics.flatMap(c=>c.entries);
+    // 이전 저장소를 다시 열 때는 새 병원 목록을 자동으로 덮어쓰지 않는다.
+    const catalog=rpc('catalog',{scope,session:current}).clinics;
+    assert.deepEqual(catalog.map(c=>c.id),[1,2,3,4,5,6]);
+    assert.match(db.exec("select count(*)=1 as kept from pg_constraint where conrelid='ht_care.clinics'::regclass and conname='clinics_phone_key';"),/kept = "t"/);
+    const rows=catalog.flatMap(c=>c.entries);
     assert.equal(rows.length,1);
     assert.equal(rows[0].total,9500);
     assert.ok(rows[0].ref&&rows[0].ref!==receipt);

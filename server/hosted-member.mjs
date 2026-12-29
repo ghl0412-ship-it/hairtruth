@@ -121,7 +121,7 @@ async function socialRequest(obj,paused,{get,rpc,scopeKey,transport,socialFactor
 }
 
 // 테스트에서는 실제 제공자와 인터넷 대신 이 함수에 가상 인증 도구를 전달한다.
-export function hosted(get,transport=fetch,socialFactory=socialProvider){
+export function hosted(get,transport=fetch,socialFactory=socialProvider,questions=false){
   return async request=>{
     const headers={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Vary':'Origin',
       'Access-Control-Allow-Origin':website,'Access-Control-Allow-Methods':'POST, OPTIONS',
@@ -164,6 +164,8 @@ export function hosted(get,transport=fetch,socialFactory=socialProvider){
         return reply.json();
       };
       const portal=memberPortal({region:seoul,rpc,origin:website,scopeKey,service:true,samplesOnly:false,
+        // PC 연습 프로그램이 직접 켜고 외부 통신도 대체한 경우에만 질문을 받는다.
+        questions:questions===true&&transport!==fetch,
         release:true,paused:get('HT_INTAKE')!=='open',social:async(obj,paused)=>{
           try{return await socialRequest(obj,paused,{get,rpc,scopeKey,transport,socialFactory})}
           catch{return socialFailure('unavailable')}

@@ -139,7 +139,8 @@ async function check(){
       assert.equal(await m.locator('#items article').count(),0);
       assert.equal(await m.isVisible('#file'),false);
       assert.equal(await m.isVisible('#review'),false);
-      assert.equal(await m.locator('[data-compare-id]').count(),6);
+      // 새로 만든 회원 연습판에서도 전국 19곳과 기존 6곳을 비교할 수 있다.
+      assert.equal(await m.locator('[data-compare-id]').count(),25);
       await fits(m);
       phase=width+'px 동의 초기화';
       await press(m,'#toUpload');

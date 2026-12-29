@@ -40,6 +40,7 @@
 <a href="qa.html">Q&A</a>
 <a class="out mobile-only" href="https://docs.google.com/forms/d/e/1FAIpQLSfzLDILyNgFxTaTLzO3Gt4l86FhPUPzcrwuTO4UfRlKgAgMlQ/viewform" target="_blank" rel="noopener noreferrer">베타 설문<span class="sr"> (새 창)</span>
 </a>
+<button type="button" data-self-open aria-haspopup="dialog" aria-label="탈모 자가진단">자가진단</button>
 <button class="check" data-check>상담 준비하기</button>
 </nav>
 </div>
@@ -181,5 +182,14 @@
 <div id="steps" aria-live="polite">
 </div>
 </dialog>
+<template id="selfTemplate">
+<div class="selfHead">
+<h2 id="selfTitle">탈모 자가진단</h2>
+<button type="button" data-self-close aria-label="자가진단 닫기">닫기</button>
+</div>
+<p id="selfNotice">상담 전 변화를 정리해요. 닫으면 답변이 지워져요.</p>
+<div class="selfMain">
+</div>
+</template>
 </body>
 </html>

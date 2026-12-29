@@ -6,14 +6,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="naver-site-verification" content="b8cba84b3f635f6add33efc51ef47979f31ca9a1">
 <title>탈모 진료비 비교와 상담 준비 | 헤어트루스</title>
-<meta name="description" content="목포시 피부과 연락처를 찾고 두 병원의 진찰료, 약값, 검사비를 같은 기준으로 비교하세요. 처음 방문할 때 물어볼 질문도 정리할 수 있습니다.">
+<meta name="description" content="전국 탈모 병원을 지도에서 찾고 두 곳에서 안내받은 진료비를 비교하세요. 목포시 피부과 연락처와 첫 방문 상담 질문도 확인할 수 있습니다.">
 <link rel="canonical" href="https://hairtruth.kr/">
 <meta property="og:url" content="https://hairtruth.kr/">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="헤어트루스">
 <meta property="og:title" content="탈모 진료비 비교와 상담 준비 | 헤어트루스">
-<meta property="og:description" content="목포시 피부과 연락처를 찾고 두 병원의 진찰료, 약값, 검사비를 같은 기준으로 비교하세요. 처음 방문할 때 물어볼 질문도 정리할 수 있습니다.">
+<meta property="og:description" content="전국 탈모 병원을 지도에서 찾고 두 곳에서 안내받은 진료비를 비교하세요. 목포시 피부과 연락처와 첫 방문 상담 질문도 확인할 수 있습니다.">
 <link rel="stylesheet" href="site.css">
 <script defer src="shared.js">
 </script>
@@ -40,6 +40,7 @@
 <a href="qa.html">Q&A</a>
 <a class="out mobile-only" href="https://docs.google.com/forms/d/e/1FAIpQLSfzLDILyNgFxTaTLzO3Gt4l86FhPUPzcrwuTO4UfRlKgAgMlQ/viewform" target="_blank" rel="noopener noreferrer">베타 설문<span class="sr"> (새 창)</span>
 </a>
+<button type="button" data-self-open aria-haspopup="dialog" aria-label="탈모 자가진단">자가진단</button>
 <button class="check" data-check>상담 준비하기</button>
 </nav>
 </div>
@@ -48,11 +49,11 @@
 <section class="hero">
 <div class="wrap split">
 <div>
-<div class="kicker">목포시 피부과 · 전국 지도 검색</div>
+<div class="kicker">전국 탈모 병원 지도 · 진료비 비교</div>
 <h1>광고 없이,<br>
 <em>진료비를 비교하는</em>
 <br>탈모 병원 정보</h1>
-<p class="lead">목포시 피부과 6곳의 연락처를 확인하고<br> 병원에서 안내받은 비용을 직접 비교해 보세요.</p>
+<p class="lead">전국 17개 시도 19곳의 진료 안내를 확인하고<br> 병원에서 안내받은 비용을 직접 비교해 보세요.</p>
 <div class="actions">
 <a class="primary" href="hospitals.html">병원 찾기 →</a>
 <button class="check" data-check>상담 준비하기</button>
@@ -96,6 +97,495 @@
 </div>
 </div>
 <div class="wrap">
+<section id="nationwide" aria-labelledby="map-heading">
+<div class="n-heading">
+<h2 id="map-heading">전국 주요 탈모 병원 지도</h2>
+<a href="#local-area">목포 피부과 목록 ↓</a>
+</div>
+<div class="n-tools">
+<div class="n-query">
+<input id="national-query" type="search" autocomplete="off" aria-label="전국 병원명, 지역, 진료 분야 검색" placeholder="병원명, 지역, 진료 분야" maxlength="60">
+<button type="button" data-reset-map>초기화</button>
+</div>
+<button type="button" data-location aria-pressed="false">내 주변 병원</button>
+<select hidden data-km aria-label="직선거리 범위">
+<option value="">가까운 순</option>
+<option value="5">5km 이내</option>
+<option value="10">10km 이내</option>
+<option value="30">30km 이내</option>
+<option value="50">50km 이내</option>
+</select>
+<button type="button" data-faves aria-pressed="false">찜한 곳 0</button>
+</div>
+<div class="n-filters" role="group" aria-label="전국 병원 진료 분야">
+<button type="button" data-kind="" aria-pressed="true">전체</button>
+<button type="button" data-kind="clinic" aria-pressed="false">피부과·클리닉</button>
+<button type="button" data-kind="oriental" aria-pressed="false">한의원</button>
+<button type="button" data-kind="transplant" aria-pressed="false">모발이식</button>
+</div>
+<p data-map-note role="status">
+</p>
+<div class="n-layout">
+<div class="n-map-column">
+<div class="n-map" role="group" aria-label="지역 선택, 한 번 더 누르면 해제">
+<svg viewBox="0 0 636 606" aria-hidden="true" focusable="false">
+<g fill-rule="evenodd">
+<path data-land="서울" d="M251 134L254 136L257 135L257 139L258 140L259 143L258 148L263 146L264 149L262 149L261 151L261 153L262 154L261 156L255 160L252 159L252 157L251 158L250 157L247 159L245 160L244 158L242 160L239 154L238 156L235 156L236 150L234 150L231 148L234 144L238 147L242 145L242 139L246 138L246 141L248 141L249 136Z"/>
+<path data-land="부산" d="M392 385L394 390L392 395L392 392L390 391L391 390L389 388L393 387L391 386ZM402 389L402 383L400 387L400 383L400 385L397 386L398 382L397 386L393 386L392 384L393 383L393 382L390 378L395 377L396 379L396 373L405 371L407 367L409 367L410 365L414 364L416 360L415 358L419 360L421 358L421 356L423 357L426 356L427 361L429 362L426 363L426 367L424 368L425 370L423 372L423 376L420 379L415 379L414 381L416 383L414 385L410 382L407 388L406 385L406 389L403 388L403 390Z"/>
+<path data-land="대구" d="M382 296L384 297L386 300L385 304L387 308L386 311L384 311L384 316L381 318L381 323L376 326L375 323L372 323L369 325L369 328L367 329L367 332L362 332L357 335L359 332L355 326L361 326L361 324L358 321L360 316L364 316L365 315L363 312L358 312L359 307L363 303L365 304L364 307L367 308L369 304L369 299L371 301L376 297Z"/>
+<path data-land="인천" d="M180 175L181 178L185 179L183 181L181 182L180 180L178 180ZM209 178L207 180L205 179L205 175L210 174L211 177L209 177ZM211 151L216 152L217 155L211 157L206 161L204 161L202 159L200 159L200 156L204 154L209 154ZM223 140L230 146L234 146L229 153L230 155L232 156L232 158L228 165L225 164L223 168L222 168L223 169L217 169L218 168L217 168L223 167L219 164L219 161L221 161L219 160L219 158L218 160L218 157L220 158L219 156L218 156L220 154L221 155L221 153L219 154L219 148L216 145L220 144ZM149 136L147 139L146 136ZM197 130L197 133L201 136L198 140L196 136L193 133L194 133L194 130ZM76 127L72 129L73 127ZM192 123L195 125L197 124L197 126L194 128L191 128L190 129L188 127L190 123ZM206 122L211 126L213 130L212 137L214 142L212 143L212 146L212 144L203 145L200 143L200 141L204 139L202 135L199 133L199 126L202 123ZM71 122L69 125L67 123L70 120L72 121ZM69 107L72 107L74 110L71 111L70 113L65 113L63 109L64 108L66 109Z"/>
+<path data-land="광주" d="M231 369L231 371L234 373L240 369L244 369L247 376L250 375L251 377L249 384L246 387L243 385L238 386L235 389L231 388L232 387L229 383L224 384L222 380L224 377L223 375L224 375L225 373L228 373L229 369Z"/>
+<path data-land="대전" d="M281 251L281 254L285 254L287 252L287 254L289 254L288 256L289 258L290 257L293 259L291 260L290 264L289 265L288 275L284 279L280 275L280 272L278 272L278 276L276 280L274 276L272 275L272 272L269 270L271 264L272 258L276 256L278 251L280 250Z"/>
+<path data-land="울산" d="M418 325L422 324L426 326L426 330L429 332L433 328L441 331L440 333L442 337L441 343L440 343L441 345L439 345L440 346L437 348L435 342L436 345L434 345L436 348L436 347L434 350L431 347L435 352L433 353L434 355L432 357L434 359L432 359L430 362L427 361L426 356L421 356L423 354L421 351L419 352L414 346L410 344L410 343L405 343L405 341L403 340L407 337L406 334L409 331L412 332L411 329L412 327L417 324Z"/>
+<path data-land="세종" d="M263 227L273 232L271 236L272 237L273 241L276 244L279 243L280 246L281 246L282 250L278 251L277 254L275 257L269 259L265 255L265 251L263 249L263 246L266 242L262 239L262 231L260 230Z"/>
+<path data-land="경기" d="M230 198L231 196L224 190L225 188L223 188L226 187L222 187L224 183L222 184L223 176L221 174L222 175L223 174L221 174L223 174L223 175L225 175L225 177L231 177L233 180L233 176L235 176L234 173L237 176L237 175L235 173L231 174L224 170L220 171L217 173L220 176L222 176L221 175L222 175L223 182L222 183L222 181L221 181L220 182L220 179L217 179L220 181L218 183L219 180L217 180L215 183L214 180L216 179L213 174L215 175L216 173L225 169L230 163L233 164L233 162L233 164L230 163L232 158L232 156L230 155L231 148L234 150L236 150L235 156L238 156L239 154L242 160L244 158L245 160L247 159L250 157L251 158L252 157L252 159L255 160L262 155L261 153L262 149L264 149L263 146L258 148L259 143L258 140L257 139L257 135L254 136L252 134L249 136L248 141L246 141L246 138L242 139L242 145L238 147L234 144L234 146L230 146L223 140L220 144L215 144L213 137L212 127L212 126L218 129L223 127L224 121L223 121L226 118L224 118L224 110L226 108L229 109L235 105L236 103L238 103L239 95L242 92L244 93L247 92L246 90L248 84L250 84L253 81L258 79L258 83L262 83L264 90L267 92L272 88L273 89L271 94L274 94L275 97L276 97L279 94L282 96L283 95L286 104L292 106L292 109L297 110L298 112L297 117L295 118L291 122L292 124L290 126L292 129L289 132L293 132L292 140L293 141L297 139L305 145L312 145L316 149L309 153L312 156L312 160L310 166L309 166L310 172L308 173L308 181L304 188L302 189L299 187L299 192L296 193L297 195L295 194L293 198L290 196L286 196L284 201L280 202L281 205L279 207L277 206L273 208L272 212L261 204L258 204L257 207L252 209L249 208L243 211L242 208L238 207L236 202L233 202L232 201L234 199ZM231 196L232 195L231 190L235 188L233 187L234 183L232 186L230 186L225 191Z"/>
+<path data-land="강원" d="M384 103L396 122L410 137L409 141L415 146L415 150L417 154L416 153L415 154L417 154L420 158L421 162L426 165L427 171L431 175L433 179L432 180L432 185L434 188L427 190L423 195L424 198L420 198L419 195L413 192L410 195L400 193L398 197L394 197L392 194L388 193L387 195L386 199L376 193L375 194L370 193L366 190L361 192L358 186L354 186L351 189L348 186L351 185L354 181L352 180L349 182L344 178L340 181L337 179L336 182L331 183L329 178L325 177L321 180L323 183L322 186L320 186L320 187L318 186L311 188L309 185L308 181L309 176L308 173L310 172L309 166L310 166L312 160L312 156L309 153L316 149L312 145L305 145L297 139L292 141L291 139L293 138L293 132L289 132L292 129L290 126L292 124L291 121L295 118L297 117L297 111L296 110L292 109L292 106L286 104L283 95L282 96L279 94L276 97L275 97L274 94L271 94L273 89L272 88L267 92L264 90L262 83L258 83L257 79L260 75L262 76L269 74L273 76L279 73L284 75L285 74L288 77L295 73L303 74L308 73L310 73L311 72L314 76L318 75L322 76L328 79L329 75L333 76L340 73L343 70L344 70L350 64L352 56L352 49L355 47L360 52L360 57L364 62L363 64L367 70L371 81L375 85L373 87L374 86L376 88L375 92Z"/>
+<path data-land="충북" d="M274 228L276 228L276 225L278 225L281 226L282 225L280 222L281 221L276 218L276 215L274 215L274 213L272 212L273 208L277 206L279 207L281 205L280 202L284 201L286 196L290 196L293 198L295 194L297 195L296 193L299 192L299 187L303 189L308 181L309 185L311 188L318 186L320 187L322 185L321 180L325 177L329 178L331 183L336 182L337 179L340 181L344 178L349 182L352 180L354 181L351 185L348 186L351 189L354 186L358 186L361 192L366 190L370 193L375 194L376 193L378 195L377 198L375 197L372 198L371 202L368 203L362 209L361 213L363 216L360 220L356 221L352 219L350 215L346 214L346 216L344 216L344 220L338 218L335 221L332 219L330 226L333 230L329 228L327 229L324 227L322 231L318 232L322 233L322 240L318 235L316 237L317 239L312 240L312 242L317 243L320 249L318 251L318 257L317 260L319 263L315 268L316 271L318 271L320 269L324 273L330 272L331 273L330 275L332 278L331 279L328 278L326 279L327 283L325 286L325 291L318 295L316 294L309 296L309 295L304 294L303 292L301 294L296 285L296 277L295 275L292 276L291 273L288 275L289 265L290 264L291 260L293 259L290 257L289 258L288 256L289 254L287 254L287 252L285 254L281 254L281 246L280 246L279 243L276 244L273 241L272 237L271 236L273 234L274 232L272 231Z"/>
+<path data-land="충남" d="M201 240L200 243L201 243L201 248L204 250L203 254L205 256L205 259L202 257L200 258L199 257L200 255L197 255L198 249L196 241L200 239ZM226 202L233 204L235 212L239 213L249 208L252 209L257 207L258 204L262 205L265 206L266 208L271 210L274 213L274 215L276 216L276 218L281 221L280 222L282 225L281 226L278 225L276 225L276 227L274 228L272 231L262 227L260 230L262 231L262 239L266 242L263 246L263 249L265 251L265 255L269 259L272 258L271 264L269 270L272 272L272 275L274 276L275 280L278 277L279 271L280 272L280 275L284 279L287 276L291 274L292 276L295 275L296 277L296 285L299 291L298 291L298 294L300 295L297 295L298 298L296 295L291 294L291 298L289 300L285 299L283 295L281 297L278 292L276 285L271 287L269 287L269 290L266 288L265 289L260 289L259 291L254 289L255 286L253 284L251 284L246 283L243 285L241 284L239 292L230 295L229 298L224 297L224 295L220 290L222 289L219 288L216 284L215 285L212 283L211 285L210 285L210 282L213 281L213 275L214 272L211 266L215 264L211 260L209 261L210 257L213 255L210 256L210 254L210 247L208 246L208 242L200 237L194 241L194 238L195 238L195 236L192 231L193 228L190 229L190 230L187 233L184 233L183 230L185 229L188 230L189 228L187 228L188 226L185 225L183 225L183 227L181 230L182 226L180 223L183 222L184 218L183 216L185 217L185 220L186 219L185 218L187 215L185 213L187 211L191 210L194 211L194 205L195 204L195 209L197 212L195 216L196 217L194 218L194 221L198 219L196 217L198 215L200 218L200 213L205 211L203 209L204 208L202 209L201 207L200 207L199 205L198 205L198 204L200 205L202 204L197 203L197 202L199 200L204 200L207 202L210 195L221 201ZM210 249L211 247L216 249L215 247L215 249L211 247ZM220 251L218 252L215 251L213 255L214 254L215 253L216 254L216 252L218 253Z"/>
+<path data-land="전북" d="M249 284L251 284L253 284L255 286L254 289L259 291L260 289L265 289L266 288L269 290L269 287L271 287L276 285L279 295L281 297L283 295L285 299L288 300L291 298L291 294L296 295L298 298L297 295L300 295L298 294L298 291L300 291L301 294L303 292L304 294L309 295L309 296L316 294L318 295L318 298L321 302L318 304L319 306L317 307L315 310L310 313L308 313L306 317L301 320L301 325L298 332L299 334L297 335L295 340L299 342L301 347L299 350L302 351L297 358L298 362L296 364L286 359L283 359L280 365L277 363L274 364L270 364L267 361L265 363L264 361L258 365L253 363L254 361L255 361L255 359L252 356L254 353L252 349L250 349L247 353L248 355L245 356L242 353L242 351L237 349L237 348L236 347L235 349L231 349L229 350L230 354L228 355L228 358L225 361L224 360L222 363L217 362L217 365L213 364L212 359L210 360L210 358L209 357L210 354L209 353L205 352L209 343L210 345L211 343L214 343L215 341L218 342L218 343L219 339L221 338L224 341L223 337L211 338L207 335L207 332L215 327L212 323L209 315L212 323L216 328L221 322L221 317L227 317L224 308L219 309L220 303L218 303L217 307L217 307L217 305L216 307L216 304L213 304L210 313L207 316L206 314L209 315L210 313L213 304L212 300L220 300L227 298L229 299L231 297L229 296L230 295L239 292L241 284L243 285L246 283Z"/>
+<path data-land="전남" d="M215 473L220 475L219 474L219 476L218 474L216 477L212 478L211 474ZM223 471L225 472L223 473L225 475L223 479L221 476L222 473L221 472ZM241 469L243 469L242 472L244 471L243 474L240 475L239 474L238 475L238 470ZM216 467L220 470L219 470L219 472L217 471L217 473L214 471L216 468L215 467ZM237 460L236 458L234 459L230 457L232 458L233 456L235 457L237 455L238 457L242 457L240 460L239 459L237 461ZM252 457L248 455L250 455L252 453L253 456L256 455L257 457L255 456L256 458L253 460L252 458L254 457ZM226 451L228 453L229 457L232 462L229 460L229 462L226 462L222 458L221 453ZM245 452L246 454L242 456L239 454L239 451L244 452L245 450ZM237 448L237 449L236 449L238 449L239 452L233 453L232 456L232 455L232 453L230 453L231 450L233 448ZM287 445L288 446L289 444L291 447L291 449L288 450L288 448L286 447L287 447L285 446L285 444ZM267 442L268 444L266 448L263 448L261 449L259 447L257 447L257 444L259 443L261 444ZM286 437L287 438L285 439L287 440L285 440L289 442L285 444L284 442L285 441L283 440ZM310 439L311 440L309 441L312 442L311 443L307 441L307 439L304 438L309 437ZM191 434L195 435L196 437L198 437L201 440L202 443L200 443L201 444L200 447L197 452L197 449L196 451L194 450L196 453L194 455L194 452L192 451L192 453L187 454L188 455L186 456L184 455L182 455L183 453L181 453L179 449L179 448L182 447L181 445L185 443L186 440L186 442L188 442L187 441L189 440L188 439L190 438L191 436L190 434ZM176 429L180 433L179 435L179 437L174 439L174 437L176 437L174 436L177 436L178 433L175 431ZM173 429L176 432L176 435L173 435ZM184 425L187 429L181 431L182 428L180 427ZM127 423L127 424L130 424L125 430L124 427ZM311 421L311 422L310 421L309 422L313 426L311 431L313 432L311 433L308 433L305 430L306 428L305 428L309 424L307 419ZM169 420L173 422L169 427L168 425L165 425L165 423L169 419ZM180 416L185 417L185 422L183 422L182 420L177 422L178 418L177 416ZM200 415L201 416L200 418ZM171 412L170 415L171 416L169 418L168 416L168 417L166 417L168 419L167 420L163 420L164 415L167 415ZM181 405L184 406L182 407L183 409L183 410L181 410L181 413L179 413L179 411L177 412L178 413L175 410L178 411L176 408L178 407L181 408ZM195 408L193 407L192 409L189 408L190 407L193 407L194 404L195 404L193 402L195 401L199 403L199 404L197 404L196 406L199 407L201 410L199 411L197 411L199 409L198 408ZM177 400L179 402L178 407L175 409L174 406L172 407L169 406L171 405L173 402L176 402ZM307 399L311 402L311 404L307 403L309 402L305 402L307 398ZM182 391L185 392L186 396L183 397L181 399L183 395L179 393ZM176 386L175 384L178 383L180 380L184 380L181 381L181 386L180 385L181 386L180 389L178 387L176 387L177 388L175 387ZM241 446L240 446L241 449L237 446L235 446L235 445L233 445L234 437L232 431L231 442L229 443L230 444L228 447L224 449L224 450L223 449L220 451L219 459L215 459L212 461L212 455L209 456L208 455L210 455L208 453L210 453L210 450L212 450L211 447L209 449L207 447L209 446L207 444L208 441L206 439L208 439L205 438L204 436L202 438L202 436L196 435L196 433L192 431L195 429L192 428L192 426L194 417L198 419L197 420L200 423L202 419L200 418L201 416L207 414L206 413L201 415L199 413L204 409L203 405L202 405L203 402L201 394L200 397L201 398L200 401L196 400L197 399L195 397L196 395L197 397L200 395L198 394L202 391L201 389L199 390L197 388L198 386L196 385L195 389L194 388L192 388L193 390L191 392L191 391L189 392L190 389L184 387L184 385L186 383L192 385L191 383L192 380L193 379L193 381L197 381L199 378L197 385L199 384L198 386L200 386L200 388L202 385L202 387L203 386L203 388L202 389L205 391L204 389L207 386L206 385L208 384L204 383L200 377L201 373L198 375L198 373L197 374L195 372L196 370L197 370L197 368L199 367L198 368L197 367L201 366L203 358L207 360L203 357L204 352L209 352L210 354L209 357L210 358L210 360L212 359L212 363L217 365L217 362L222 363L224 360L225 361L228 358L228 355L230 354L229 350L231 349L235 349L236 347L237 348L237 349L242 351L242 353L245 356L248 355L247 353L250 349L252 349L254 353L252 356L255 359L255 361L254 361L253 363L258 365L264 361L265 363L267 361L270 364L274 364L277 363L280 365L284 359L289 359L295 364L298 370L298 375L303 381L304 384L309 388L311 392L308 397L310 400L308 400L308 397L307 398L304 401L302 400L302 403L299 405L298 403L301 402L298 403L296 401L295 401L297 404L296 406L297 408L299 408L299 410L302 409L304 407L310 407L310 413L308 415L308 419L304 420L301 417L300 422L298 421L297 422L299 424L298 424L300 429L295 427L294 427L295 429L293 426L293 423L295 423L292 421L296 418L293 415L294 414L293 412L290 412L292 409L291 408L290 405L288 406L288 409L284 409L284 408L281 410L277 409L280 411L283 411L280 414L280 415L281 416L279 418L283 425L288 427L285 427L288 429L289 433L288 435L285 433L284 434L280 433L281 434L281 436L284 437L283 440L282 440L279 441L280 443L278 442L277 444L276 443L275 444L276 445L274 445L276 447L273 447L273 444L271 443L272 442L270 440L268 440L267 438L266 440L265 438L261 440L258 437L261 432L263 433L263 429L265 427L267 427L269 421L272 421L271 425L274 426L276 421L275 417L270 419L268 417L264 423L259 422L253 429L246 429L250 431L248 434L250 435L250 436L249 436L247 442L248 444L246 445L245 443L245 447ZM209 419L207 420L207 418L205 418L205 420L202 419L202 420L208 421ZM235 389L243 385L246 387L250 382L251 377L250 375L247 376L246 372L243 369L234 373L231 371L231 369L229 369L228 373L225 373L224 375L223 375L224 377L222 380L223 383L224 384L229 383L232 387L231 388Z"/>
+<path data-land="경북" d="M438 212L443 224L443 228L442 232L440 233L438 238L438 241L441 249L439 251L440 257L436 263L435 270L436 277L435 279L436 280L437 285L440 287L440 288L435 293L436 295L437 294L439 295L436 296L437 297L439 295L438 297L441 298L449 289L451 296L446 304L447 307L446 310L447 310L441 331L433 328L429 332L426 330L426 326L422 324L417 324L412 327L411 330L412 332L409 331L405 335L399 332L396 333L393 337L390 337L389 339L382 338L381 336L373 337L369 334L369 325L373 323L375 323L376 326L381 324L382 321L381 318L384 316L384 311L387 310L387 307L385 304L386 300L384 297L382 296L376 297L371 301L369 299L369 304L367 308L364 307L365 304L363 303L359 307L358 312L363 312L365 315L364 316L360 316L358 321L361 324L361 326L355 326L359 332L358 334L356 335L355 332L351 331L348 332L346 331L346 332L340 331L340 329L344 328L343 325L340 318L338 318L337 315L333 313L328 314L326 311L322 311L321 308L319 308L318 307L318 304L321 302L318 298L318 295L325 291L325 286L327 283L326 279L328 278L331 279L332 278L330 275L331 273L330 272L324 273L320 269L318 271L316 271L315 268L319 263L317 260L318 257L318 251L320 249L317 243L314 243L312 240L314 239L317 239L316 237L318 235L322 240L322 233L318 232L322 231L325 227L327 229L329 228L333 230L330 226L332 219L335 221L339 218L344 220L344 216L346 216L346 214L350 215L352 219L356 221L360 220L363 216L361 213L362 209L368 203L371 202L372 198L375 197L377 198L379 195L386 199L387 195L388 193L392 194L394 197L398 197L400 193L410 195L413 192L419 195L420 198L424 198L423 195L427 190L434 188L435 192L439 196L438 199ZM555 150L555 155L552 158L547 156L546 151Z"/>
+<path data-land="경남" d="M355 409L358 412L358 410L362 410L362 413L360 414L362 415L361 416L359 416L358 413L356 413L357 411L354 411L354 409L354 410ZM330 401L328 406L331 403L333 406L332 408L334 410L329 408L328 409L325 409L325 406L328 402ZM320 407L324 412L327 410L333 411L332 413L332 418L330 420L332 421L329 422L329 420L328 421L327 420L324 421L324 415L320 416L320 420L316 420L315 417L317 415L313 408L314 406L314 403L317 403L316 401L319 399L322 399L322 401L322 404L320 405ZM380 414L377 416L378 418L381 419L380 420L377 419L377 422L373 422L375 419L373 419L374 415L371 416L372 414L370 415L370 414L373 413L374 408L372 408L372 410L368 410L367 412L364 406L369 401L372 403L373 402L374 403L374 402L376 404L373 398L375 396L375 398L377 397L378 398L379 394L381 395L381 393L380 393L381 390L384 392L382 394L384 399L382 405L383 406L384 404L385 405L386 404L386 406L384 407L385 409L382 409L383 410L384 409L385 414L383 413L383 412L381 413L380 411ZM364 385L365 386L356 389L357 390L356 392L358 392L358 390L362 389L364 386L365 389L363 389L367 392L364 395L359 394L362 396L360 406L362 404L362 402L365 404L364 406L363 405L363 408L362 409L358 410L356 408L360 407L358 406L357 404L357 406L355 404L355 406L353 406L351 403L355 402L353 397L351 402L350 402L349 403L348 399L347 399L343 400L343 404L340 402L338 404L337 403L336 403L336 401L337 401L332 400L330 398L332 396L331 394L332 392L330 391L332 386L330 386L329 391L328 389L329 390L327 389L326 390L327 390L329 393L328 395L327 394L326 396L325 394L323 396L323 393L322 392L320 398L316 399L315 397L312 401L309 397L311 393L310 389L305 386L303 381L298 376L298 370L295 364L298 362L297 358L302 351L299 350L301 347L299 342L295 340L297 335L299 334L298 332L301 325L302 320L306 317L308 313L310 313L315 310L317 307L318 306L319 308L321 308L322 311L326 311L329 314L333 313L337 314L338 318L340 318L343 323L344 328L340 329L340 331L346 332L347 331L348 332L351 331L355 332L357 335L362 332L367 332L367 329L369 328L369 334L375 338L379 336L389 339L390 337L393 337L396 333L399 332L404 335L407 335L407 338L403 340L405 342L405 343L410 343L410 344L414 346L417 351L419 352L421 351L423 354L419 360L415 358L416 360L414 364L410 365L409 367L407 367L405 371L396 373L396 379L395 377L390 378L393 383L391 386L389 386L390 384L389 383L387 384L389 384L387 388L387 386L385 385L386 384L382 384L381 379L380 380L380 382L378 379L376 379L377 381L375 380L374 374L377 372L373 373L372 376L374 380L372 381L374 381L373 382L377 386L375 386L377 387L372 388L374 387L371 387L373 385L370 385L370 382L368 384L363 384Z"/>
+<path data-land="제주" d="M242 536L243 537L242 539L244 540L244 542L245 540L245 541L244 543L245 544L243 544L242 548L240 550L237 556L232 556L230 559L223 559L218 563L212 562L209 564L207 562L203 562L200 564L197 562L195 564L195 567L193 567L184 558L185 552L191 547L192 544L195 543L196 541L207 538L210 536L221 534L222 532L224 533L231 531L236 532L237 534Z"/>
+</g>
+<g>
+<path data-map-line="서울" d="M76 38H154L251 150"/>
+<path data-map-line="인천" d="M76 104H154L226 159"/>
+<path data-map-line="경기" d="M76 170H154L256 172"/>
+<path data-map-line="충남" d="M76 236H154L260 221"/>
+<path data-map-line="세종" d="M76 302H154L270 249"/>
+<path data-map-line="전북" d="M76 368H154L261 312"/>
+<path data-map-line="광주" d="M76 434H154L238 379"/>
+<path data-map-line="전남" d="M76 500H154L306 418"/>
+<path data-map-line="제주" d="M76 566H154L209 539"/>
+<path data-map-line="강원" d="M560 75H480L308 118"/>
+<path data-map-line="충북" d="M560 141H480L290 238"/>
+<path data-map-line="대전" d="M560 207H480L279 264"/>
+<path data-map-line="경북" d="M560 273H480L360 284"/>
+<path data-map-line="대구" d="M560 339H480L375 310"/>
+<path data-map-line="울산" d="M560 405H480L431 342"/>
+<path data-map-line="부산" d="M560 471H480L410 379"/>
+<path data-map-line="경남" d="M560 537H480L381 372"/>
+</g>
+<g>
+<circle data-pin="101" cx="250" cy="146" r="5.6">
+<title>서울대학교병원</title>
+</circle>
+<circle data-pin="102" cx="252" cy="154" r="5.6">
+<title>모엠의원</title>
+</circle>
+<circle data-pin="103" cx="259" cy="168" r="5.6">
+<title>분당서울대학교병원</title>
+</circle>
+<circle data-pin="104" cx="253" cy="175" r="5.6">
+<title>아주대학교병원</title>
+</circle>
+<circle data-pin="105" cx="226" cy="159" r="5.6">
+<title>발머스한의원 인천점</title>
+</circle>
+<circle data-pin="106" cx="308" cy="118" r="5.6">
+<title>강원대학교병원</title>
+</circle>
+<circle data-pin="107" cx="279" cy="264" r="5.6">
+<title>대전 맥스웰의원</title>
+</circle>
+<circle data-pin="108" cx="270" cy="249" r="5.6">
+<title>블랑피부과의원</title>
+</circle>
+<circle data-pin="109" cx="290" cy="238" r="5.6">
+<title>서울엔피부과의원</title>
+</circle>
+<circle data-pin="110" cx="260" cy="221" r="5.6">
+<title>순천향대학교 부속 천안병원</title>
+</circle>
+<circle data-pin="111" cx="238" cy="379" r="5.6">
+<title>발머스한의원 광주점</title>
+</circle>
+<circle data-pin="112" cx="306" cy="418" r="5.6">
+<title>여수전남병원 헤어센터</title>
+</circle>
+<circle data-pin="113" cx="261" cy="312" r="5.6">
+<title>전북대학교병원 피부과</title>
+</circle>
+<circle data-pin="114" cx="410" cy="379" r="5.6">
+<title>맥스웰피부과의원 부산점</title>
+</circle>
+<circle data-pin="115" cx="375" cy="310" r="5.6">
+<title>경북대학교병원 모발센터</title>
+</circle>
+<circle data-pin="116" cx="431" cy="342" r="5.6">
+<title>발머스한의원 울산점</title>
+</circle>
+<circle data-pin="117" cx="360" cy="284" r="5.6">
+<title>리움피부과의원</title>
+</circle>
+<circle data-pin="118" cx="381" cy="372" r="5.6">
+<title>발머스한의원 창원점</title>
+</circle>
+<circle data-pin="119" cx="209" cy="539" r="5.6">
+<title>연세모벨르의원 제주점</title>
+</circle>
+</g>
+</svg>
+<button type="button" data-province="서울" aria-pressed="false" aria-controls="map-list" style="left:11.95%;top:6.27%">서울 <span>2</span>
+</button>
+<button type="button" data-province="인천" aria-pressed="false" aria-controls="map-list" style="left:11.95%;top:17.16%">인천 <span>1</span>
+</button>
+<button type="button" data-province="경기" aria-pressed="false" aria-controls="map-list" style="left:11.95%;top:28.05%">경기 <span>2</span>
+</button>
+<button type="button" data-province="충남" aria-pressed="false" aria-controls="map-list" style="left:11.95%;top:38.94%">충남 <span>1</span>
+</button>
+<button type="button" data-province="세종" aria-pressed="false" aria-controls="map-list" style="left:11.95%;top:49.83%">세종 <span>1</span>
+</button>
+<button type="button" data-province="전북" aria-pressed="false" aria-controls="map-list" style="left:11.95%;top:60.73%">전북 <span>1</span>
+</button>
+<button type="button" data-province="광주" aria-pressed="false" aria-controls="map-list" style="left:11.95%;top:71.62%">광주 <span>1</span>
+</button>
+<button type="button" data-province="전남" aria-pressed="false" aria-controls="map-list" style="left:11.95%;top:82.51%">전남 <span>1</span>
+</button>
+<button type="button" data-province="제주" aria-pressed="false" aria-controls="map-list" style="left:11.95%;top:93.40%">제주 <span>1</span>
+</button>
+<button type="button" data-province="강원" aria-pressed="false" aria-controls="map-list" style="left:88.05%;top:12.38%">강원 <span>1</span>
+</button>
+<button type="button" data-province="충북" aria-pressed="false" aria-controls="map-list" style="left:88.05%;top:23.27%">충북 <span>1</span>
+</button>
+<button type="button" data-province="대전" aria-pressed="false" aria-controls="map-list" style="left:88.05%;top:34.16%">대전 <span>1</span>
+</button>
+<button type="button" data-province="경북" aria-pressed="false" aria-controls="map-list" style="left:88.05%;top:45.05%">경북 <span>1</span>
+</button>
+<button type="button" data-province="대구" aria-pressed="false" aria-controls="map-list" style="left:88.05%;top:55.94%">대구 <span>1</span>
+</button>
+<button type="button" data-province="울산" aria-pressed="false" aria-controls="map-list" style="left:88.05%;top:66.83%">울산 <span>1</span>
+</button>
+<button type="button" data-province="부산" aria-pressed="false" aria-controls="map-list" style="left:88.05%;top:77.72%">부산 <span>1</span>
+</button>
+<button type="button" data-province="경남" aria-pressed="false" aria-controls="map-list" style="left:88.05%;top:88.61%">경남 <span>1</span>
+</button>
+</div>
+<p class="n-source">통계청 2018년 시도 경계를 단순화한 약도 · <a target="_blank" rel="noopener noreferrer" href="https://github.com/southkorea/southkorea-maps/tree/master/kostat/2018">지도 출처</a>
+</p>
+</div>
+<div class="n-results">
+<div class="n-summary">
+<strong data-map-count role="status">전국 19곳</strong>
+<button type="button" data-go-compare disabled>두 곳 비교</button>
+</div>
+<div data-map-picked>
+</div>
+<div id="map-list" tabindex="0" role="region" aria-label="병원 검색 결과">
+<article data-national-id="106" data-place="강원" data-care="clinic" data-lat="37.8749716" data-lng="127.7444857">
+<div class="n-title">
+<h3>강원대학교병원</h3>
+<button type="button" data-mark aria-pressed="false" aria-label="강원대학교병원 찜하기">♡ 찜</button>
+</div>
+<p class="n-address">강원특별자치도 춘천시 백령로 156</p>
+<div class="n-meta">강원 · 피부과·클리닉 <span data-distance>
+</span>
+</div>
+<div class="n-links">
+<a href="tel:033-258-2000" aria-label="강원대학교병원 전화 033-258-2000">033-258-2000</a>
+<a href="https://knuh.or.kr/medical/medical_01_25_02.asp" target="_blank" rel="noopener noreferrer" aria-label="강원대학교병원 공식 진료 안내 (새 창)">진료 안내</a>
+<a href="https://map.kakao.com/link/map/%EA%B0%95%EC%9B%90%EB%8C%80%ED%95%99%EA%B5%90%EB%B3%91%EC%9B%90,37.8749716,127.7444857" target="_blank" rel="noopener noreferrer" aria-label="강원대학교병원 카카오맵 (새 창)">카카오맵 ↗</a>
+<button type="button" data-pick aria-label="강원대학교병원 비교 선택" aria-pressed="false">비교 선택</button>
+</div>
+</article>
+<article data-national-id="115" data-place="대구" data-care="transplant" data-lat="35.8665591" data-lng="128.6038548">
+<div class="n-title">
+<h3>경북대학교병원 모발센터</h3>
+<button type="button" data-mark aria-pressed="false" aria-label="경북대학교병원 모발센터 찜하기">♡ 찜</button>
+</div>
+<p class="n-address">대구광역시 중구 동덕로 130</p>
+<div class="n-meta">대구 · 모발이식 <span data-distance>
+</span>
+</div>
+<div class="n-links">
+<a href="tel:053-200-6114" aria-label="경북대학교병원 모발센터 전화 053-200-6114">053-200-6114</a>
+<a href="https://www.knuh.kr/content/02doctor/01_02.asp?ct_idx=1026" target="_blank" rel="noopener noreferrer" aria-label="경북대학교병원 모발센터 공식 진료 안내 (새 창)">진료 안내</a>
+<a href="https://map.kakao.com/link/map/%EA%B2%BD%EB%B6%81%EB%8C%80%ED%95%99%EA%B5%90%EB%B3%91%EC%9B%90%20%EB%AA%A8%EB%B0%9C%EC%84%BC%ED%84%B0,35.8665591,128.6038548" target="_blank" rel="noopener noreferrer" aria-label="경북대학교병원 모발센터 카카오맵 (새 창)">카카오맵 ↗</a>
+<button type="button" data-pick aria-label="경북대학교병원 모발센터 비교 선택" aria-pressed="false">비교 선택</button>
+</div>
+</article>
+<article data-national-id="107" data-place="대전" data-care="transplant" data-lat="36.353127205285" data-lng="127.37904536826">
+<div class="n-title">
+<h3>대전 맥스웰의원</h3>
+<button type="button" data-mark aria-pressed="false" aria-label="대전 맥스웰의원 찜하기">♡ 찜</button>
+</div>
+<p class="n-address">대전광역시 서구 대덕대로 227, 동서빌딩 2층</p>
+<div class="n-meta">대전 · 모발이식 <span data-distance>
+</span>
+</div>
+<div class="n-links">
+<a href="tel:042-710-5824" aria-label="대전 맥스웰의원 전화 042-710-5824">042-710-5824</a>
+<a href="https://daejeon.maxwellhair.com/transplant/" target="_blank" rel="noopener noreferrer" aria-label="대전 맥스웰의원 공식 진료 안내 (새 창)">진료 안내</a>
+<a href="https://map.kakao.com/link/map/%EB%8C%80%EC%A0%84%20%EB%A7%A5%EC%8A%A4%EC%9B%B0%EC%9D%98%EC%9B%90,36.353127205285,127.37904536826" target="_blank" rel="noopener noreferrer" aria-label="대전 맥스웰의원 카카오맵 (새 창)">카카오맵 ↗</a>
+<button type="button" data-pick aria-label="대전 맥스웰의원 비교 선택" aria-pressed="false">비교 선택</button>
+</div>
+</article>
+<article data-national-id="117" data-place="경북" data-care="clinic" data-lat="36.1381742" data-lng="128.4208364">
+<div class="n-title">
+<h3>리움피부과의원</h3>
+<button type="button" data-mark aria-pressed="false" aria-label="리움피부과의원 찜하기">♡ 찜</button>
+</div>
+<p class="n-address">경상북도 구미시 산호대로29길 20-7, 태양주빌딩 2층</p>
+<div class="n-meta">경북 · 피부과·클리닉 <span data-distance>
+</span>
+</div>
+<div class="n-links">
+<a href="tel:054-476-1010" aria-label="리움피부과의원 전화 054-476-1010">054-476-1010</a>
+<a href="https://riumskin.com/hair-issues" target="_blank" rel="noopener noreferrer" aria-label="리움피부과의원 공식 진료 안내 (새 창)">진료 안내</a>
+<a href="https://map.kakao.com/link/map/%EB%A6%AC%EC%9B%80%ED%94%BC%EB%B6%80%EA%B3%BC%EC%9D%98%EC%9B%90,36.1381742,128.4208364" target="_blank" rel="noopener noreferrer" aria-label="리움피부과의원 카카오맵 (새 창)">카카오맵 ↗</a>
+<button type="button" data-pick aria-label="리움피부과의원 비교 선택" aria-pressed="false">비교 선택</button>
+</div>
+</article>
+<article data-national-id="114" data-place="부산" data-care="transplant" data-lat="35.1572688" data-lng="129.057942">
+<div class="n-title">
+<h3>맥스웰피부과의원 부산점</h3>
+<button type="button" data-mark aria-pressed="false" aria-label="맥스웰피부과의원 부산점 찜하기">♡ 찜</button>
+</div>
+<p class="n-address">부산광역시 부산진구 서면로 74, 아이온시티 12층</p>
+<div class="n-meta">부산 · 모발이식 <span data-distance>
+</span>
+</div>
+<div class="n-links">
+<a href="tel:051-806-5824" aria-label="맥스웰피부과의원 부산점 전화 051-806-5824">051-806-5824</a>
+<a href="https://busan.maxwellhair.com/transplant/" target="_blank" rel="noopener noreferrer" aria-label="맥스웰피부과의원 부산점 공식 진료 안내 (새 창)">진료 안내</a>
+<a href="https://map.kakao.com/link/map/%EB%A7%A5%EC%8A%A4%EC%9B%B0%ED%94%BC%EB%B6%80%EA%B3%BC%EC%9D%98%EC%9B%90%20%EB%B6%80%EC%82%B0%EC%A0%90,35.1572688,129.057942" target="_blank" rel="noopener noreferrer" aria-label="맥스웰피부과의원 부산점 카카오맵 (새 창)">카카오맵 ↗</a>
+<button type="button" data-pick aria-label="맥스웰피부과의원 부산점 비교 선택" aria-pressed="false">비교 선택</button>
+</div>
+</article>
+<article data-national-id="102" data-place="서울" data-care="transplant" data-lat="37.49863208292" data-lng="127.02804526637">
+<div class="n-title">
+<h3>모엠의원</h3>
+<button type="button" data-mark aria-pressed="false" aria-label="모엠의원 찜하기">♡ 찜</button>
+</div>
+<p class="n-address">서울특별시 강남구 테헤란로 101, 이즈타워 5층</p>
+<div class="n-meta">서울 · 모발이식 <span data-distance>
+</span>
+</div>
+<div class="n-links">
+<a href="tel:02-552-0301" aria-label="모엠의원 전화 02-552-0301">02-552-0301</a>
+<a href="https://www.moem-hair.com/about/location/" target="_blank" rel="noopener noreferrer" aria-label="모엠의원 공식 진료 안내 (새 창)">진료 안내</a>
+<a href="https://map.kakao.com/link/map/%EB%AA%A8%EC%97%A0%EC%9D%98%EC%9B%90,37.49863208292,127.02804526637" target="_blank" rel="noopener noreferrer" aria-label="모엠의원 카카오맵 (새 창)">카카오맵 ↗</a>
+<button type="button" data-pick aria-label="모엠의원 비교 선택" aria-pressed="false">비교 선택</button>
+</div>
+</article>
+<article data-national-id="111" data-place="광주" data-care="oriental" data-lat="35.156364" data-lng="126.847797">
+<div class="n-title">
+<h3>발머스한의원 광주점</h3>
+<button type="button" data-mark aria-pressed="false" aria-label="발머스한의원 광주점 찜하기">♡ 찜</button>
+</div>
+<p class="n-address">광주 서구 상무중앙로 103, 307호</p>
+<div class="n-meta">광주 · 한의원 <span data-distance>
+</span>
+</div>
+<div class="n-links">
+<a href="tel:1661-8501" aria-label="발머스한의원 광주점 전화 1661-8501">1661-8501</a>
+<a href="https://www.balmers.co.kr/branch/gwangju" target="_blank" rel="noopener noreferrer" aria-label="발머스한의원 광주점 공식 진료 안내 (새 창)">진료 안내</a>
+<a href="https://map.kakao.com/link/map/%EB%B0%9C%EB%A8%B8%EC%8A%A4%ED%95%9C%EC%9D%98%EC%9B%90%20%EA%B4%91%EC%A3%BC%EC%A0%90,35.156364,126.847797" target="_blank" rel="noopener noreferrer" aria-label="발머스한의원 광주점 카카오맵 (새 창)">카카오맵 ↗</a>
+<button type="button" data-pick aria-label="발머스한의원 광주점 비교 선택" aria-pressed="false">비교 선택</button>
+</div>
+</article>
+<article data-national-id="116" data-place="울산" data-care="oriental" data-lat="35.5408053" data-lng="129.3270245">
+<div class="n-title">
+<h3>발머스한의원 울산점</h3>
+<button type="button" data-mark aria-pressed="false" aria-label="발머스한의원 울산점 찜하기">♡ 찜</button>
+</div>
+<p class="n-address">울산광역시 남구 번영로 174, 레전드빌딩 301호</p>
+<div class="n-meta">울산 · 한의원 <span data-distance>
+</span>
+</div>
+<div class="n-links">
+<a href="tel:1661-8501" aria-label="발머스한의원 울산점 전화 1661-8501">1661-8501</a>
+<a href="https://www.balmers.co.kr/branch/ulsan" target="_blank" rel="noopener noreferrer" aria-label="발머스한의원 울산점 공식 진료 안내 (새 창)">진료 안내</a>
+<a href="https://map.kakao.com/link/map/%EB%B0%9C%EB%A8%B8%EC%8A%A4%ED%95%9C%EC%9D%98%EC%9B%90%20%EC%9A%B8%EC%82%B0%EC%A0%90,35.5408053,129.3270245" target="_blank" rel="noopener noreferrer" aria-label="발머스한의원 울산점 카카오맵 (새 창)">카카오맵 ↗</a>
+<button type="button" data-pick aria-label="발머스한의원 울산점 비교 선택" aria-pressed="false">비교 선택</button>
+</div>
+</article>
+<article data-national-id="105" data-place="인천" data-care="oriental" data-lat="37.4465692" data-lng="126.703496">
+<div class="n-title">
+<h3>발머스한의원 인천점</h3>
+<button type="button" data-mark aria-pressed="false" aria-label="발머스한의원 인천점 찜하기">♡ 찜</button>
+</div>
+<p class="n-address">인천광역시 남동구 인하로507번길 74, 유진빌딩 301호</p>
+<div class="n-meta">인천 · 한의원 <span data-distance>
+</span>
+</div>
+<div class="n-links">
+<a href="tel:032-437-3020" aria-label="발머스한의원 인천점 전화 032-437-3020">032-437-3020</a>
+<a href="https://www.balmers.co.kr/branch/incheon" target="_blank" rel="noopener noreferrer" aria-label="발머스한의원 인천점 공식 진료 안내 (새 창)">진료 안내</a>
+<a href="https://map.kakao.com/link/map/%EB%B0%9C%EB%A8%B8%EC%8A%A4%ED%95%9C%EC%9D%98%EC%9B%90%20%EC%9D%B8%EC%B2%9C%EC%A0%90,37.4465692,126.703496" target="_blank" rel="noopener noreferrer" aria-label="발머스한의원 인천점 카카오맵 (새 창)">카카오맵 ↗</a>
+<button type="button" data-pick aria-label="발머스한의원 인천점 비교 선택" aria-pressed="false">비교 선택</button>
+</div>
+</article>
+<article data-national-id="118" data-place="경남" data-care="oriental" data-lat="35.223097" data-lng="128.6871951">
+<div class="n-title">
+<h3>발머스한의원 창원점</h3>
+<button type="button" data-mark aria-pressed="false" aria-label="발머스한의원 창원점 찜하기">♡ 찜</button>
+</div>
+<p class="n-address">경상남도 창원시 성산구 원이대로 678, 9층</p>
+<div class="n-meta">경남 · 한의원 <span data-distance>
+</span>
+</div>
+<div class="n-links">
+<a href="tel:1661-8501" aria-label="발머스한의원 창원점 전화 1661-8501">1661-8501</a>
+<a href="https://www.balmers.co.kr/branch/changwon" target="_blank" rel="noopener noreferrer" aria-label="발머스한의원 창원점 공식 진료 안내 (새 창)">진료 안내</a>
+<a href="https://map.kakao.com/link/map/%EB%B0%9C%EB%A8%B8%EC%8A%A4%ED%95%9C%EC%9D%98%EC%9B%90%20%EC%B0%BD%EC%9B%90%EC%A0%90,35.223097,128.6871951" target="_blank" rel="noopener noreferrer" aria-label="발머스한의원 창원점 카카오맵 (새 창)">카카오맵 ↗</a>
+<button type="button" data-pick aria-label="발머스한의원 창원점 비교 선택" aria-pressed="false">비교 선택</button>
+</div>
+</article>
+<article data-national-id="103" data-place="경기" data-care="clinic" data-lat="37.350244089827" data-lng="127.12343690805">
+<div class="n-title">
+<h3>분당서울대학교병원</h3>
+<button type="button" data-mark aria-pressed="false" aria-label="분당서울대학교병원 찜하기">♡ 찜</button>
+</div>
+<p class="n-address">경기도 성남시 분당구 구미로173번길 82</p>
+<div class="n-meta">경기 · 피부과·클리닉 <span data-distance>
+</span>
+</div>
+<div class="n-links">
+<a href="tel:1588-3369" aria-label="분당서울대학교병원 전화 1588-3369">1588-3369</a>
+<a href="https://www.snubh.org/dh/module/drIntroduce.do?DP_CD=HAIRBISH&amp;MENU_ID=002" target="_blank" rel="noopener noreferrer" aria-label="분당서울대학교병원 공식 진료 안내 (새 창)">진료 안내</a>
+<a href="https://map.kakao.com/link/map/%EB%B6%84%EB%8B%B9%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%EB%B3%91%EC%9B%90,37.350244089827,127.12343690805" target="_blank" rel="noopener noreferrer" aria-label="분당서울대학교병원 카카오맵 (새 창)">카카오맵 ↗</a>
+<button type="button" data-pick aria-label="분당서울대학교병원 비교 선택" aria-pressed="false">비교 선택</button>
+</div>
+</article>
+<article data-national-id="108" data-place="세종" data-care="clinic" data-lat="36.508401224774" data-lng="127.26244066512">
+<div class="n-title">
+<h3>블랑피부과의원</h3>
+<button type="button" data-mark aria-pressed="false" aria-label="블랑피부과의원 찜하기">♡ 찜</button>
+</div>
+<p class="n-address">세종특별자치시 절재로 194, 중앙타운 301·302호</p>
+<div class="n-meta">세종 · 피부과·클리닉 <span data-distance>
+</span>
+</div>
+<div class="n-links">
+<a href="tel:044-905-1100" aria-label="블랑피부과의원 전화 044-905-1100">044-905-1100</a>
+<a href="https://sites.google.com/view/blancskin/" target="_blank" rel="noopener noreferrer" aria-label="블랑피부과의원 공식 진료 안내 (새 창)">진료 안내</a>
+<a href="https://map.kakao.com/link/map/%EB%B8%94%EB%9E%91%ED%94%BC%EB%B6%80%EA%B3%BC%EC%9D%98%EC%9B%90,36.508401224774,127.26244066512" target="_blank" rel="noopener noreferrer" aria-label="블랑피부과의원 카카오맵 (새 창)">카카오맵 ↗</a>
+<button type="button" data-pick aria-label="블랑피부과의원 비교 선택" aria-pressed="false">비교 선택</button>
+</div>
+</article>
+<article data-national-id="101" data-place="서울" data-care="clinic" data-lat="37.5796661" data-lng="126.9989631">
+<div class="n-title">
+<h3>서울대학교병원</h3>
+<button type="button" data-mark aria-pressed="false" aria-label="서울대학교병원 찜하기">♡ 찜</button>
+</div>
+<p class="n-address">서울특별시 종로구 대학로 101</p>
+<div class="n-meta">서울 · 피부과·클리닉 <span data-distance>
+</span>
+</div>
+<div class="n-links">
+<a href="tel:1588-5700" aria-label="서울대학교병원 전화 1588-5700">1588-5700</a>
+<a href="https://www.snuh.org/m/reservation/meddept/DM/mainDoctor.do" target="_blank" rel="noopener noreferrer" aria-label="서울대학교병원 공식 진료 안내 (새 창)">진료 안내</a>
+<a href="https://map.kakao.com/link/map/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%EB%B3%91%EC%9B%90,37.5796661,126.9989631" target="_blank" rel="noopener noreferrer" aria-label="서울대학교병원 카카오맵 (새 창)">카카오맵 ↗</a>
+<button type="button" data-pick aria-label="서울대학교병원 비교 선택" aria-pressed="false">비교 선택</button>
+</div>
+</article>
+<article data-national-id="109" data-place="충북" data-care="clinic" data-lat="36.617198" data-lng="127.5177625">
+<div class="n-title">
+<h3>서울엔피부과의원</h3>
+<button type="button" data-mark aria-pressed="false" aria-label="서울엔피부과의원 찜하기">♡ 찜</button>
+</div>
+<p class="n-address">충청북도 청주시 상당구 중고개로 137, 6층 601~604호</p>
+<div class="n-meta">충북 · 피부과·클리닉 <span data-distance>
+</span>
+</div>
+<div class="n-links">
+<a href="tel:043-284-1300" aria-label="서울엔피부과의원 전화 043-284-1300">043-284-1300</a>
+<a href="https://www.csderma.kr/treatments/alopecia-care" target="_blank" rel="noopener noreferrer" aria-label="서울엔피부과의원 공식 진료 안내 (새 창)">진료 안내</a>
+<a href="https://map.kakao.com/link/map/%EC%84%9C%EC%9A%B8%EC%97%94%ED%94%BC%EB%B6%80%EA%B3%BC%EC%9D%98%EC%9B%90,36.617198,127.5177625" target="_blank" rel="noopener noreferrer" aria-label="서울엔피부과의원 카카오맵 (새 창)">카카오맵 ↗</a>
+<button type="button" data-pick aria-label="서울엔피부과의원 비교 선택" aria-pressed="false">비교 선택</button>
+</div>
+</article>
+<article data-national-id="110" data-place="충남" data-care="clinic" data-lat="36.802343264618" data-lng="127.1355351187">
+<div class="n-title">
+<h3>순천향대학교 부속 천안병원</h3>
+<button type="button" data-mark aria-pressed="false" aria-label="순천향대학교 부속 천안병원 찜하기">♡ 찜</button>
+</div>
+<p class="n-address">충청남도 천안시 동남구 순천향6길 31</p>
+<div class="n-meta">충남 · 피부과·클리닉 <span data-distance>
+</span>
+</div>
+<div class="n-links">
+<a href="tel:1577-7523" aria-label="순천향대학교 부속 천안병원 전화 1577-7523">1577-7523</a>
+<a href="https://www.schmc.ac.kr/cheonan/doctr/home.do?doctrNo=131&amp;key=2945" target="_blank" rel="noopener noreferrer" aria-label="순천향대학교 부속 천안병원 공식 진료 안내 (새 창)">진료 안내</a>
+<a href="https://map.kakao.com/link/map/%EC%88%9C%EC%B2%9C%ED%96%A5%EB%8C%80%ED%95%99%EA%B5%90%20%EB%B6%80%EC%86%8D%20%EC%B2%9C%EC%95%88%EB%B3%91%EC%9B%90,36.802343264618,127.1355351187" target="_blank" rel="noopener noreferrer" aria-label="순천향대학교 부속 천안병원 카카오맵 (새 창)">카카오맵 ↗</a>
+<button type="button" data-pick aria-label="순천향대학교 부속 천안병원 비교 선택" aria-pressed="false">비교 선택</button>
+</div>
+</article>
+<article data-national-id="104" data-place="경기" data-care="clinic" data-lat="37.27813523429" data-lng="127.04767022708">
+<div class="n-title">
+<h3>아주대학교병원</h3>
+<button type="button" data-mark aria-pressed="false" aria-label="아주대학교병원 찜하기">♡ 찜</button>
+</div>
+<p class="n-address">경기도 수원시 영통구 월드컵로 164</p>
+<div class="n-meta">경기 · 피부과·클리닉 <span data-distance>
+</span>
+</div>
+<div class="n-links">
+<a href="tel:1688-6114" aria-label="아주대학교병원 전화 1688-6114">1688-6114</a>
+<a href="https://hosp.ajoumc.or.kr/dept/deptView.do?deptNo=26" target="_blank" rel="noopener noreferrer" aria-label="아주대학교병원 공식 진료 안내 (새 창)">진료 안내</a>
+<a href="https://map.kakao.com/link/map/%EC%95%84%EC%A3%BC%EB%8C%80%ED%95%99%EA%B5%90%EB%B3%91%EC%9B%90,37.27813523429,127.04767022708" target="_blank" rel="noopener noreferrer" aria-label="아주대학교병원 카카오맵 (새 창)">카카오맵 ↗</a>
+<button type="button" data-pick aria-label="아주대학교병원 비교 선택" aria-pressed="false">비교 선택</button>
+</div>
+</article>
+<article data-national-id="112" data-place="전남" data-care="clinic" data-lat="34.7450673" data-lng="127.7280181">
+<div class="n-title">
+<h3>여수전남병원 헤어센터</h3>
+<button type="button" data-mark aria-pressed="false" aria-label="여수전남병원 헤어센터 찜하기">♡ 찜</button>
+</div>
+<p class="n-address">전남 여수시 좌수영로 49</p>
+<div class="n-meta">전남 · 피부과·클리닉 <span data-distance>
+</span>
+</div>
+<div class="n-links">
+<a href="tel:061-640-7575" aria-label="여수전남병원 헤어센터 전화 061-640-7575">061-640-7575</a>
+<a href="https://www.yscnhosp.com/dept_2010119?DCODE=19" target="_blank" rel="noopener noreferrer" aria-label="여수전남병원 헤어센터 공식 진료 안내 (새 창)">진료 안내</a>
+<a href="https://map.kakao.com/link/map/%EC%97%AC%EC%88%98%EC%A0%84%EB%82%A8%EB%B3%91%EC%9B%90%20%ED%97%A4%EC%96%B4%EC%84%BC%ED%84%B0,34.7450673,127.7280181" target="_blank" rel="noopener noreferrer" aria-label="여수전남병원 헤어센터 카카오맵 (새 창)">카카오맵 ↗</a>
+<button type="button" data-pick aria-label="여수전남병원 헤어센터 비교 선택" aria-pressed="false">비교 선택</button>
+</div>
+</article>
+<article data-national-id="119" data-place="제주" data-care="transplant" data-lat="33.4856476" data-lng="126.4784954">
+<div class="n-title">
+<h3>연세모벨르의원 제주점</h3>
+<button type="button" data-mark aria-pressed="false" aria-label="연세모벨르의원 제주점 찜하기">♡ 찜</button>
+</div>
+<p class="n-address">제주특별자치도 제주시 노형로 407, 4층 401호</p>
+<div class="n-meta">제주 · 모발이식 <span data-distance>
+</span>
+</div>
+<div class="n-links">
+<a href="tel:064-745-2784" aria-label="연세모벨르의원 제주점 전화 064-745-2784">064-745-2784</a>
+<a href="https://www.mobellejj.co.kr/" target="_blank" rel="noopener noreferrer" aria-label="연세모벨르의원 제주점 공식 진료 안내 (새 창)">진료 안내</a>
+<a href="https://map.kakao.com/link/map/%EC%97%B0%EC%84%B8%EB%AA%A8%EB%B2%A8%EB%A5%B4%EC%9D%98%EC%9B%90%20%EC%A0%9C%EC%A3%BC%EC%A0%90,33.4856476,126.4784954" target="_blank" rel="noopener noreferrer" aria-label="연세모벨르의원 제주점 카카오맵 (새 창)">카카오맵 ↗</a>
+<button type="button" data-pick aria-label="연세모벨르의원 제주점 비교 선택" aria-pressed="false">비교 선택</button>
+</div>
+</article>
+<article data-national-id="113" data-place="전북" data-care="clinic" data-lat="35.8479659" data-lng="127.1410598">
+<div class="n-title">
+<h3>전북대학교병원 피부과</h3>
+<button type="button" data-mark aria-pressed="false" aria-label="전북대학교병원 피부과 찜하기">♡ 찜</button>
+</div>
+<p class="n-address">전북특별자치도 전주시 덕진구 건지로 20</p>
+<div class="n-meta">전북 · 피부과·클리닉 <span data-distance>
+</span>
+</div>
+<div class="n-links">
+<a href="tel:1577-7877" aria-label="전북대학교병원 피부과 전화 1577-7877">1577-7877</a>
+<a href="https://www.jbuh.co.kr/prog/mdclStf/main/sub01_01/view.do?mdclCd=DT&amp;mdclStfEmplNo=21049" target="_blank" rel="noopener noreferrer" aria-label="전북대학교병원 피부과 공식 진료 안내 (새 창)">진료 안내</a>
+<a href="https://map.kakao.com/link/map/%EC%A0%84%EB%B6%81%EB%8C%80%ED%95%99%EA%B5%90%EB%B3%91%EC%9B%90%20%ED%94%BC%EB%B6%80%EA%B3%BC,35.8479659,127.1410598" target="_blank" rel="noopener noreferrer" aria-label="전북대학교병원 피부과 카카오맵 (새 창)">카카오맵 ↗</a>
+<button type="button" data-pick aria-label="전북대학교병원 피부과 비교 선택" aria-pressed="false">비교 선택</button>
+</div>
+</article>
+<div data-none hidden>
+<p>조건에 맞는 병원이 없어요.</p>
+<button type="button" data-show-map>전체 병원 보기</button>
+</div>
+</div>
+</div>
+</div>
+<p class="n-foot">17개 시도에서 공식 진료 안내를 확인한 19곳을 실었어요. 방문 전 진료 일정과 예약 여부를 확인하세요.</p>
+</section>
 <div class="lookup">
 <h2>목포시 피부과 검색</h2>
 <div class="place">
@@ -393,5 +883,14 @@
 <div id="steps" aria-live="polite">
 </div>
 </dialog>
+<template id="selfTemplate">
+<div class="selfHead">
+<h2 id="selfTitle">탈모 자가진단</h2>
+<button type="button" data-self-close aria-label="자가진단 닫기">닫기</button>
+</div>
+<p id="selfNotice">상담 전 변화를 정리해요. 닫으면 답변이 지워져요.</p>
+<div class="selfMain">
+</div>
+</template>
 </body>
 </html>

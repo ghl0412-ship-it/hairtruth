@@ -71,7 +71,7 @@ function memberCopy(name,body,visibility){
     body=body.replace(/(<a class="primary" href="hospitals\.html">병원 찾기 →<\/a>)\s*<button class="check" data-check>상담 준비하기<\/button>\s*<\/div>/,
       '$1\n<a class="receipt-start" href="/account.html#receipt">영수증 접수</a></div>\n'+shortcut)
       .replace('진료비를 비교하는','영수증으로 보는')
-      .replace(/목포시 피부과 \d+곳의 연락처를 확인하고<br> 병원에서 안내받은 비용을 직접 비교해 보세요\./,
+      .replace(/전국 17개 시도 \d+곳의 진료 안내를 확인하고<br> 병원에서 안내받은 비용을 직접 비교해 보세요\./,
         visibility==='private'?'내가 낸 진료비를 기록해 보세요.':'병원별 진료비를 비교해 보세요.')
       .replace('양식 예시','예시 화면')
       .replace('>병원명</span>','>방문한 병원</span>')

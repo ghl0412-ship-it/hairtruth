@@ -151,7 +151,8 @@ dialog.addEventListener('close',()=>{
   opener?.focus();
 });
 const openMode=new URLSearchParams(location.search).get('open');
-if(openMode==='diag')openDiag();
+// 예전 자가진단 링크는 자가진단 창에서 처리하고, 상담 준비는 별도로 엽니다.
+if(openMode==='consult')openDiag();
 if(openMode==='auth'||openMode==='review')showToast(BETA_COLLECTION_NOTICE);
 
 // 지역 버튼은 검색어만 채운다. 구글 지도로 이동할 때는 사용자가 직접 검색 버튼을 누른다.
@@ -443,3 +444,350 @@ if(feed){
   window.addEventListener('focus',readFeed);
   setInterval(()=>{if(!document.hidden)readFeed()},15000);
 }
+/* 자동 생성 시작 · 아래 내용은 scripts 폴더에서 수정하세요. */
+;(function installSelfCheck(){
+  const template=document.getElementById('selfTemplate');
+  const triggers=document.querySelectorAll('[data-self-open]');
+  if(!template||!triggers.length)return;
+  // 시기와 부위, 가족력과 생활 변화 등을 상담 때 정리하는 참고 자료다.
+  // https://www.aad.org/public/diseases/hair-loss/treatment/diagnosis-treat
+  // https://www.nhs.uk/symptoms/hair-loss/
+  // 예산·성별로 진단명이나 치료 효과를 추측하지 않는다. 모든 질문에서 답하지 않을 수 있다.
+  const questions=[
+    ['부위','어느 부분이 가장 신경 쓰이나요?',['이마선이나 양쪽 관자놀이','정수리나 가르마','머리 전체','동그랗게 빠진 부분','잘 모르겠어요']],
+    ['시기','변화를 처음 느낀 지 얼마나 됐나요?',['6개월 미만','6개월 이상 1년 미만','1년 이상 3년 미만','3년 이상','잘 모르겠어요']],
+    ['가족력','가족 중 비슷한 변화가 있었나요?',['있어요','없어요','잘 모르겠어요']],
+    ['최근 변화','최근 6개월 사이에 가장 큰 변화는요?',['심한 스트레스','급격한 체중 변화','출산','그 밖의 변화','특별한 변화가 없어요']],
+    ['연령대','연령대를 알려주세요.',['10대 이하','20대','30대','40대','50대 이상']],
+    ['성별','성별을 알려주세요.',['여성','남성']],
+    ['비용','예산에 맞춰 무엇을 확인할까요?',['첫 방문 비용','한 달 예상 비용','전체 치료 비용','아직 정하지 않았어요']]
+  ];
+  function make(tag,label,cls=''){
+    const el=document.createElement(tag);
+    el.textContent=label;
+    el.className=cls;
+    return el;
+  }
+  function openSelfCheck(trigger){
+    if(document.querySelector('dialog[open]'))return;
+    const menuButton=document.querySelector('header .toggle');
+    // 휴대폰 메뉴가 접힌 후에는 숨겨진 버튼 대신 메뉴 열기 버튼으로 돌아간다.
+    if(menuButton?.getAttribute('aria-expanded')==='true')menuButton.click();
+    const panel=document.createElement('dialog');
+    panel.id='selfCheck';
+    panel.setAttribute('aria-labelledby','selfTitle');
+    panel.setAttribute('aria-describedby','selfNotice');
+    panel.append(template.content.cloneNode(true));
+    const body=panel.querySelector('.selfMain');
+    const answers=[];
+    let current=0;
+    function close(){
+      // 브라우저가 이전 페이지를 보존하는 경우에도 답변이 다시 나타나지 않게 한다.
+      if(!panel.isConnected)return;
+      answers.length=0;
+      body.replaceChildren();
+      if(panel.open)panel.close();
+      panel.remove();
+      window.removeEventListener('pagehide',close);
+      (trigger.getClientRects().length?trigger:menuButton)?.focus({preventScroll:true});
+    }
+    panel.addEventListener('close',close,{once:true});
+    panel.querySelector('[data-self-close]').onclick=close;
+    window.addEventListener('pagehide',close);
+    // 이용자가 선택한 답과 진료 때 물어볼 질문만 남긴다.
+    function summary(){
+      const list=make('dl','');
+      questions.forEach(([key,,options],index)=>{
+        const answer=options[answers[index]];
+        if(answer)list.append(make('dt',key),make('dd',answer));
+      });
+      if(list.childElementCount)body.append(list);
+      else body.append(make('p','선택한 답변이 없어요.'));
+      const symptom=['이마선이 변한 이유를 어떻게 확인하나요?','정수리와 가르마에서 어떤 점을 살펴보면 되나요?','머리 전체에 변화가 있는데 어떤 검사가 필요한가요?','동그랗게 빠진 부위를 어떻게 확인하면 될까요?'];
+      const change=['최근 스트레스와 관련이 있을까요?','갑작스러운 체중 변화와 관련이 있을까요?','출산과 관련이 있을까요?'];
+      const cost=['오늘 검사까지 받으면 총 얼마인가요?','한 달에 진료비와 약값을 합쳐 얼마인가요?','추가 방문을 포함한 전체 비용은 얼마인가요?'];
+      body.append(make('strong','병원에서 물어보세요'),make('p',symptom[answers[0]]||'원인을 알아보려면 무엇을 확인해야 하나요?'));
+      if(change[answers[3]])body.append(make('p',change[answers[3]]));
+      else if(answers[2]===0)body.append(make('p','가족력도 함께 고려해야 할까요?'));
+      if(cost[answers[6]])body.append(make('p',cost[answers[6]]));
+      body.append(make('p','답변만으로 탈모 여부나 원인은 알 수 없어요. 정확한 판단은 의료진과 상담하세요.','selfLimit'));
+    }
+    function draw(){
+      body.replaceChildren();
+      const done=current===questions.length;
+      const title=make('h3','');
+      title.id='selfQuestion';
+      title.tabIndex=-1;
+      if(!done)title.append(make('span',(current+1)+' / '+questions.length,'selfOrder'));
+      title.append(done?'내 답변 요약':questions[current][1]);
+      const footer=make('div','','selfFoot');
+      const next=make('button',done?'다시 시작':current===questions.length-1?'결과 보기':'다음','primary');
+      next.type='button';
+      body.append(title);
+      if(done)summary();
+      else{
+        const options=make('div','','selfOptions');
+        options.setAttribute('role','radiogroup');
+        options.setAttribute('aria-labelledby',title.id);
+        // 건너뛰기는 일반 답과 구분하고 이전으로 돌아가면 기존 선택을 보여 준다.
+        const choices=[...questions[current][2],'답하지 않기'];
+        next.disabled=answers[current]===undefined;
+        choices.forEach((value,index)=>{
+          const label=make('label','');
+          const input=make('input','');
+          input.type='radio';
+          input.autocomplete='off';
+          input.name='selfOption';
+          input.checked=answers[current]===index;
+          input.onchange=()=>{answers[current]=index;next.disabled=false};
+          label.append(input,value);
+          options.append(label);
+        });
+        body.append(options);
+      }
+      if(current){
+        const previous=make('button','이전','selfPrev');
+        previous.type='button';
+        previous.onclick=()=>{current--;draw()};
+        footer.append(previous);
+      }
+      next.onclick=()=>{
+        if(done){answers.length=0;current=0}
+        else if(answers[current]!==undefined)current++;
+        draw();
+      };
+      footer.append(next);
+      body.append(footer);
+      panel.scrollTop=0;
+      title.focus({preventScroll:true});
+    }
+    document.body.append(panel);
+    panel.showModal();
+    draw();
+  }
+  triggers.forEach(trigger=>trigger.addEventListener('click',()=>openSelfCheck(trigger)));
+  // 예전 사이트의 링크로 들어온 경우도 같은 문답으로 연결한다.
+  if(new URLSearchParams(location.search).get('open')==='diag')openSelfCheck(triggers[0]);
+})();
+// 같은 지도를 쓰는 홈과 병원 찾기에서만 실행합니다.
+;(()=>{
+  const area=document.getElementById('nationwide');
+  if(!area)return;
+  const one=s=>area.querySelector(s);
+  const all=s=>[...area.querySelectorAll(s)];
+  const list=one('#map-list'),query=one('#national-query'),none=one('[data-none]');
+  const note=one('[data-map-note]'),faves=one('[data-faves]'),compare=one('[data-go-compare]');
+  const locationButton=one('[data-location]'),km=one('[data-km]'),picked=one('[data-map-picked]');
+  const provinces=all('[data-province]'),types=all('[data-kind]');
+  const aliases={서울:'서울특별시',인천:'인천광역시',부산:'부산광역시',대구:'대구광역시',광주:'광주광역시',
+    대전:'대전광역시',울산:'울산광역시',세종:'세종특별자치시',경기:'경기도',강원:'강원도 강원특별자치도',
+    충북:'충청북도',충남:'충청남도',전북:'전라북도 전북특별자치도',전남:'전라남도',경북:'경상북도',경남:'경상남도',제주:'제주도 제주특별자치도'};
+  const clean=s=>s.normalize('NFC').replace(/[\s·-]/gu,'').toLowerCase();
+  // '서울'만 쓰면 서울 지역을 찾고, '분당서울'처럼 이름을 이어 쓰면 병원명을 찾습니다.
+  const regionNames=new Map();
+  for(const [region,long] of Object.entries(aliases)){
+    for(const word of [region,...long.split(' ')])regionNames.set(word,region);
+  }
+  function matches(c,t){
+    if(regionNames.has(t))return c.place===regionNames.get(t);
+    return c.parts.some(p=>p.includes(t))||
+      (/^[ㄱ-ㅎ]+$/u.test(t)&&c.initials.some(p=>p.includes(t)));
+  }
+  // 한글 한 글자에는 모음 21개와 받침 28개가 있어 순번을 나누면 초성을 얻습니다.
+  const initial=s=>s.replace(/[가-힣]/gu,c=>'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'[Math.floor((c.charCodeAt(0)-44032)/588)]);
+  const cards=all('article[data-national-id]').map(node=>{
+    const {nationalId:id,place,care,lat,lng}=node.dataset;
+    const name=node.querySelector('h3').textContent;
+    const parts=[name,node.querySelector('.n-address').textContent,node.querySelector('a[href^="tel:"]').textContent,
+      place,aliases[place],types.find(t=>t.dataset.kind===care).textContent,'탈모'].map(clean);
+    return {node,id,place,care,lat:Number(lat),lng:Number(lng),name,parts,initials:parts.map(initial),
+      pin:one('[data-pin="'+id+'"]'),mark:node.querySelector('[data-mark]'),pick:node.querySelector('[data-pick]'),
+      distance:node.querySelector('[data-distance]')};
+  });
+  const byId=new Map(cards.map(c=>[c.id,c]));
+  const favorites=new Set(),selected=new Set();
+  const favoriteKey='ht.national.tab.v1';
+  let province='',kind='',onlyFavorites=false,distances=null,pending=false,request=0;
+
+  // 찜한 병원의 번호만 이 탭에서 기억합니다. 저장이 막혀도 검색과 비교는 계속됩니다.
+  function readFavorites(){
+    try{
+      const ids=JSON.parse(sessionStorage.getItem(favoriteKey)||'[]');
+      if(Array.isArray(ids)){
+        favorites.clear();
+        for(const id of ids)if(byId.has(id))favorites.add(id);
+      }
+    }catch{ /* 이 화면에서만 찜하기를 사용합니다. */ }
+  }
+  function toggleFavorite(id){
+    if(favorites.has(id))favorites.delete(id);else favorites.add(id);
+    try{
+      if(favorites.size)sessionStorage.setItem(favoriteKey,JSON.stringify([...favorites]));
+      else sessionStorage.removeItem(favoriteKey);
+      note.textContent=favorites.size?'찜한 병원은 이 탭을 닫으면 지워져요.':'';
+    }catch{note.textContent='이 브라우저에서는 현재 화면에서만 찜할 수 있어요.';}
+    render(false);
+  }
+  function pick(id){
+    if(selected.has(id))selected.delete(id);
+    else if(selected.size<2)selected.add(id);
+    else {note.textContent='비교할 두 곳을 골랐어요. 바꾸려면 선택한 병원 이름을 눌러 주세요.';return;}
+    note.textContent='';
+    render(false);
+  }
+  // 다른 지역을 찾아도 먼저 선택한 병원의 이름과 해제 버튼을 남겨 둡니다.
+  function showPicked(){
+    picked.replaceChildren();
+    for(const id of selected){
+      const name=byId.get(id).name;
+      const remove=document.createElement('button');
+      remove.type='button';
+      remove.textContent=name+' ×';
+      remove.setAttribute('aria-label',name+' 비교에서 제외');
+      remove.addEventListener('click',()=>{
+        pick(id);
+        (picked.querySelector('button')||query).focus({preventScroll:true});
+      });
+      picked.append(remove);
+    }
+    compare.disabled=selected.size!==2;
+    compare.textContent=selected.size===1?'한 곳 더 선택':'두 곳 비교';
+  }
+  function pressed(button,on){button.setAttribute('aria-pressed',String(on));}
+  function render(scroll=true){
+    const terms=query.value.trim().split(/\s+/).map(clean).filter(Boolean);
+    const totals=new Map();
+    let shown=0;
+    for(const c of cards){
+      const d=distances?.get(c.id);
+      const allowed=(!kind||c.care===kind)&&(!onlyFavorites||favorites.has(c.id))&&
+        (!km.value||d<=Number(km.value))&&terms.every(t=>matches(c,t));
+      if(allowed)totals.set(c.place,(totals.get(c.place)||0)+1);
+      const visible=allowed&&(!province||province===c.place);
+      c.node.hidden=!visible;
+      if(visible)shown++;
+      c.pin.classList.toggle('empty',!visible);
+      c.node.classList.remove('from-pin');
+      c.pin.classList.toggle('current',visible&&province===c.place);
+      c.distance.textContent=distances?'직선 '+(d<1?Math.round(d*1000)+'m':d.toFixed(1)+'km'):'';
+      pressed(c.mark,favorites.has(c.id));
+      c.mark.textContent=favorites.has(c.id)?'♥ 찜':'♡ 찜';
+      pressed(c.pick,selected.has(c.id));
+      c.pick.textContent=selected.has(c.id)?'선택 해제':'비교 선택';
+    }
+    for(const b of provinces){
+      const r=b.dataset.province,count=totals.get(r)||0;
+      const land=one('[data-land="'+r+'"]');
+      b.querySelector('span').textContent=String(count);
+      b.setAttribute('aria-label',r+' '+count+'곳');
+      pressed(b,r===province);
+      b.classList.toggle('empty',!count);
+      land.classList.toggle('empty',!count);
+      land.classList.toggle('current',r===province);
+      one('[data-map-line="'+r+'"]').classList.toggle('empty',!count||!!province&&r!==province);
+    }
+    for(const b of types)pressed(b,b.dataset.kind===kind);
+    pressed(faves,onlyFavorites);
+    faves.textContent='찜한 곳 '+favorites.size;
+    one('[data-map-count]').textContent=(province||'전국')+' '+shown+'곳';
+    none.hidden=!!shown;
+    none.querySelector('p').textContent=onlyFavorites&&!favorites.size?'아직 찜한 곳이 없어요.':'조건에 맞는 병원이 없어요.';
+    showPicked();
+    if(scroll)list.scrollTop=0;
+  }
+
+  // 위치를 보관하지 않고 이 화면에서만 병원까지의 직선거리를 계산합니다.
+  function distance({latitude,longitude},c){
+    const rad=Math.PI/180;
+    const a=Math.sin((c.lat-latitude)*rad/2)**2+
+      Math.cos(latitude*rad)*Math.cos(c.lat*rad)*Math.sin((c.lng-longitude)*rad/2)**2;
+    return 12742*Math.asin(Math.min(1,Math.sqrt(a)));
+  }
+  function sort(){
+    const order=distances?[...cards].sort((a,b)=>distances.get(a.id)-distances.get(b.id)):cards;
+    list.replaceChildren(...order.map(c=>c.node),none);
+    km.hidden=!distances;
+    pressed(locationButton,!!distances);
+    locationButton.textContent=distances?'내 위치 끄기':'내 주변 병원';
+    render();
+  }
+  function stop(){
+    // 권한 창이 열린 동안 초기화한 경우 늦게 도착한 응답도 무시합니다.
+    request++;
+    pending=false;
+    distances=null;
+    km.value='';
+    note.textContent='';
+    sort();
+  }
+  function nearby(){
+    if(distances||pending){stop();return;}
+    if(!navigator.geolocation){note.textContent='위치를 확인할 수 없어요. 지역을 선택하세요.';return;}
+    const seq=++request;
+    pending=true;
+    locationButton.textContent='위치 확인 취소';
+    note.textContent='현재 위치로 가까운 병원을 찾고 있어요.';
+    function denied(){
+      if(seq!==request)return;
+      stop();
+      note.textContent='위치를 확인할 수 없어요. 지역을 고르거나 위치 권한을 허용해 주세요.';
+    }
+    try{
+      navigator.geolocation.getCurrentPosition(({coords})=>{
+        if(seq!==request)return;
+        if(!Number.isFinite(coords?.latitude)||!Number.isFinite(coords?.longitude)){denied();return;}
+        pending=false;
+        distances=new Map(cards.map(c=>[c.id,distance(coords,c)]));
+        province='';
+        note.textContent='직선거리 기준이에요. 위치를 끄면 거리 정보가 지워져요.';
+        sort();
+      },denied,{timeout:9000,maximumAge:0,enableHighAccuracy:false});
+    }catch{denied();}
+  }
+  function reset(){
+    query.value='';
+    province=kind='';
+    onlyFavorites=false;
+    selected.clear();
+    stop();
+    query.focus({preventScroll:true});
+  }
+  function choose(r){
+    province=province===r?'':r;
+    render();
+  }
+  for(const b of provinces)b.addEventListener('click',()=>choose(b.dataset.province));
+  for(const p of all('[data-land]'))p.addEventListener('click',()=>choose(p.dataset.land));
+  for(const b of types)b.addEventListener('click',()=>{kind=b.dataset.kind;render();});
+  for(const c of cards){
+    // 수도권처럼 점이 여러 개인 지역은 클릭한 병원을 바로 찾을 수 있게 목록에서 짚어 줍니다.
+    c.pin.addEventListener('click',()=>{
+      if(c.node.hidden)return;
+      province=c.place;
+      render();
+      c.node.classList.add('from-pin');
+      c.node.scrollIntoView({block:'nearest'});
+    });
+    c.mark.addEventListener('click',()=>toggleFavorite(c.id));
+    c.pick.addEventListener('click',()=>pick(c.id));
+  }
+  query.addEventListener('input',()=>{
+    // 지역 버튼을 누른 후 다른 지역을 입력했을 때 이전 조건 때문에 사라지지 않게 합니다.
+    const exact=query.value.trim().split(/\s+/).find(word=>regionNames.has(word));
+    if(exact&&province!==regionNames.get(exact))province='';
+    render();
+  });
+  faves.addEventListener('click',()=>{onlyFavorites=!onlyFavorites;render();});
+  compare.addEventListener('click',()=>{
+    if(selected.size===2)location.href='price.html?pair='+[...selected].join(',')+'#compare';
+  });
+  one('[data-reset-map]').addEventListener('click',reset);
+  one('[data-show-map]').addEventListener('click',reset);
+  locationButton.addEventListener('click',nearby);
+  km.addEventListener('change',()=>render());
+  window.addEventListener('pagehide',()=>{if(pending||distances)stop();});
+  window.addEventListener('pageshow',e=>{if(e.persisted){readFavorites();render(false);}});
+  readFavorites();
+  km.value='';
+  render();
+})();

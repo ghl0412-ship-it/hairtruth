@@ -1,8 +1,18 @@
 import {clinics,source,updated} from './clinic-data.mjs'
 // 공통 메뉴와 본문을 정적 HTML로 만든다. 배포 서버는 별도 빌드 없이 HTML을 제공한다.
-import {writeFileSync} from 'node:fs'
+import {readFileSync,writeFileSync} from 'node:fs'
+import {nationwide,nationalNames,nationalCount} from './national-map.mjs'
+import {selfButton,selfStyle,selfMarkup,selfScript} from './self-check.mjs'
 import {fileURLToPath} from 'node:url'
 const root = fileURLToPath(new URL('../', import.meta.url))
+// 기존 배포 파일 수를 유지하고, 다시 만들 때는 이전에 붙인 부분만 교체합니다.
+function includeParts(file,parts){
+  const marker='/* 자동 생성 시작 · 아래 내용은 scripts 폴더에서 수정하세요. */'
+  const base=readFileSync(root+file,'utf8').split(marker)[0].trimEnd()
+  writeFileSync(root+file,[base,marker,...parts.map(part=>part.trim()),''].join('\n').replaceAll('\r\n','\n'))
+}
+includeParts('shared.js',[selfScript,readFileSync(root+'scripts/map-browser.js','utf8')])
+includeParts('site.css',[selfStyle,readFileSync(root+'scripts/map.css','utf8')])
 const survey='https://docs.google.com/forms/d/e/1FAIpQLSfzLDILyNgFxTaTLzO3Gt4l86FhPUPzcrwuTO4UfRlKgAgMlQ/viewform'
 const hira='https://www.hira.or.kr/npay/index.do'
 const stats='https://opendata.hira.or.kr/op/opc/selectNonReimburseInfo.do'
@@ -14,15 +24,15 @@ const ext=(url,label,style='')=>`<a class="out ${style}" href="${url}" target="_
 const pageMeta={
   "index": [
     "탈모 진료비 비교와 상담 준비 | 헤어트루스",
-    "목포시 피부과 연락처를 찾고 두 병원의 진찰료, 약값, 검사비를 같은 기준으로 비교하세요. 처음 방문할 때 물어볼 질문도 정리할 수 있습니다."
+    "전국 탈모 병원을 지도에서 찾고 두 곳에서 안내받은 진료비를 비교하세요. 목포시 피부과 연락처와 첫 방문 상담 질문도 확인할 수 있습니다."
   ],
   "guide": [
     "탈모 치료별 비용과 상담 질문 | 헤어트루스",
     "약값과 진찰료, 모발이식 견적 단위, 검사비 등 탈모 진료 전 확인할 질문을 치료별로 찾아보세요."
   ],
   "hospitals": [
-    "목포시 피부과 찾기와 견적 비교 | 헤어트루스",
-    "목포시 보건소 공개 목록에서 동 이름과 도로명으로 피부과를 찾아보세요. 탈모 진료 여부는 방문 전 병원에 확인하세요."
+    "전국 탈모 병원 지도와 견적 비교 | 헤어트루스",
+    "지역과 진료 분야로 탈모 병원을 찾고 병원별 연락처와 공식 진료 안내를 확인하세요. 목포시 보건소의 피부과 목록도 별도로 볼 수 있습니다."
   ],
   "price": [
     "탈모 진료비 비교 계산기 | 헤어트루스",
@@ -80,9 +90,9 @@ const directory=`<div class="lookup"><h2>목포시 피부과 검색</h2>
 </div>`
 // 예시 영수증도 사진에서 실제로 확인하는 결제일과 총액 위주로 보여 준다.
 const home=`<section class="hero"><div class="wrap split"><div>
-<div class="kicker">목포시 피부과 · 전국 지도 검색</div>
+<div class="kicker">전국 탈모 병원 지도 · 진료비 비교</div>
 <h1>광고 없이,<br><em>진료비를 비교하는</em><br>탈모 병원 정보</h1>
-<p class="lead">목포시 피부과 ${clinics.length}곳의 연락처를 확인하고<br> 병원에서 안내받은 비용을 직접 비교해 보세요.</p>
+<p class="lead">전국 17개 시도 ${nationalCount}곳의 진료 안내를 확인하고<br> 병원에서 안내받은 비용을 직접 비교해 보세요.</p>
 <div class="actions"><a class="primary" href="hospitals.html">병원 찾기 →</a>${check}</div></div>
 <aside class="hero-receipt"><div class="rc-paper">
 <div class="rc-head"><span class="rc-brand">헤어트루스 영수증 후기</span><span class="rc-sample">양식 예시</span></div>
@@ -92,14 +102,14 @@ const home=`<section class="hero"><div class="wrap split"><div>
 <a class="rc-cta" href="reviews.html">후기 접수 안내</a></aside>
 </div></section>
 <div class="strip"><div class="wrap survey"><b>두 병원의 견적을 받으셨나요?</b><a href="price.html#compare">진료비 비교하기 →</a></div></div>
-<div class="wrap">${directory}
+<div class="wrap">${nationwide}${directory}
 <div class="browse">${[['guide','치료 가이드','치료별 상담 질문'],['qa','자주 묻는 질문','진료비와 후기 접수 안내'],['ranking','병원 순위','인증 후기 집계 현황']].map(([url,title,sub])=>`<a href="${url}.html"><b>${title}</b><p>${sub}</p></a>`).join('')}</div></div>`
 // 비교에 필요한 금액만 입력받고 모르는 금액은 0원과 구분한다.
 const compare=`<section id="compare"><h2>두 병원 견적 비교</h2>
 <p>같은 기간과 횟수로 받은 견적을 원 단위로 적어 주세요.</p>
 <div class="unit-box"><label for="quote-unit">비교 기준</label><select id="quote-unit"><option>1회</option><option>1개월</option><option>3개월</option><option>전체 기간</option></select><span>입력 금액은 그대로 두고 기준만 바꿔요.</span></div>
 <p id="cost-help">별도 비용이 없으면 <b>0</b>, 모르면 빈칸으로 두세요.</p>
-<div class="cost-grid" data-names="${clinics.map(c=>c[2].replaceAll('-','')+':'+c[0]).join('|')}"><span>항목</span>${['A','B'].map(n=>`<strong data-name>병원 ${n}</strong>`).join('')}
+<div class="cost-grid" data-names="${clinics.map(c=>c[2].replaceAll('-','')+':'+c[0]).join('|')}|${nationalNames}"><span>항목</span>${['A','B'].map(n=>`<strong data-name>병원 ${n}</strong>`).join('')}
 ${['진찰료','검사비','약값','시술·기타'].map(item=>`<span>${item}</span>${['A','B'].map(n=>`<input inputmode="numeric" autocomplete="off" aria-describedby="cost-help" aria-label="병원 ${n} ${item} (원)" data-cost="${n}" placeholder="미확인">`).join('')}`).join('')}
 <strong>합계</strong><b data-total>—</b><b data-total>—</b></div>
 <p role="status" id="difference"></p><div id="per-item" hidden><h3>항목별 차이</h3><ul></ul></div>
@@ -117,9 +127,10 @@ ${compare}
 ${row('병원에 전화할 때','약의 이름과 용량, 처방 기간, 진찰료와 약값 포함 여부를 같은 조건으로 물어보세요.',check)}
 ${row('비급여 진료비 통계','건강보험심사평가원에서 공개한 항목별 통계입니다.',ext(stats,'통계 보기'))}
 ${row('의약품 정보','식품의약품안전처에서 성분과 허가 정보를 확인하세요. 약값 정보는 제공하지 않습니다.',ext(drugs,'의약품안전나라'))}`
-const hospitals=`${head('병원 찾기','목포시 피부과 '+clinics.length+'곳 중 두 곳을 골라 견적을 비교해 보세요. <a href="#nationwide">다른 지역 찾기</a>')}
-${directory.replace('<h2>목포시 피부과 검색</h2>','<h2 class="sr">목포시 피부과 검색</h2>')}
-<h2 id="nationwide">전국 지도 검색</h2>
+// 병원 찾기 페이지에서는 지도 제목을 그대로 페이지 제목으로 써서 같은 안내를 반복하지 않습니다.
+const hospitals=`${nationwide.replace('<h2 id="map-heading">','<h1 id="map-heading">').replace('</h2>','</h1>')}
+${directory}
+<h2>다른 지역 지도 검색</h2>
 <p>아래 지역을 선택하면 검색어가 입력돼요. 지도에서 검색을 눌러야 외부로 연결돼요.</p>
 <div class="districts map-presets" role="group" aria-label="다른 지역 빠른 입력">${['광주광역시','전남 무안군','전남 순천시','서울특별시','부산광역시'].map(name=>`<button data-region="${name}">${name}</button>`).join('')}</div>
 <form class="place" action="https://www.google.com/maps/search/" target="_blank" rel="noopener noreferrer" method="get">
@@ -195,7 +206,7 @@ for(const [key,content] of Object.entries(pages)){
 <header><div class="wrap bar">${brand}
 <button class="toggle" aria-expanded="false" aria-controls="menu">메뉴</button>
 <nav id="menu" aria-label="주 메뉴">${Object.entries(nav).map(([id,n])=>`<a href="${id}.html"${key===id?' aria-current="page"':''}>${n}</a>`).join('')}
-${ext(survey,'베타 설문','mobile-only')}${check}</nav></div></header>
+${ext(survey,'베타 설문','mobile-only')}${selfButton}${check}</nav></div></header>
 <main id="main" class="${key==='index'?'home':'inside wrap'}">${content}</main>
 <footer><div class="wrap">
 <div class="bottom">${brand}<nav aria-label="관련 링크"><a href="terms.html">이용약관(초안)</a><a href="privacy.html">개인정보 처리방침(초안)</a>${ext(blog,'블로그')}${ext(chat,'오픈채팅')}${ext(survey,'베타 설문')}</nav></div>
@@ -207,6 +218,7 @@ ${ext(survey,'베타 설문','mobile-only')}${check}</nav></div></header>
 <p data-count-status role="status"></p><ul data-count-list hidden></ul></details></div></footer>
 <dialog aria-labelledby="dialogTitle"><div class="bar"><h2 id="dialogTitle">상담 준비하기</h2><button data-close aria-label="상담 준비 닫기">닫기</button></div>
 <p>병원에 가져갈 질문을 정리해요. 답변은 이 창을 닫으면 사라집니다.</p><div id="steps" aria-live="polite"></div></dialog>
+${selfMarkup}
 </body>
 </html>\n`
   writeFileSync(root+key+'.html',html.replaceAll('><','>\n<'))

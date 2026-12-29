@@ -42,6 +42,8 @@ function practiceService(db,socialFactory){
     "create table vault.decrypted_secrets(decrypted_secret text,name text unique);"+
     "create function vault.create_secret(text,text) returns void language sql as $$insert into vault.decrypted_secrets values($1,$2);$$;");
   db.exec("set ht.install_target='fresh-member-v1';"+schema('individual'));
+  // 질문·답변은 창을 닫으면 사라지는 연습용 DB에만 설치합니다. 실제 서버 설치본은 바뀌지 않습니다.
+  db.exec(require('node:fs').readFileSync(path.join(__dirname,'care-questions.sql'),'utf8'));
   db.exec("select ht_care_ops.initialize('"+scope+"');");
   // 글자와 사진이 SQL 명령으로 해석되지 않도록 안전하게 바꿔 전달한다.
   const param=value=>"convert_from(decode('"+Buffer.from(value).toString('hex')+"','hex'),'UTF8')";
@@ -53,7 +55,7 @@ function practiceService(db,socialFactory){
     const hex=raw.match(/answer = "([a-f0-9]+)"/)?.[1];
     if(!hex)throw Error('연습 응답 없음');
     return Response.json(JSON.parse(Buffer.from(hex,'hex').toString()));
-  },socialFactory);
+  },socialFactory,true);
   function nominate(name){
     const proof=fresh();
     db.exec("select ht_care.nominate('"+scope+"',id,'"+digest(proof)+"') from ht_care.members where handle='"+digest('id:'+name)+"';");
@@ -129,6 +131,31 @@ function practiceButtons({staff,name,password,site,solo}){
       document.title='① 회원 · 헤어트루스 연습';
       document.documentElement.classList.add('practice');
       banner.textContent='실제 정보는 입력하지 마세요. 연습 계정 만들기 →';
+      // 연습 브라우저는 외부 통신을 차단합니다. 깨진 탭을 열거나 실수로 전화를 걸지 않도록 먼저 설명합니다.
+      function explain(event,phone){
+        event.preventDefault();
+        if(document.getElementById('practiceExternal'))return;
+        const box=document.createElement('dialog');
+        box.id='practiceExternal';
+        box.setAttribute('aria-label','연습 창 안내');
+        const message=document.createElement('p');
+        message.textContent=phone?'연습 창에서는 전화를 걸지 않아요.':'연습 창에서는 외부 사이트를 열지 않아요. 입력한 내용은 전송되지 않았어요.';
+        const button=document.createElement('button');
+        button.type='button';
+        button.textContent='확인';
+        button.onclick=()=>box.close();
+        box.addEventListener('close',()=>box.remove(),{once:true});
+        box.append(message,button);
+        document.body.append(box);
+        box.showModal();
+      }
+      document.addEventListener('click',event=>{
+        const link=event.target.closest('a[href]');
+        if(link&&link.origin!==site)explain(event,link.protocol==='tel:');
+      },true);
+      document.addEventListener('submit',event=>{
+        if(new URL(event.target.action).origin!==site)explain(event,false);
+      },true);
       const receipt=document.querySelector('.hero .rc-paper');
       if(!receipt)return;
       receipt.querySelector('.rc-sample').textContent='연습용 예시';
@@ -204,10 +231,19 @@ async function practice({headless=true,startHome=false,afterReply,viewport=null,
     const examples=reference?require('./review-references.cjs'):null;
     const {sample,compact}=examples?examples.prepareExamples(db):{sample:await samplePhoto(false),compact:await samplePhoto(true)};
     const [terms,privacy]=documents({operator:'연습 운영자',privacyOfficer:'연습 담당자',contact:'test@example.invalid',age:14,visibility:'individual'});
-    const html=memberPage(project,14,'individual');
+    // 연습 창에서만 회원 Q&A를 켭니다. 브라우저에서 표시를 바꿔도 실제 서버는 게시 요청을 받지 않습니다.
+    const html=memberPage(project,14,'individual').replace('<html lang="ko"','<html data-questions="on" lang="ko"');
     // 홈페이지도 이 PC 안에서만 제공한다. 외부 링크나 실제 웹 서버에는 요청을 보내지 않는다.
     const pages=new Map([['/account.html',html],['/terms.html',terms],['/privacy.html',privacy]]);
     const site=sitePages('member','individual');
+    // 회원 연습판에서도 기존 자주 묻는 질문을 함께 볼 수 있습니다.
+    const qa=site.get('qa.html');
+    qa.body=qa.body.replace(/<h1>자주 묻는 질문<\/h1>\s*<p class="lead">[^<]*<\/p>/,
+      '<h1>커뮤니티 Q&amp;A</h1><p class="lead">연습용 글만 남겨 주세요. 연습 브라우저를 종료하면 모두 지워져요.</p>'+
+      '<div class="actions"><a class="primary" href="/account.html#questions">회원 질문과 답변 보기 →</a></div>'+
+      '<h2>자주 묻는 질문</h2>');
+    if(!html.includes('data-questions="on"')||!qa.body.includes('/account.html#questions'))
+      throw Error('연습용 질문과 답변 연결 확인 필요');
     // 사용자에게 보여 줄 때만 새 연습 창을 크게 연다. 기존 브라우저 창은 그대로 둔다.
     browser=await chromium.launch({channel:'chrome',headless,args:headless?[]:['--start-maximized']});
     const options={viewport,serviceWorkers:'block',acceptDownloads:false};
@@ -290,7 +326,8 @@ async function practice({headless=true,startHome=false,afterReply,viewport=null,
     return {staff,member,reader,errors,close,browser};
   }catch(e){await close();throw e}
 }
-module.exports={practice};
+// 화면과 서버의 권한 검사가 같은 임시 회원 환경을 쓰도록 준비 절차를 공유합니다.
+module.exports={practice,practiceService};
 
 // 실행 파일을 더블클릭했을 때만 브라우저를 보인다. 자동 검사는 화면을 띄우지 않는다.
 async function main(){

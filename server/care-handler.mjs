@@ -95,6 +95,29 @@ export function receiptPattern(pixels,width,height){
   return pattern;
 }
 const support={report:'id reason',resolve:'id decision checked',issues:'',revise:'id',catalog:'',unshare:'id'};
+// 질문에는 회원이 직접 공개에 동의한 글만 받는다. 작성자와 권한은 서버가 로그인 상태에서 확인한다.
+const postFields={questions:'',ask:'topic text consent',answer:'id text consent',removePost:'id'};
+const topics=['비용·가격','모발이식','약물치료','두피관리','여성탈모','기타'];
+function validPost(text){
+  if(typeof text!=='string'||!text||text!==text.trim()||[...text].length>300)return false;
+  // 전각 문자 등 모양만 다른 문자를 같은 기준으로 검사한다. 줄바꿈 외의 숨은 제어 문자는 거절한다.
+  const simple=text.normalize('NFKC');
+  if(/[\p{Cc}\p{Cf}\p{Cs}]/u.test(simple.replaceAll('\n','')))return false;
+  // 태그, 메일, 링크, 전화번호와 긴 식별 번호는 다른 회원에게 노출하지 않는다.
+  return !/[<>@]|(?:https?|ftp|tel|mailto|javascript|data)\s*:|www\s*\.|[a-z0-9가-힣-]\s*\.\s*(?:[a-z]{2,63}|한국)|(?:[0-9][\s.()\-+]*){8}|(?:[0-9]{1,3}\.){3}[0-9]{1,3}|[a-f0-9]{32}/iu.test(simple);
+}
+function questionRows(items){
+  // DB가 나중에 다른 항목을 돌려줘도 계정 번호, 로그인 값, 동의 시각 등은 브라우저에 보내지 않는다.
+  const post=({id,text,mine})=>{
+    if(!uuid(id)||!validPost(text)||typeof mine!=='boolean')throw Error('글 확인 필요');
+    return {id,text,mine};
+  };
+  if(!Array.isArray(items))throw Error('목록 확인 필요');
+  return items.map(item=>{
+    if(!topics.includes(item.topic)||!Array.isArray(item.answers))throw Error('질문 확인 필요');
+    return {...post(item),topic:item.topic,answers:item.answers.map(post)};
+  });
+}
 const fields={
   signup:'username password terms privacy',login:'username password',reset:'username recovery password',
   withdraw:'password',logout:'',status:'',feed:'',claim:'proof',verify:'otp',lock:'',queue:'',photo:'id',remove:'id',
@@ -190,7 +213,7 @@ function matchesSample(pixels,w,h){
     return true;
   });
 }
-export function careHandler(region,rpc,{samplesOnly=true,service=false,release=false}={}){
+export function careHandler(region,rpc,{samplesOnly=true,service=false,release=false,questions=false}={}){
   return async req=>{
     const headers={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer',
       'Access-Control-Allow-Origin':'null','Access-Control-Allow-Methods':'POST, OPTIONS',
@@ -211,13 +234,16 @@ export function careHandler(region,rpc,{samplesOnly=true,service=false,release=f
        !/^application\/json(?:\s*;\s*charset=utf-8)?$/i.test(req.headers.get('content-type')||''))return fail('invalid');
     try{
       const body=await read(req);
-      if(!body||typeof body.action!=='string'||
-        !(Object.hasOwn(fields,body.action)||(service&&Object.hasOwn(support,body.action))))return fail('invalid');
+      if(!body||typeof body.action!=='string')return fail('invalid');
+      // 일반 시험판과 운영 후보에서는 설정이 없으므로 질문 요청이 DB에 도달하지 않는다.
+      const post=service&&release&&questions===true&&Object.hasOwn(postFields,body.action);
+      if(!post&&!Object.hasOwn(fields,body.action)&&!(service&&Object.hasOwn(support,body.action)))return fail('invalid');
       const {action,lab,token}=body;
       // 실제 표시 범위를 별도로 기록하는 회원용 서버에만 공개 철회 기능이 있다.
       if(action==='unshare'&&!release)return fail('invalid');
       const guest=['signup','login','reset'].includes(action);
-      const keys=['action','lab',...(guest?[]:['token']),...(fields[action]??support[action]).split(' ').filter(Boolean)];
+      const required=post?postFields[action]:fields[action]??support[action];
+      const keys=['action','lab',...(guest?[]:['token']),...required.split(' ').filter(Boolean)];
       // 화면의 체크를 건너뛴 요청도 검사한다. 미성년자의 답변은 부모의 신원 인증과 구별한다.
       if(release&&action==='signup'){
         const adult=body.ageBand==='adult'&&body.guardianDeclared===false;
@@ -283,6 +309,15 @@ export function careHandler(region,rpc,{samplesOnly=true,service=false,release=f
           next=random();
           args.next=await digest(next);
         }
+      }else if(action==='ask'||action==='answer'){
+        if(body.consent!==true||typeof body.text!=='string')return fail('invalid');
+        if(action==='ask'){
+          if(!topics.includes(body.topic))return fail('invalid');
+          args.topic=body.topic;
+        }
+        const text=body.text.replace(/\r\n?/g,'\n').trim();
+        if(!validPost(text))return send(400,{error:'글은 1~300자로 적고 연락처, 긴 번호, 링크와 태그는 빼 주세요.'});
+        Object.assign(args,{text,consent:true});
       }else if(action==='claim'){
         if(!code(body.proof))return fail('forbidden');
         args.proof=await digest(body.proof);
@@ -349,6 +384,7 @@ export function careHandler(region,rpc,{samplesOnly=true,service=false,release=f
       if(action==='verify'&&result.error==='forbidden')return send(403,{error:'인증번호가 틀렸거나 이미 사용했어요. 앱의 새 번호를 확인하세요.'});
       if(action==='verify'&&result.error==='slow')return send(429,{error:'시도 횟수를 초과했어요. 10분 후 다시 시도하세요.'});
       if(result.error)return fail(result.error);
+      if(post&&action==='questions')return send(200,{items:questionRows(result.items)});
       if(action==='claim')return send(200,{setupKey:activationKey(result.setup)});
       // 응답 필드를 허용 목록으로 제한한다. 사진·인증값·사용자 이름은 후기 목록에 포함하지 않는다.
       if(action==='status'||action==='queue'){

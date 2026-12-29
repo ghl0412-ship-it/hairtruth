@@ -157,9 +157,10 @@ async function check(){
   await page.click('#toCompare');await page.waitForSelector('#comparison [data-compare-id]');
   assert.equal(await page.isVisible('#sample'),false);
   assert.doesNotMatch(await page.locator('body').innerText(),/가상 자료|가상 후기|가상 영수증|시험 계정|이 PC에/);
-  assert.equal(await page.locator('[data-compare-id]').count(),6);
+  // 새 전용 DB 설치 파일로 만든 임시 DB에도 전국 19곳과 기존 목포 6곳이 모두 있어야 한다.
+  assert.equal(await page.locator('[data-compare-id]').count(),25);
   assert.deepEqual(errors,[]);
-  console.log('PASS 비공개 Chrome에서 점검 안내, 접수 재개 후 가입 및 병원 6곳 조회, 브라우저에 서버 비밀값 없음');
+  console.log('PASS 비공개 Chrome에서 점검 안내, 접수 재개 후 가입 및 병원 25곳 조회, 브라우저에 서버 비밀값 없음');
   // 브라우저로 가입한 가상 계정에 승인 건을 만들어 철회 취소와 실행을 차례로 확인한다.
   phase='개인 내역 유지와 공개 철회 화면';
   const itemId=crypto.randomUUID();

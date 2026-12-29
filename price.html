@@ -40,6 +40,7 @@
 <a href="qa.html">Q&A</a>
 <a class="out mobile-only" href="https://docs.google.com/forms/d/e/1FAIpQLSfzLDILyNgFxTaTLzO3Gt4l86FhPUPzcrwuTO4UfRlKgAgMlQ/viewform" target="_blank" rel="noopener noreferrer">베타 설문<span class="sr"> (새 창)</span>
 </a>
+<button type="button" data-self-open aria-haspopup="dialog" aria-label="탈모 자가진단">자가진단</button>
 <button class="check" data-check>상담 준비하기</button>
 </nav>
 </div>
@@ -64,7 +65,7 @@
 <span>입력 금액은 그대로 두고 기준만 바꿔요.</span>
 </div>
 <p id="cost-help">별도 비용이 없으면 <b>0</b>, 모르면 빈칸으로 두세요.</p>
-<div class="cost-grid" data-names="0612837675:미세상피부과의원|0612430096:서울피부과의원|0612793355:우리고운피부과의원|0612826855:차피부과의원|0612852000:하당맑은피부과의원|0612432074:하얀피부과의원">
+<div class="cost-grid" data-names="0612837675:미세상피부과의원|0612430096:서울피부과의원|0612793355:우리고운피부과의원|0612826855:차피부과의원|0612852000:하당맑은피부과의원|0612432074:하얀피부과의원|101:서울대학교병원|102:모엠의원|103:분당서울대학교병원|104:아주대학교병원|105:발머스한의원 인천점|106:강원대학교병원|107:대전 맥스웰의원|108:블랑피부과의원|109:서울엔피부과의원|110:순천향대학교 부속 천안병원|111:발머스한의원 광주점|112:여수전남병원 헤어센터|113:전북대학교병원 피부과|114:맥스웰피부과의원 부산점|115:경북대학교병원 모발센터|116:발머스한의원 울산점|117:리움피부과의원|118:발머스한의원 창원점|119:연세모벨르의원 제주점">
 <span>항목</span>
 <strong data-name>병원 A</strong>
 <strong data-name>병원 B</strong>
@@ -174,5 +175,14 @@
 <div id="steps" aria-live="polite">
 </div>
 </dialog>
+<template id="selfTemplate">
+<div class="selfHead">
+<h2 id="selfTitle">탈모 자가진단</h2>
+<button type="button" data-self-close aria-label="자가진단 닫기">닫기</button>
+</div>
+<p id="selfNotice">상담 전 변화를 정리해요. 닫으면 답변이 지워져요.</p>
+<div class="selfMain">
+</div>
+</template>
 </body>
 </html>

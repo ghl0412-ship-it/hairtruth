@@ -4,6 +4,8 @@ const assert=require('node:assert/strict');
 const {randomBytes,randomUUID}=require('node:crypto');
 const {otp}=require('./care-otp-test.cjs');
 const {clinics}=require('../scripts/clinic-data.mjs');
+const {national}=require('../scripts/national-data.mjs');
+const {newClinicSQL}=require('./care-clinics.cjs');
 const code=()=>randomBytes(32).toString('hex');
 const {db,rpc}=require('./care-db.cjs')({operations:true,service:true});
 const ok=value=>assert.deepEqual(value,{ok:true});
@@ -33,7 +35,14 @@ try{
   const {session:outside}=signup(other);
   const {session:unverified}=signup(scope,staffHandle);
   const {session:trial}=signup(legacy);
+  // 목포 1~6번과 지도 101~119번을 모두 대조한다. 같은 번호를 쓰는 지점도 합쳐지면 안 된다.
   const expected=clinics.map(([name,address,phone],i)=>({id:i+1,name,address,phone,entries:[]}));
+  expected.push(...national.map(({id,name,address,tel})=>({id,name,address,phone:tel,entries:[]})));
+  expected.sort((a,b)=>a.id-b.id);
+  assert.deepEqual(expected.map(c=>c.id),[1,2,3,4,5,6,...Array.from({length:19},(_,i)=>101+i)]);
+  assert.deepEqual(expected.filter(c=>c.phone==='1661-8501').map(c=>c.id),[111,116,118]);
+  // 이미 설치한 DB에 새 설치용 목록을 다시 넣으려 하면 표나 자료를 바꾸기 전에 멈춘다.
+  assert.throws(()=>db.exec(newClinicSQL()),/P0001/);
   assert.deepEqual(catalog(author),expected);
   denied(call('catalog',outside),'denied');
   denied(call('catalog',code()),'denied');

@@ -78,7 +78,10 @@ async function check(){
     await member.click('#send');
     assert.equal(await member.locator('#clinic:invalid').count(),1);
     assert.equal(uploads,0);
-    await member.selectOption('#clinic','1');
+    // 대표전화가 같은 광주점과 울산점도 접수부터 검수, 승인까지 다른 병원으로 처리해야 한다.
+    assert.equal(await member.locator('#clinic optgroup option').count(),25);
+    await member.selectOption('#clinic','111');
+    assert.match(await member.textContent('#clinicAddress'),/상무중앙로 103/);
     await member.fill('#uploadReview',text);
     assert.equal(await member.innerText('#send'),'비공개 접수 후 후기 확인');
     // 390px 연습 화면에서 글을 입력한 뒤에도 접수 버튼까지 두 화면을 넘기지 않는다.
@@ -89,7 +92,7 @@ async function check(){
     assert.ok(await member.isVisible('#items [data-state="private"] .reviewText'));
     assert.equal(await member.inputValue('#items .reviewText'),text);
     // 글을 다시 쓰거나 병원을 다시 고르지 않아도 된다. 공개 동의는 반드시 새로 확인한다.
-    assert.equal(await member.inputValue('#items .correctClinic'),'1');
+    assert.equal(await member.inputValue('#items .correctClinic'),'111');
     assert.equal(requests,0);
     const scope='#items .scopeDetails';
     // 세부 안내를 펼치지 않아도 공개하지 않을 선택이 있음을 첫 화면에서 알려야 한다.
@@ -103,11 +106,11 @@ async function check(){
     assert.equal(await member.locator('#items .agree input:checked').count(),0);
     assert.equal(requests,0);
     console.log('PASS 사진만 접수와 후기 확인 버튼 구분, 누락 병원 안내, 공개 범위 확인 전후 자동 동의·검수 요청 없음');
-    await member.selectOption('#items .correctClinic','2');
+    await member.selectOption('#items .correctClinic','116');
     await member.check('#items .share');
     await member.check('#items .priceConsent');
     await press(member,'#refresh');
-    assert.equal(await member.inputValue('#items .correctClinic'),'2');
+    assert.equal(await member.inputValue('#items .correctClinic'),'116');
     assert.equal(await member.inputValue('#items .reviewText'),text);
     assert.equal(await member.locator('#items .agree input:checked').count(),0);
     await fit(member);
@@ -133,7 +136,8 @@ async function check(){
     await press(staff,'#queueRefresh');
     assert.equal(await staff.locator('#queue .inspect').count(),1);
     await press(staff,'#queue .inspect');
-    assert.equal(await staff.inputValue('#reviewClinic'),'2');
+    assert.equal(await staff.inputValue('#reviewClinic'),'116');
+    assert.match(await staff.textContent('#reviewAddress'),/번영로 174/);
     assert.ok((await staff.innerText('#selected')).includes(text));
     assert.equal(await staff.inputValue('#reviewMonth'),'2026-01');
     assert.equal(await staff.inputValue('#total'),'10000');
@@ -146,7 +150,8 @@ async function check(){
     stage='승인 후 비교 화면';
     await reader.bringToFront();
     await press(reader,'#catalogRefresh');
-    const result='[data-reviews-for="2"] [data-entry]';
+    const result='[data-reviews-for="116"] [data-entry]';
+    assert.ok((await reader.innerText('[data-reviews-for="116"]')).includes('울산점'));
     assert.equal(await reader.locator('[data-entry]').count(),1);
     assert.equal(await reader.locator(result+' .reviewCopy').textContent(),text);
     assert.match(await reader.innerText(result),/10,000원/);
@@ -177,7 +182,14 @@ async function check(){
     assert.equal(await reader.getAttribute('[data-compare-id="3"]','aria-pressed'),'true');
     await reader.fill('#clinicSearch','검색결과없음');
     await reader.click('.cp-empty button');
-    assert.equal(await reader.locator('[data-compare-id]:visible').count(),6);
+    assert.equal(await reader.locator('[data-compare-id]:visible').count(),25);
+    // 시·도 이름의 짧은 표기와 정식 표기를 모두 지원하는지 확인한다.
+    for(const key of ['경북 구미','경상북도 구미','ㄱㅂ ㄱㅁ']){
+      await reader.fill('#clinicSearch',key);
+      assert.equal(await reader.locator('[data-compare-id]:visible').count(),1);
+      assert.ok(await reader.isVisible('[data-compare-id="117"]'));
+    }
+    await reader.fill('#clinicSearch','');
     await reader.setViewportSize({width:320,height:640});
     await fit(reader);
     console.log('PASS 검색으로 가려진 선택 개별 해제와 교체, 결과 없음에서 전체 목록 복구');

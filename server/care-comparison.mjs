@@ -80,7 +80,8 @@ SOFTWARE.
     #comparison .cp-meta{font-size:14px;font-weight:600;color:var(--teal)}
     #comparison .cp-line label{display:flex;align-items:center;gap:7px;margin:0;min-height:44px;font-size:14px}
     #comparison .cp-line input{margin:0}
-    #comparison .cp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:10px}
+    /* 전국 병원 목록이 길어져도 선택한 병원과 비용표가 멀리 떨어지지 않게 한다. */
+    #comparison .cp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:10px;max-height:clamp(16rem,55vh,38rem);overflow-y:auto}
     #comparison .cp-choice{display:block;text-align:left;padding:14px 16px;background:var(--paper,#fffdfa);border-color:var(--line);font-size:16px;color:var(--ink)}
     #comparison .cp-choice[aria-pressed=true]{border-color:var(--teal);box-shadow:inset 3px 0 var(--teal);background:#edf5f1}
     #comparison .cp-choice:not(:disabled):hover{border-color:var(--teal)}
@@ -236,16 +237,21 @@ SOFTWARE.
     list.append(item);
     // 병원명 끝과 주소 시작이 이어져 엉뚱한 초성이 되지 않게 따로 계산해 둔다.
     const name=normalize(clinic.name),address=normalize(clinic.address);
-    return {clinic,item,words:name+address,initialName:getChoseong(name),initialAddress:getChoseong(address)};
+    // 지도에서 보던 짧은 지역명으로도 찾을 수 있다. 예를 들어 경상북도 구미시는 '경북 구미'로 검색된다.
+    const shortAddress=address.replace(/^경상([남북])도/,'경$1').replace(/^충청([남북])도/,'충$1')
+      .replace(/^목포시/,'전남목포시').replace(/^(..)(?:특별자치도|특별자치시|광역시|특별시|도)/,'$1');
+    // 기존의 '병원명 + 주소' 검색을 유지하고 줄인 지역명과 그 초성도 함께 찾는다.
+    return {clinic,item,words:[name+address,name+shortAddress],
+      initials:[getChoseong(name),getChoseong(address),getChoseong(shortAddress)]};
   });
   function filter(){
     const term=normalize(search.value);
     // 자음만 입력했을 때만 초성으로 찾는다. '사과'를 검색했다고 '서구'까지 나오면 안 된다.
     const initialTerm=/^[ㄱ-ㅎ\u1100-\u1112]+$/u.test(term)?getChoseong(term):'';
     let visible=0;
-    for(const {clinic,item,words,initialName,initialAddress} of buttons){
-      const matches=words.includes(term)||Boolean(initialTerm&&
-        (initialName.includes(initialTerm)||initialAddress.includes(initialTerm)));
+    for(const {clinic,item,words,initials:searchInitials} of buttons){
+      const matches=words.some(word=>word.includes(term))||
+        Boolean(initialTerm&&searchInitials.some(word=>word.includes(initialTerm)));
       item.hidden=!matches||(only.checked&&!hasData(clinic));
       if(!item.hidden)visible++;
     }

@@ -6,6 +6,8 @@ const root=path.join(__dirname,'..');
 const checks=[
   ['scripts/static-check.mjs'],['--check','shared.js'],['scripts/check-pages.mjs'],
   ['scripts/check-directory.cjs'],['scripts/check-service.cjs'],
+  // 기존 지도와 자가진단이 다른 화면 변경 뒤에도 실제 브라우저에서 열리는지 봅니다.
+  ['scripts/check-national.cjs'],['scripts/check-self-check.cjs'],
   ...['check-site-journey','check-step3','check-upgrade','check-service-db','check-comparison','check-moderation',
       'check-photo-privacy','check-care-photo','check-care-preview','check-care','check-care-db',
       'check-care-operations','check-restore','check-monitor','check-receipt-lab','care-ocr-test']
@@ -26,6 +28,8 @@ const checks=[
       // 작성자와 다른 회원의 창을 분리해 승인 전부터 등록·공개 철회까지 확인한다.
       // 처음 가입한 회원의 한 건과 두 병원의 후기를 함께 읽는 경우를 모두 확인한다.
       'check-registration','check-compare-reviews',
+      // 연습용 질문과 답변은 다른 회원의 글을 바꾸지 못하는지 서버와 화면 양쪽에서 검사합니다.
+      'check-questions-db','check-questions',
       // 고친 금액·결제 월을 검수자가 다시 확인해야만 승인 요청이 전달되는지 검사한다.
       'check-review-difference',
       // 화면을 가렸다가 돌아온 회원과 오래된 목록을 보고 있던 검수자도 같은 결과를 보는지 확인한다.

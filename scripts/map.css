@@ -1,0 +1,92 @@
+/* 전국 지도와 목포 보건소 목록의 자료 범위가 달라 두 구역을 분리합니다. */
+.inside:has(#nationwide){max-width:1120px}
+#nationwide,#local-area,.inside #nationwide:target{scroll-margin-top:88px}
+#nationwide{padding:12px 0 32px;border-bottom:1px solid var(--line);margin-bottom:30px}
+.home #nationwide{padding-top:48px;margin-bottom:0}
+#nationwide [hidden]{display:none}
+.n-heading,.n-tools,.n-query,.n-filters,.n-summary,.n-title,.n-links,[data-map-picked]{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.n-heading,.n-title,.n-summary{justify-content:space-between}
+.n-heading #map-heading{font:700 clamp(21px,2.3vw,30px)/1.4 'Noto Serif KR',serif}
+.n-heading a,.n-links,.n-meta,.n-foot,[data-map-note]{font-size:14px}
+.n-tools{margin:18px 0 12px}
+.n-query{flex:1;flex-wrap:nowrap;min-width:min(100%,290px);background:#fff;border:1px solid #b8b2a4;border-radius:8px;padding:0 6px}
+.n-query:focus-within{border-color:var(--teal)}
+#national-query{background:transparent;font:inherit;color:inherit;min-width:0;flex:1;width:0;padding:9px;border:0}
+#nationwide button,#nationwide select{font-size:14px;padding:8px 13px;line-height:1.4}
+#nationwide .n-query button,#nationwide [data-mark]{background:transparent;border:0;color:var(--teal);font-weight:600}
+#nationwide [data-mark]{padding:4px 0 4px 6px;min-height:34px}
+#nationwide [data-mark][aria-pressed=true]{color:#a73b25}
+#nationwide select{font-family:inherit;border:1px solid var(--line);border-radius:8px;min-height:44px}
+.n-filters{gap:7px}
+#nationwide .n-filters button{background:transparent;min-height:38px;border-radius:24px;border-color:#bdb5a7}
+#nationwide [data-faves]{margin-left:auto;background:transparent}
+#nationwide :is([data-kind],[data-faves],[data-pick],[data-location])[aria-pressed=true],#nationwide [data-go-compare]:enabled{background:var(--teal);border-color:var(--teal);color:#fff}
+[data-map-note]:not(:empty){margin-top:10px}
+.n-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2.8vw,38px);margin:18px 0 8px}
+.n-map{position:relative;aspect-ratio:636/606;background:#dfece8;border-radius:14px;isolation:isolate}
+.n-map svg{display:block;width:100%;height:100%}
+[data-land]{fill:#fffbef;stroke:#bfbba7;stroke-width:1;cursor:pointer}
+[data-land]:hover,[data-land].current{fill:#f6c799}
+[data-land].empty{fill:#eaeae0}
+[data-map-line]{stroke:#5b817f;stroke-width:1.3;fill:none;pointer-events:none}
+[data-map-line].empty,[data-pin].empty{opacity:0}
+[data-pin]{fill:#af4129;stroke:#fff;stroke-width:1.6;cursor:pointer}
+[data-pin].empty{pointer-events:none}
+[data-pin]:hover{fill:var(--teal)}
+#map-list article.from-pin{background:#e2eee9;padding-left:10px}
+[data-pin].current{fill:#a23721;stroke-width:2;r:7px}
+#nationwide [data-province]{position:absolute;transform:translate(-50%,-50%);padding:0;width:19%;min-height:0;height:8.9%;font-size:clamp(12px,1.15vw,15px);border:1px solid #87aaa4;color:#174e50;background:#fffef9;border-radius:7px;white-space:nowrap}
+#nationwide [data-province] span{margin-left:3px;font-variant-numeric:tabular-nums}
+#nationwide [data-province].empty{border-color:transparent;color:#61695f;background:#edf3ef}
+#nationwide [data-province]:hover,#nationwide [data-province][aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.n-source,.n-foot{font-size:13px;margin-top:9px}
+.n-results{min-width:0;display:flex;flex-direction:column}
+.n-summary{border-top:2px solid var(--ink);padding:9px 0}
+.n-summary strong{font-size:18px}
+#nationwide [data-go-compare]{min-height:38px}
+#nationwide [data-go-compare]:disabled{color:#675f54;background:transparent;border-color:#c9bfaf;cursor:default}
+[data-map-picked]{gap:4px}
+#nationwide [data-map-picked] button{font-size:13px;min-height:32px;padding:4px 8px;margin-bottom:7px}
+#map-list{flex:1 1 0;height:0;min-height:278px;overflow:auto;border-block:1px solid var(--line);scrollbar-width:thin;scrollbar-color:#a5ada1 transparent}
+#map-list article{padding:12px 10px 14px 0;border-bottom:1px solid var(--line)}
+.n-title{flex-wrap:nowrap;gap:8px}
+.n-title h3{font-size:18px;line-height:1.4;letter-spacing:-.04em;margin:0}
+.n-title button{flex-shrink:0}
+.n-address{font-size:15px;color:#403d33}
+.n-meta{color:var(--mid);margin:2px 0 6px}
+[data-distance]{font-weight:700;color:var(--teal);margin-left:4px}
+.n-links{gap:4px 15px}
+.n-links a{display:inline-flex;align-items:center;min-height:36px}
+#nationwide [data-pick]{margin-left:auto;padding:6px 10px;min-height:36px;background:transparent}
+#nationwide [data-pick][aria-pressed=true]{background:var(--teal)}
+[data-none]{text-align:center;padding:38px 0}
+[data-none] p{margin-bottom:12px}
+/* 휴대폰에서는 검색과 결과 개수를 먼저 볼 수 있게 결과 창이 지도 밑에 바로 붙습니다. */
+@media(max-width:800px){
+  .n-layout{grid-template-columns:100%;gap:14px}
+  .n-map-column{width:min(100%,460px);margin:auto}
+  #map-list{flex:none;height:auto;max-height:72vh;min-height:0}
+  #nationwide .n-filters button{font-size:13px;padding:6px 10px}
+  .n-heading a{font-size:13px}
+  .n-source{font-size:12px}
+  .n-tools{gap:7px}
+  .n-links{gap:4px 12px}
+}
+@media(max-width:535px){
+  .n-query{flex-basis:100%}
+  .n-heading{gap:2px 10px}
+  .n-tools{margin:12px 0 8px}
+  .n-filters{gap:6px}
+  #nationwide [data-faves],#nationwide [data-location],#nationwide [data-km]{font-size:13px;padding:7px 9px;min-height:38px}
+  #nationwide .n-filters button{padding:6px 9px;min-height:36px}
+  .n-layout{margin-top:12px}
+  .n-links{font-size:13px;gap:4px 10px}
+  #nationwide [data-pick]{margin-left:0}
+  .n-summary strong{font-size:16px}
+  .n-title h3{font-size:17px}
+  .home #nationwide{padding-top:28px}
+}
+@media(max-width:355px){
+  #nationwide [data-province]{height:9.4%;width:20%}
+  #nationwide [data-province] span{margin-left:0}
+}

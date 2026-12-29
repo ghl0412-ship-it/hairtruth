@@ -44,7 +44,8 @@ async function join(person,width){
   assert.equal(person.recovery.length,64);
   await press(page,'#saved');
   assert.ok(await page.isVisible('#member'));
-  assert.equal(await page.locator('[data-compare-id]').count(),6);
+  // 신규 시험판은 기존 6곳과 지도 19곳을 함께 보여 준다.
+  assert.equal(await page.locator('[data-compare-id]').count(),25);
   assert.equal(await page.evaluate(()=>localStorage.length+sessionStorage.length),0);
   return page;
 }
@@ -107,7 +108,7 @@ async function run(){
   await grant(reviewer);
   await count(user,0);
   assert.ok(!await user.isVisible('#review'));
-  console.log('PASS 회원 2명 가입, 계정별 접근 분리, 검수자 2단계 인증, 병원 6곳');
+  console.log('PASS 회원 2명 가입, 계정별 접근 분리, 검수자 2단계 인증, 병원 25곳');
 
   phase='비공개 접수와 승인';
   await submit(user,'#sample',1);

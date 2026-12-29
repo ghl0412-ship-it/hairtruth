@@ -22,11 +22,8 @@ function releaseSettings(){
 function schema(visibility='private'){
   // 운영자 결정이 비어 있으면 다른 회원에게 보여 주지 않는 방식으로만 조립한다.
   if(!['individual','grouped','private'].includes(visibility))throw Error('후기 공개 기준 확인 필요');
-  const {clinics}=require('../scripts/clinic-data.mjs');
-  const sql=value=>"'"+value.replaceAll("'","''")+"'";
-  const ids=['061-283-7675','061-243-0096','061-279-3355','061-282-6855','061-285-2000','061-243-2074'];
-  if(clinics.length!==ids.length||!ids.every(phone=>clinics.some(c=>c[2]===phone)))throw Error('병원 번호 확인 필요');
-  const seed=clinics.map(c=>'('+(ids.indexOf(c[2])+1)+','+c.map(sql).join(',')+')').join(',\n');
+  // 빈 전용 DB용 설치 파일에도 PC 시험판에서 확인한 병원 번호와 지점 구분 방식을 그대로 쓴다.
+  const {newClinicSQL}=require('./care-clinics.cjs');
   // PC 연습용의 실행 조건은 유지하고, 검증된 공통 표·함수 정의만 별도 설치본에 포함한다.
   const parts=(file,marker)=>{
     const split=read(file).split(marker);
@@ -65,7 +62,7 @@ function schema(visibility='private'){
     " end if;",
     "end$$;",
     common,read('care-privacy.sql'),read('care-nomination.sql'),ops,prices,
-    'insert into ht_care.clinics(id,name,address,phone) values '+seed+';',review,
+    newClinicSQL(),review,
     // 회원과 접속 제한이 먼저 준비되어야 일회용 소셜 로그인 요청을 안전하게 저장할 수 있다.
     read('hosted-display.sql').replace('__HT_VISIBILITY__',visibility),read('hosted-operations.sql'),read('social-login.sql'),'commit;'
   ].join('\n');
@@ -139,7 +136,7 @@ function memberPage(project,age,visibility='private'){
     .replace('‘내 접수 내역’과 ‘시험 계정 삭제’에서 지울 수 있어요.','')
     .replace('가상 자료만 사용하고 다른 사람의 정보를 입력하지 않는 시험 이용 조건에 동의합니다.','이용약관에 동의하며 본인 자료만 제출합니다 (필수)')
     .replace('직접 만든 가상 영수증 선택','영수증 사진 선택')
-    .replace('목포의 피부과 목록으로 연습해요. 약제비는 처방한 병원을 선택하세요. 모든 금액은 가상 자료예요.','약제비는 처방한 병원을 선택하세요.')
+    .replace('약제비는 처방한 병원을 선택하세요. 모든 금액은 가상 자료예요.','약제비는 처방한 병원을 선택하세요.')
     .replace('이 화면에서만 확인하는 시험 자료예요. 실제 홈페이지에는 게시되지 않아요.',visibility==='individual'?'공개에 동의한 회원의 승인 후기입니다.':policy.notice)
     // 제안 문구와 화면에 표시되는 공개 범위, 서버로 보내는 동의가 서로 다르면 안 된다.
     .replace('검수에 동의한 뒤 승인되면 병원명, 결제 월, 비용 내역과 후기 문장이 이 PC의 다른 회원에게 표시돼요.',policy.notice)

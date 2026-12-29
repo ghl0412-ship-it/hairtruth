@@ -85,7 +85,7 @@ async function approve(member,staff){
     await chosen.click();
   }
   await member.waitForSelector('#comparison [data-entry]');
-  // 휴대폰에서는 병원 여섯 곳 아래로 내려가지 않아도 금액과 후기를 볼 수 있다.
+  // 휴대폰에서는 병원 목록 끝까지 내려가지 않아도 금액과 후기를 볼 수 있다.
   if(await member.isVisible('#comparison .cp-jump'))await member.click('#comparison .cp-jump');
 }
 
