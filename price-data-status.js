@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  var STATUS_DATE = '2026.09.23';
+  var STATUS_DATE = '2026.12.24';
 
   function makeStatusCard() {
     var card = document.createElement('div');
@@ -14,9 +14,9 @@
     card.appendChild(title);
 
     var grid = document.createElement('div');
-    grid.style.cssText = 'display:grid;grid-template-columns:auto 1fr;gap:7px 14px;font-size:.78rem;line-height:1.55;';
+    grid.style.cssText = 'display:grid;grid-template-columns:minmax(76px, 28%) 1fr;gap:8px 14px;font-size:15px;line-height:1.65;';
     [
-      ['출처', '공개 자료 재검증 및 영수증 제보 수집 중'],
+      ['출처', '건강보험심사평가원 공개 자료로 연결 · 영수증 접수 준비 중'],
       ['상태 확인일', STATUS_DATE],
       ['표본 수', '0건 (공개 가능한 검토 완료 데이터 기준)'],
       ['실제 영수증 데이터', '아니오 — 데이터 축적 후 출처·지역·시점과 함께 공개']
@@ -82,6 +82,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('[data-prices]').forEach(addCard);
     replaceHomePriceExamples();
     replacePriceSections();
     hideGuidePriceRows();

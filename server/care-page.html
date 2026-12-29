@@ -1,0 +1,1747 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src blob:; connect-src https://czvwbhureqzcdbobtmfz.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>영수증과 후기 | 헤어트루스</title>
+<style>
+:root{--ink:#18272e;--cream:#f5f0e8;--teal:#2a6b6e;--accent:#c84b2f;--line:#d4ccc0;--mid:#625e54}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:var(--cream);font:16px/1.6 'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;letter-spacing:-.025em;word-break:keep-all;overflow-wrap:anywhere}
+header{background:var(--ink);color:var(--cream)}
+.bar,main{width:min(92%,640px);margin:auto}
+.bar,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.bar{min-height:60px;font-size:14px}
+.bar b{font-size:21px;letter-spacing:-.065em}
+.bar span{color:#f29874}
+main{padding:clamp(20px,4vh,46px) 0 48px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(26px,5vw,32px);letter-spacing:-.055em;line-height:1.3}
+h2{font-size:19px}
+h3{font-size:17px;color:var(--teal)}
+p,small,footer{color:var(--mid);font-size:14px}
+small{display:block;margin-top:4px}
+.lead{font-size:15px;margin-top:8px}
+.sheet{background:#fffdfa;border:1px solid var(--line);border-radius:10px;padding:clamp(16px,4vw,28px);margin-top:20px}
+button,input,summary,select{font:inherit;letter-spacing:inherit;max-width:100%}
+button,summary{cursor:pointer;color:var(--teal);font-weight:600;min-height:44px}
+button{border:1px solid #a0b2b1;border-radius:7px;padding:9px 14px;background:transparent}
+button:hover,summary:hover{color:var(--accent)}
+:focus-visible{outline:3px solid #246b9b;outline-offset:3px}
+button:disabled{opacity:.6;cursor:default}
+.primary{display:block;width:100%;background:var(--teal);color:white;border:none;margin-top:18px;min-height:49px}
+.primary:hover{background:#1b5153;color:white}
+.tabs{display:flex;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;border:0;border-bottom:3px solid transparent;border-radius:0;color:var(--mid);padding:9px 1px;font-size:15px}
+.tabs [aria-pressed=true]{color:var(--ink);border-color:var(--accent)}
+label{display:block;font-weight:600;margin-top:15px}
+input:not([type=checkbox]),select{display:block;width:100%;min-height:46px;margin-top:5px;border:1px solid #929a96;border-radius:6px;padding:8px 10px;background:white;color:var(--ink)}
+.agree{display:flex;align-items:flex-start;gap:9px;font-weight:400;font-size:14px}
+input[type=checkbox]{margin:2px 0 0;flex:none;width:19px;height:19px;accent-color:var(--teal)}
+#message:not(:empty){margin-top:14px;padding:10px 13px;border-left:3px solid currentColor;background:#fffdfa;font-weight:600;color:var(--teal)}
+#message.error:not(:empty),.danger{color:#9b311e}
+.danger{border-color:#cfa39a}
+#savedCode,#setupKey{display:block;font:16px/1.6 'DM Mono',monospace;word-break:break-all;user-select:all}
+#savedCode,#setupKey,.paper{margin:16px 0;padding:16px;background:var(--cream)}
+.paper h3{font:700 18px 'Noto Serif KR','Batang',serif;color:var(--ink)}
+.action{border:none;text-decoration:underline;text-underline-offset:4px;padding:8px 0}
+summary{padding:12px 0 0}
+details[open] summary{padding-bottom:10px}
+article,details,#feed p{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
+footer{margin:16px 4px}
+canvas{display:block;width:100%;max-width:100%;height:auto;margin:12px auto;border:1px solid var(--line)}
+#photoArea{margin:10px auto;max-height:58vh;overflow:auto}
+#preview{margin:0;touch-action:none;cursor:crosshair}
+#photoArea.enlarged #preview{width:200%;max-width:none}
+.maskTools{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.maskTools button{flex:1;padding:6px;font-size:14px}
+.maskTools [aria-pressed=true]{background:var(--teal);color:white}
+#maskStatus{color:var(--ink)}
+#photoQuality:not(:empty){border-left:3px solid var(--accent);color:#8f361e;padding:5px 10px;margin-top:8px}
+#maskAdvice{font-size:13px;margin-top:6px}
+#autoMask{color:white;background:var(--teal);border-color:var(--teal)}
+#undoMask:disabled{cursor:default;color:var(--mid)}
+#member>.row,.actions,#withdraw,.samples{margin-top:14px}
+.samples button,.actions button{flex:auto}
+#summary{font-weight:600;color:var(--ink);margin-bottom:6px}
+#items .selectedChoice{margin-top:6px;color:var(--ink)}
+#feed p{font-size:16px;color:var(--ink)}
+#account{font-weight:600}
+/* 회원용 화면에서만 넓은 화면을 활용한다. 기존 시험 화면의 배치는 그대로 둔다. */
+html:not(.service) [data-service],.service [data-trial]{display:none!important}
+/* 회원 화면에서는 각 단계에서 필요한 안내만 위에 두고, 공통 안내는 아래에서 다시 볼 수 있다. */
+.service{--ink:#20211f;--mid:#5c5951;--paper:#fffcf6;--line:#d9d1c5}
+.service body{font-size:16px;line-height:1.6;letter-spacing:-.024em}
+.service .bar,.service main{width:min(92%,980px)}
+.service header{background:#1a1a1a}
+.service .bar{min-height:64px;gap:18px}
+.service .bar b{font:650 22px/1.3 'Noto Serif KR',Batang,serif;letter-spacing:-.055em}
+.service .bar b span{color:#e8a090}
+.service .bar em{margin-left:auto;font-size:14px;font-weight:450;font-style:normal;color:#e0dcd5}
+.service #switchRole{padding:0 0 0 18px;background:none;border:0;border-radius:0;font-size:14px;font-weight:550;color:var(--cream);position:relative}
+.service #switchRole:before{content:"";position:absolute;left:0;top:14px;height:16px;width:1px;background:#64615a}
+.service #switchRole:after{content:" ↗";font-family:Arial,sans-serif;color:#e8a090}
+.service main{display:flex;flex-direction:column;padding-top:28px}
+.service #intro,.service .editingHint,.service #ageHelp:empty,.service #message:empty{display:none}
+.service main:has(#guest:not([hidden])){max-width:480px}
+.service h1{font:680 38px/1.36 'Noto Sans KR','Malgun Gothic',sans-serif;letter-spacing:-.05em}
+.service h2{font-size:22px;line-height:1.45;letter-spacing:-.04em}
+.service h3{font-size:18px;color:var(--ink)}
+.service :is(p,small,footer){font-size:14px;line-height:1.65;letter-spacing:-.018em}
+.service .lead{font-size:16px;max-width:355px;margin-top:16px;line-height:1.75;text-wrap:pretty}
+.service #message:not(:empty){order:0;margin:0 0 14px;background:none;border:0;padding:0;font-size:15px;font-weight:550;scroll-margin-top:16px}
+.service #message.error:not(:empty),.service #decisionError:not(:empty),.service #ageBand:invalid:has([value=under14]:checked)+small{color:#99311f}
+.service #decisionError:not(:empty){margin-top:10px}
+.service .workArea{order:1}
+.service #dataNotice{order:3;margin:6px 0 0;padding:0}
+.service #dataNotice p{max-width:68ch;margin-bottom:8px}
+.service summary{padding:10px 0;font-size:15px;font-weight:550}
+.service .memberLinks{order:2;display:flex;align-items:center;flex-wrap:wrap;gap:0 18px;margin:10px 0 0}
+.memberLinks a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:500;color:var(--mid);text-underline-offset:4px}
+.memberLinks a:hover{color:var(--accent)}
+.service footer{order:4;margin:10px 0;max-width:64ch}
+.service main:has(#guest:not([hidden])) footer,.service main:has(#backup:not([hidden])) footer{display:none}
+/* 항목 이름은 왼쪽, 짧은 입력 조건은 오른쪽 같은 줄에 둔다. */
+.service button{font-weight:550;border-radius:5px}
+.service :is(input:not([type=checkbox]),select){border-color:#bdb6aa;background:var(--paper);border-radius:5px;padding:9px 12px;margin:6px 0 0;min-height:46px;color:var(--ink);font-weight:400}
+.service label{font-size:15px;font-weight:600}
+.service label :is(select,input:not([type=checkbox])){font-size:16px}
+.service .agree{font-size:15px;line-height:1.55;font-weight:450;gap:11px;cursor:pointer}
+.service .agree small{font-weight:400;line-height:1.6}
+.service input[type=checkbox]{width:19px;height:19px;margin-top:3px}
+.service .primary{min-height:50px;font-weight:650;font-size:16px;margin-top:22px}
+.service .action{font-size:15px;text-underline-offset:4px;text-decoration-thickness:1px}
+.service .sheet{padding:28px 0 34px;margin:0;border:0;border-top:1px solid var(--line);border-radius:0;background:none}
+.service #guest{border:0;padding:0}
+.service .tabs{justify-content:flex-start;gap:clamp(16px,3vw,28px);align-items:baseline}
+.service .tabs button{flex:none;border:0;border-radius:0;padding:0 0 13px;min-height:42px;font-size:16px;color:var(--mid);letter-spacing:-.035em}
+.service .tabs button[aria-pressed=true]{color:var(--ink);font-size:22px;font-weight:700;box-shadow:0 2px var(--ink)}
+.service .fieldTitle,.practiceHint{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:3px 8px;margin-top:18px}
+.service .fieldTitle>*{margin:0}
+.service #confirmation{margin-top:18px}
+.service .practiceHint{margin:12px 0 -4px;align-items:center;gap:0 6px;font-size:14px;color:var(--mid)}
+.service #practiceFill{background:none;border:0;color:var(--teal);font-size:14px;padding:0;font-weight:650;text-decoration:underline;text-underline-offset:4px}
+.service .agreements{margin-top:22px;padding-top:11px;border-top:1px solid var(--line)}
+.service .agreements .agree{margin-top:0;align-items:flex-start;padding:8px 0}
+.service #joinNotice{margin:4px 0 0 30px}
+.service #joinNotice dl{display:grid;grid-template-columns:max-content 1fr;column-gap:12px;row-gap:4px;margin:0;font-size:14px;line-height:1.55;color:var(--mid)}
+.service #joinNotice dt{font-weight:550;color:var(--ink)}
+.service #joinNotice dd{margin:0}
+.service #joinNotice dl+small{margin-top:5px}
+.service #joinNotice small{margin-top:0;line-height:1.6}
+.service #ageHelp{margin-top:8px}
+.service #backup{max-width:510px;margin:28px auto 0;border-top:0;padding:0 0 24px}
+.service #savedCode,.service #setupKey{background:var(--paper);border:1px dashed #aaa08c;letter-spacing:.035em}
+/* 가입 뒤에는 접수, 내역, 병원 비교를 같은 높이의 메뉴로 연결한다. */
+.service #member{display:grid;grid-template-columns:1fr auto;align-items:center}
+.service #member>section,.service #member>details{grid-column:1/-1;scroll-margin-top:12px}
+.service .quick{display:flex;gap:26px;grid-row:1;grid-column:1}
+.service .quick button,.service #logout{min-height:44px;border:0;padding:0;background:none;color:var(--ink);font-size:16px}
+.service .quick button:hover,.service #logout:hover,.service #switchRole:hover{color:var(--accent)}
+.service #member>.accountLine{margin:0;gap:14px;color:var(--mid);font-size:14px}
+.service #account{font-weight:450}
+.service #logout{font-size:14px;color:var(--mid)}
+.service #member>section:first-of-type,.service #member>section:nth-of-type(2),.service #submission{margin-top:12px}
+.service .introText,.service .editingHint{font-size:15px;margin-top:8px}
+.service #submission:has(#upload:not([hidden])) .introText{display:none}
+.service #submission:has(#upload:not([hidden])) .editingHint{display:block}
+.service #practiceSample,.service #queueRefresh,.service #approve,.service #practiceVerify{background:var(--teal);border:0;color:white;padding:10px 20px;text-decoration:none;min-height:46px;font-size:16px}
+.service #practiceSample{margin-top:18px}
+.service #practiceSample:hover,.service #queueRefresh:hover,.service #approve:hover{background:#1b5153}
+.service #pick{margin-top:18px}
+.service #upload,.service #case{margin:24px 0 0}
+.service .paper{background:none;padding:0;margin:0}
+.service .paper h3,.service #priceReview b{font:650 18px/1.5 'Noto Sans KR',sans-serif;letter-spacing:-.035em}
+.service #maskHelp,.service #maskAdvice{margin:8px 0}
+.service .maskTools{gap:8px;margin-top:14px}
+.service .maskTools button{font-size:15px;padding:7px 4px;min-height:42px}
+.service #maskStatus{font-size:14px}
+.service #clinicAddress,.service #reviewAddress{margin-top:7px}
+.service .photoAgreements{margin-top:20px}
+.service .photoAgreements .agree{padding:15px 0;border-top:1px solid var(--line);margin:0;font-weight:600;font-size:16px}
+.service .photoAudience{margin:6px 0;color:var(--ink)}
+.service .storage{padding:0;margin:5px 0 0;border:0}
+.service .storage summary{font-size:14px}
+.service #send{margin-top:12px}
+.service #historyCounts{display:flex;flex-wrap:wrap;gap:5px 20px;margin:8px 0 15px}
+.service #historyCounts div{font-size:15px;color:var(--mid)}
+.service #historyCounts strong{font-family:'DM Mono',monospace;font-size:16px;margin-left:7px;color:var(--ink)}
+.service #history:not(:has(#items article)) :is(.historyTools,#historyCounts){display:none}
+.service #blankHistory{margin-top:10px;font-size:15px}
+.service .historyTools label{margin:0;font-size:15px}
+.service #historyFilter{max-width:152px;margin:0;min-height:44px;font-size:15px}
+.service #items article,.service #queue article{padding:22px 0 0;margin:18px 0 0}
+.service #items h3,.service #queue h3{margin:6px 0}
+.service #items h3{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;color:var(--ink)}
+.service #items .badge{font:550 14px/1.7 'Noto Sans KR',sans-serif;color:var(--teal)}
+.service #items [data-state=rejected] .badge{color:#923521}
+.service #items .bill{padding:16px 18px;margin:14px 0;background:var(--paper)}
+.service #items .bill strong{font-size:19px;color:var(--teal);font-variant-numeric:tabular-nums}
+.service #items .bill p{margin-top:4px}
+.service #items .remove{display:block;margin-top:6px}
+
+.service #items .agree{margin-top:18px;font-weight:600}
+.service #items .agree+small{margin-top:15px}
+.service #items .agreementInfo{font-size:16px;max-width:76ch}
+.service #items .agreementInfo small{font-size:14px}
+.service #items .showPhoto,.service #items .revise{display:block}
+.service #items .reviewFields{display:grid;gap:0 24px}
+.service #items .selectedChoice:empty{display:none}
+.service #items .selectedChoice{font-weight:500}
+.service #items .feedback{display:inline-block;vertical-align:middle;max-width:380px}
+.service #items .feedback+.remove{display:inline-block;vertical-align:middle;margin:22px 0 0 24px}
+.service #queue .inspect{font-weight:600}
+.service #queue article p{font-size:16px;color:var(--ink);margin:6px 0}
+.service #historyCounts div[data-empty]{display:none}
+.service #history:not(:has(article+article)) #historyCounts{display:none}
+.service #costSummary:empty{display:none}
+.service #reason{margin-bottom:8px}
+.service #feed p{margin:12px 0 0;font-size:15px}
+.service #feed p:only-child:not(:has(small)){margin-top:6px;padding-top:0;border:0;color:var(--mid)}
+.service #feed p:has(small) small{margin-bottom:6px}
+.service #settings{margin:0;padding-top:8px}
+/* 검수할 사진과 결제 내역은 한눈에 대조할 수 있게 정렬한다. */
+.service .reviewTools{display:flex;align-items:center;flex-wrap:wrap;gap:0 16px;margin:10px 0 0}
+.service .reviewTools small{margin:0}
+.service .reviewTools .action{font-size:14px}
+.service #evidence,.service #photoArea,.service #ownPhoto{max-width:465px}
+.service .fieldGrid{display:grid;grid-template-columns:1fr 1fr;column-gap:14px}
+.service #priceReview{margin-top:20px}
+.service #priceReview input[inputmode=numeric]{font-variant-numeric:tabular-nums;text-align:right}
+.service #costSummary{margin-top:16px;padding:12px 14px;background:var(--paper);font-weight:600;font-size:15px;color:var(--teal)}
+.service #costSummary.error{color:#9b311e}
+.service label[for=reason] small{display:inline;font-weight:400;margin-left:7px}
+/* 연습용 검수자 탭에서만, 회원 탭과 중복되는 제출 양식을 생략한다. */
+.staffPractice :is(#toUpload,#toHistory,#submission,#history,#settings){display:none}
+.staffPractice #member .quick:before{content:"검수자";font-weight:650;align-self:center}
+.staffPractice #toCompare{font-size:15px;color:var(--teal)}
+@media(min-width:850px){
+  /* 가입 전에는 소개와 입력란을 나누고, 휴대폰은 입력란부터 보인다. */
+  .service main:has(#guest:not([hidden])){max-width:960px;display:grid;grid-template-columns:minmax(0,1fr) minmax(420px,466px);column-gap:clamp(44px,7vw,112px);grid-template-rows:auto auto 1fr;padding-top:clamp(42px,6vh,72px)}
+  .service main:has(#guest:not([hidden])) #intro{display:block;grid-column:1;grid-row:1;padding-top:5px}
+  .service main:has(#guest:not([hidden])) .workArea{grid-column:2;grid-row:1/4}
+  .service main:has(#guest:not([hidden])) #dataNotice{grid-column:1;grid-row:2}
+  .service main:has(#guest:not([hidden])) .memberLinks{grid-column:1;grid-row:3;align-self:start}
+  .service #intro .receiptArt{display:block;width:min(82%,300px);margin:28px 0 20px}
+  .service #intro #safetyNote{color:var(--ink);font-size:15px;margin:0 0 10px}
+  .service #case:not([hidden]),.service #upload:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,68px)}
+  .service #case>div:first-child{position:sticky;top:20px;align-self:start}
+  .service #priceReview,.service label[for=clinic]{margin-top:0}
+  .service #upload .paper{align-self:start}
+  .service #submission:has(#practiceSample){position:relative}
+  .service #practiceSample{position:absolute;top:36px;right:0;margin:0}
+  .service #items .reviewFields{grid-template-columns:1fr 1fr}
+  .service #queue article{position:relative;padding-right:155px}
+  .service #queue .inspect{position:absolute;right:0;top:24px}
+  .service #items .feedback{width:240px}
+  .service #history .historyTools{margin:6px 0 0}
+  .service .reviewTools #lockReview{margin-left:auto}
+}
+@media(max-width:849px){
+  .service .bar,.service main{width:min(90%,650px)}
+  .service .bar{min-height:56px;gap:12px}
+  .service .bar b{font-size:20px}
+  .service #member{display:block}
+  .service #member>.accountLine{justify-content:flex-end;margin-top:-10px}
+  .service .quick{gap:8px;justify-content:space-between}
+  .service .quick button{font-size:15px}
+  .service main{padding-top:24px}
+  .service .tabs button[aria-pressed=true]{font-size:20px}
+  .service .tabs{gap:22px}
+  .service .tabs button{font-size:15px}
+  .service .sheet{padding:22px 0 26px}
+  /* 이전 PC 전용 화면은 연습 도구가 없어도 실제 자료 사용 금지를 알려 준다. */
+  .service:not(.practice) #intro:has(#safetyNote[data-local]){display:block}
+  .service #intro:has(#safetyNote[data-local]) :not(#safetyNote){display:none}
+  .service #safetyNote[data-local]{font-size:14px;margin:0 0 14px}
+  .service #guest .fieldTitle,.service #confirmation{margin-top:14px}
+  .service #guest .agreements{margin-top:17px}
+  .service #guest #submit{margin-top:16px}
+  .service h2{font-size:20px}
+  .service .reviewTools{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
+  .service .reviewTools p,.service .reviewTools small{grid-column:1/-1}
+  .service #priceReview label,.service #queueRefresh{font-size:15px}
+  .service #reviewMonth{padding:7px}
+  .service #items .feedback+.remove{display:block;margin:10px 0 0}
+  .service #items .feedback{display:block;max-width:none}
+  .service #practiceSample{width:100%}
+}
+/* 높이가 짧은 노트북도 버튼이 멀리 밀리지 않게 입력란 사이의 간격만 조절한다. */
+@media(min-width:850px) and (max-height:900px){
+  .service main:has(#guest:not([hidden])){padding-top:clamp(22px,4vh,36px)}
+  .service #guest .fieldTitle,.service #confirmation{margin-top:14px}
+  .service .agreements{margin-top:16px;padding-top:8px}
+  .service .practiceHint{margin:6px 0 -4px}
+  .service #guest #submit{margin-top:16px}
+}
+@media(max-width:380px){
+  .service .bar{gap:8px}
+  .service .bar b{font-size:18px}
+  .service #switchRole{padding-left:9px}
+  .service .tabs{gap:14px}
+  .service .tabs button[aria-pressed=true]{font-size:18px}
+  .service .fieldTitle small,.service .practiceHint,.service #practiceFill{font-size:13px}
+  .service .fieldGrid{column-gap:8px}
+  .service .fieldGrid:has(#reviewMonth){grid-template-columns:1fr}
+  .service #queueRefresh{padding:9px 14px}
+}
+</style>
+</head>
+<body>
+<header><div class="bar"><b>헤어<span>트루스</span></b><em data-service>비공개 개발판 · 이 PC 전용</em><em data-trial>서울 시험 서버</em></div></header>
+<main>
+  <div id="intro">
+    <h1 data-trial>영수증과 후기</h1>
+    <h1 data-service>영수증으로 보는<br>병원별 진료비</h1>
+    <p class="lead" data-service>가상 영수증을 접수하고, 검수를 거친 금액과 후기를 병원별로 비교해 보세요.</p>
+    <!-- 영수증에서 개인정보를 가린 모습을 설명하는 그림이다. 실명과 금액은 쓰지 않는다. -->
+    <svg class="receiptArt" data-service aria-hidden="true" viewBox="0 0 310 220" fill="none">
+      <g transform="rotate(9 180 112)">
+        <path fill="#e7ddca" d="M98 25H258V190H98Z"/>
+        <path stroke="#b5a68e" stroke-width="2" d="M208 51h36m-36 11h36m-36 11h36m-36 65h36m-36 10h36"/>
+      </g>
+      <g transform="rotate(-7 133 111)">
+        <path fill="#d3c6af" opacity=".45" d="M61 17H224V202H61Z"/>
+        <path fill="#fffdf7" stroke="#ac9e8c" d="M56 12H218V199l -9-5 -9 5 -9-5 -9 5 -9-5 -9 5 -9-5 -9 5 -9-5 -9 5 -9-5 -9 5 -9-5 -9 5 -9-5 -9 5 -9-5 -9 5Z"/>
+        <path d="M74 33h44m-44 8h34M74 72h29m-29 12h22m-22 13h43m-43 34h29m-29 26h49" stroke="#3a4240" stroke-width="3"/>
+        <path d="M151 72h49m-49 12h49" stroke="#253834" stroke-width="7"/>
+        <path d="M165 97h35m-32 34h32" stroke="#746d62" stroke-width="3"/>
+        <path d="M73 55h128m-128 58h128m-128 32h128" stroke="#918879" stroke-dasharray="3 3"/>
+        <path d="M178 30h7v-7h6v7h7v6h-7v7h-6v-7h-7Z" fill="#bd5038"/>
+        <path d="M74 171h60" stroke="#a59a89" stroke-width="2"/>
+      </g>
+      <g transform="rotate(10 209 151)" stroke="#296764">
+        <circle cx="209" cy="151" r="35" stroke-width="2.5" fill="#f5f0e8"/>
+        <circle cx="209" cy="151" r="29.5" stroke-width="1.2"/>
+        <path d="m194 151 10 10 20-21" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </svg>
+    <p class="lead" id="safetyNote" data-local>가상 자료로만 이용하세요. 실명이나 실제 영수증은 입력하지 마세요.</p>
+  </div>
+  <details id="dataNotice">
+    <summary>영수증 공개 범위와 보관 기간</summary>
+    <p>가입 정보는 로그인과 계정 복구에만 사용해요. 사진 처리는 별도로 동의할 때만 가능해요. 비공개 사진은 검수를 요청한 뒤에만 추가 인증을 마친 관리자가 확인할 수 있어요.</p>
+    <p>사진은 승인·반려 즉시 삭제해요. 검수가 끝나지 않으면 접수 24시간 후 열람을 막고 서버 실행 중 매분 정리해요. <span data-trial>시험이 먼저 끝나면 더 일찍 닫혀요.</span><span data-service>PC가 꺼져 있으면 다음 실행 때 정리해요.</span></p>
+    <p data-trial>‘내 접수 내역’에서 삭제하면 후기 표시 동의도 철회돼요. 관리자 권한 변경과 열람 기록은 시험 정리 때까지 별도로 보관해요. 사진이나 인증번호는 기록에 넣지 않아요.</p>
+    <p data-service>검수에 동의한 뒤 승인되면 병원명, 결제 월, 비용 내역과 후기 문장이 이 PC의 다른 회원에게 표시돼요. 내역 삭제·탈퇴 시 후기와 비용을 함께 내려요. 사진·인증번호 없이 관리자 권한 변경 기록은 3년, 열람·처리 기록은 2년간 별도로 보관해요.</p>
+  </details>
+  <!-- 안내와 입력칸을 같은 열에 묶어 왼쪽의 설명을 열어도 오른쪽 양식이 밀리지 않는다. -->
+  <div class="workArea">
+  <p id="message" role="status" aria-live="polite" tabindex="-1">검사용 화면을 준비하고 있어요.</p>
+  <div id="controls">
+    <section id="guest" class="sheet" aria-label="시험 계정" hidden>
+      <div class="tabs" role="group" aria-label="이용 방식">
+        <button id="signup">회원가입</button><button id="login">로그인</button><button id="reset">비밀번호 재설정</button>
+      </div>
+      <form id="auth" method="post" autocomplete="off">
+        <!-- 입력을 마친 뒤에도 조건을 확인할 수 있도록 항목 옆에 붙인다. -->
+        <div class="fieldTitle"><label for="username">아이디</label><small id="userHelp">영문 소문자, 숫자, 밑줄 4~24자</small></div>
+        <input id="username" type="text" pattern="[a-z0-9_]{4,24}" minlength="4" maxlength="24" required spellcheck="false" autocapitalize="none" aria-describedby="userHelp">
+
+        <div id="recovering" hidden>
+          <label for="recovery">복구 코드</label>
+          <input id="recovery" type="password" autocomplete="off" maxlength="256">
+          <small>마지막으로 발급받은 일회용 코드를 붙여넣으세요.</small>
+        </div>
+        <div class="fieldTitle"><label for="password" id="passLabel">시험용 비밀번호</label><small id="passHelp"></small></div>
+        <input id="password" type="password" required minlength="15" maxlength="128" autocomplete="new-password" aria-describedby="passHelp">
+
+        <label id="confirmation">비밀번호 확인
+          <input id="confirm" type="password" minlength="15" maxlength="128" autocomplete="new-password">
+        </label>
+        <div id="joining">
+          <!-- 정식 회원 화면을 조립할 때만 연령 확인 문구를 추가한다. -->
+          <!--AGE_NOTICE-->
+          <div class="agreements">
+            <label class="agree"><input id="terms" type="checkbox">가상 자료만 사용하고 다른 사람의 정보를 입력하지 않는 시험 이용 조건에 동의합니다.</label>
+            <label class="agree"><input id="privacy" type="checkbox" aria-describedby="joinNotice">개인정보 수집·이용에 동의합니다 (필수)</label>
+            <div id="joinNotice">
+              <small data-trial>로그인과 계정 복구를 위해 아이디·비밀번호·복구 코드의 확인값, 가입과 동의 기록을 서울 서버에 시험 종료 시까지(최대 24시간) 보관합니다.</small>
+              <!--JOIN_STORAGE--><small data-service>로그인과 계정 복구를 위해 아이디·비밀번호·복구 코드의 확인값, 가입과 동의 기록을 탈퇴할 때까지 이 PC에 보관합니다.</small><!--END_STORAGE-->
+              <small>동의를 거부하면 가입할 수 없습니다.</small>
+            </div>
+          </div>
+        </div>
+        <button id="submit" class="primary">시험 계정 만들기</button>
+      </form>
+    </section>
+    <section class="sheet" id="backup" hidden>
+      <h2>일회용 복구 코드</h2>
+      <p class="lead">비밀번호를 잊었을 때 필요합니다. 지금만 볼 수 있으니 혼자 확인할 수 있는 곳에 보관하세요.</p>
+      <code id="savedCode" tabindex="0"></code>
+      <button id="saved" class="primary">코드를 보관했어요</button>
+    </section>
+    <div id="member" hidden>
+      <div class="row accountLine"><span id="account"></span><button id="logout">로그아웃</button></div>
+      <nav class="quick" data-service aria-label="회원 메뉴">
+        <button type="button" id="toUpload">영수증 접수</button>
+        <button type="button" id="toHistory">내 접수 내역</button>
+        <button type="button" id="toCompare">병원별 비교</button>
+      </nav>
+      <section class="sheet" id="reviewAccess" hidden>
+        <h2>검수자 2단계 인증</h2>
+        <form id="enrollForm" method="post" autocomplete="off" hidden>
+          <label for="enrollProof">검수자 등록 코드</label>
+          <input id="enrollProof" type="password" autocomplete="off" minlength="64" maxlength="64" pattern="[a-f0-9]{64}" required aria-describedby="proofHelp">
+          <small id="proofHelp">관리자가 발급한 64자 등록 코드를 입력하세요. 비밀번호나 계정 복구 코드는 사용할 수 없어요.</small>
+          <button type="submit" id="enroll" class="primary">인증 앱 등록 시작</button>
+        </form>
+        <div id="reviewKey" hidden>
+          <p class="lead">인증 앱에서 계정을 추가하고 아래 키를 복사하거나 직접 입력하세요. 시간 기반, 6자리, 30초로 설정하세요.</p>
+          <code id="setupKey" tabindex="0" aria-label="인증 앱 설정 키"></code>
+          <small>설정 키는 이번에만 보여요. 인증이 끝나거나 5분이 지나면 사라져요. 다른 사람이나 채팅에 보내지 마세요.</small>
+        </div>
+        <form id="verifyForm" method="post" autocomplete="off" hidden>
+          <label for="otp">인증 앱의 6자리 숫자</label>
+          <input id="otp" type="password" inputmode="numeric" pattern="[0-9]{6}" required minlength="6" maxlength="6" autocomplete="off" aria-describedby="verifyHelp">
+          <small id="verifyHelp">한 번 쓴 번호는 다시 쓸 수 없어요. 앱 등록을 마치지 못했거나 앱을 잃어버렸다면 관리자에게 재등록을 요청하세요.</small>
+          <button type="submit" id="verify" class="primary">인증하고 검수 시작</button>
+        </form>
+      </section>
+      <section class="sheet" id="review" hidden>
+        <div class="row"><h2>관리자 검수</h2><button id="queueRefresh" class="action">대기 목록 조회</button></div>
+        <div class="reviewTools">
+          <p id="until"></p>
+          <small>5분간 작업이 없으면 자동으로 잠깁니다.</small>
+          <button id="lockReview" class="action">검수 잠그기</button>
+          <button id="issuesRefresh" data-service class="action">신고와 운영 현황</button>
+        </div>
+        <div data-service>
+          <div id="issues" aria-live="polite"></div>
+        </div>
+        <div id="queue"></div>
+        <section class="paper" id="case" hidden>
+          <div>
+          <h3>검수할 영수증</h3>
+          <p id="selected"></p>
+          <canvas id="evidence" aria-label="검수용 영수증 사진"></canvas>
+          <p id="summary"></p>
+          <p id="caseDeadline"></p>
+          <p id="duplicateHint" class="danger" data-service></p>
+          <p>자동 판독으로 진위는 알 수 없습니다. 개인정보가 남아 있으면 반려하세요.</p>
+          </div>
+          <div>
+          <!-- 검수자가 고친 항목과 합계를 직접 비교한 다음에만 승인한다. -->
+          <div id="priceReview" data-service>
+            <b>승인할 병원과 결제 내역</b>
+            <small>사진과 다른 내용은 수정하세요. 처방 병원이 불분명한 약제비는 반려하세요.</small>
+            <label for="reviewClinic">병원 확인</label>
+            <select id="reviewClinic" aria-describedby="reviewAddress"></select>
+            <small id="reviewAddress"></small>
+            <div class="fieldGrid">
+              <label>결제 월<input id="reviewMonth" type="month" min="2000-01" autocomplete="off"></label>
+              <label>결제 총액 (원)<input id="total" type="text" autocomplete="off" inputmode="numeric" maxlength="11" placeholder="직접 입력"></label>
+            </div>
+            <div class="fieldGrid">
+              <label>진찰비 (원)<input id="visit" type="text" autocomplete="off" inputmode="numeric" maxlength="11" placeholder="미확인"></label>
+              <label>검사비 (원)<input id="test" type="text" autocomplete="off" inputmode="numeric" maxlength="11" placeholder="미확인"></label>
+              <label>약제비 (원)<input id="drug" type="text" autocomplete="off" inputmode="numeric" maxlength="11" placeholder="미확인"></label>
+              <label>기타 (원)<input id="other" type="text" autocomplete="off" inputmode="numeric" maxlength="11" placeholder="미확인"></label>
+            </div>
+            <small>모르면 빈칸으로 두고, 무료일 때만 0을 적으세요.</small>
+            <p id="costSummary" role="status" aria-live="polite"></p>
+          </div>
+          <!-- 고친 금액과 결제 월은 마지막으로 체크하는 곳에 붙여 둔다. -->
+          <p id="differenceHint" data-service role="status" aria-atomic="true"></p>
+          <label class="agree"><input type="checkbox" id="checked" aria-describedby="differenceHint"><span>사진과 후기를 확인했습니다.<span data-service> 승인 시 병원과 금액도 확인했습니다.</span></span></label>
+          <label for="reason">반려 사유 <small>승인할 때는 비워 두세요.</small></label>
+          <select id="reason"></select>
+          <p id="decisionError" data-service role="alert"></p>
+          <div class="row actions"><button id="approve">승인</button><button id="reject" class="danger">반려</button><button id="closeCase" class="action">사진 닫기</button></div>
+          </div>
+        </section>
+      </section>
+      <section class="sheet" id="submission" tabindex="-1">
+        <h2>가상 영수증 접수</h2>
+        <p class="introText">비공개로 저장한 뒤 검수를 요청할 수 있습니다.</p>
+        <p data-service class="editingHint">다른 탭으로 이동하면 보내지 않은 사진과 선택한 동의가 지워집니다.</p>
+        <div class="row samples"><button id="sample">진료비 영수증</button><button id="pharmacy">약제비 영수증</button></div>
+        <label id="pick" hidden><span data-trial>사진 선택</span><span data-service>직접 만든 가상 영수증 선택</span><input id="file" type="file" accept="image/png,image/jpeg"></label>
+        <form id="upload" hidden method="post">
+          <div class="paper">
+            <div class="row"><h3>사진 확인</h3><button id="clear" type="button" class="action">선택 취소</button></div>
+            <p id="maskHelp">이름, 연락처, 환자번호, 카드번호, 바코드와 QR 코드를 가려 주세요. 검게 덮인 부분만 가려집니다.</p>
+            <div data-service>
+              <p id="photoQuality" role="status"></p>
+              <div class="maskTools" role="group" aria-label="개인정보 가리기 도움">
+                <button type="button" id="autoMask" aria-describedby="maskAdvice">자동 가리기</button>
+                <button type="button" id="undoMask" disabled>한 번 되돌리기</button>
+              </div>
+              <p id="maskAdvice">자동으로 가린 뒤에도 빠진 정보가 없는지 확인하세요. 마지막 수정은 60초 안에 되돌릴 수 있습니다.</p>
+            </div>
+            <div class="maskTools" role="group" aria-label="사진 편집">
+              <button type="button" id="paintMask" aria-pressed="true">가리기</button>
+              <button type="button" id="panPhoto" aria-pressed="false">이동</button>
+              <button type="button" id="rotatePhoto" aria-label="오른쪽으로 90도 회전">회전</button>
+              <button type="button" id="zoomPhoto">확대</button>
+            </div>
+            <div id="photoArea" tabindex="0" role="region" aria-label="접수할 사본" aria-describedby="maskHelp maskStatus">
+              <canvas id="preview" aria-label="사진 미리보기와 가리기 영역"></canvas>
+            </div>
+            <p id="maskStatus" role="status"></p>
+          </div>
+          <div>
+          <div data-service>
+            <label for="clinic">진료받은 병원</label>
+            <select id="clinic" aria-describedby="clinicAddress"></select>
+            <small id="clinicAddress"></small>
+            <small>목포의 피부과 목록으로 연습해요. 약제비는 처방한 병원을 선택하세요. 모든 금액은 가상 자료예요.</small>
+          </div>
+          <!-- 각 동의에서 무엇을 허용하는지 먼저 읽고, 보관 기간은 바로 아래에서 확인한다. -->
+          <div class="photoAgreements">
+            <label class="agree"><input type="checkbox" id="masked" required><span>개인정보를 모두 가렸습니다.<small>주민등록번호와 카드 정보는 전부 가리고 병명, 약 이름, 주소도 지워 주세요.</small></span></label>
+            <!-- 사진을 볼 수 있는 시간과 승인된 비용을 내역에 보관하는 기간은 다르다. -->
+            <label class="agree"><input type="checkbox" id="consent" required aria-describedby="photoChoiceHint"><span>영수증 사진의 비공개 저장에 동의합니다.<small>확인을 위해 가린 사진을 <span data-trial>서울 서버</span><span data-service>이 PC</span>에 저장합니다. 승인·반려 시 즉시 삭제합니다. 미검수 사진은 접수 <span id="hours"></span>시간 후 열람을 막고 정리합니다.</small></span></label>
+            <label class="agree"><input type="checkbox" id="sensitive" required aria-describedby="photoChoiceHint"><span>건강정보 이용에 동의합니다.<small>진료·조제 여부와 날짜, 비용을 자동 판독과 검수에 사용합니다. <span data-trial>사진은 위 보관 기간 안에만 볼 수 있습니다.</span><span data-service>병원과 검수 결과, 승인된 결제 월·구분·금액은 내역 삭제 또는 탈퇴까지 보관합니다.</span></small></span></label>
+          </div>
+          <!--PHOTO_AUDIENCE-->
+          <small id="photoChoiceHint" class="consentHint">두 동의 중 하나라도 거부하면 사진을 접수할 수 없습니다. 가입과 로그인은 가능합니다. 내역 삭제로 동의를 철회할 수 있습니다.</small>
+          <details class="storage"><summary>사진 외에 남는 기록</summary>
+            <small data-trial>접수 시각·동의·처리 결과와 중복 확인값은 내역 삭제, 탈퇴 또는 시험 종료 중 가장 이른 때까지 보관합니다.</small>
+            <small data-service>접수 시각과 동의 기록은 내역 삭제 또는 탈퇴까지 이 PC에 보관합니다. 사진 중복 확인값은 반려·만료 시 지우고 승인 건은 내역과 함께 지웁니다.</small>
+          </details>
+          <button id="send" class="primary">비공개로 접수</button>
+          </div>
+        </form>
+      </section>
+      <section class="sheet" id="history" tabindex="-1">
+        <div class="row"><h2>내 접수 내역</h2><button id="refresh" class="action">새로고침</button></div>
+        <div data-service>
+          <div id="historyCounts" aria-label="상태별 접수 건수"></div>
+          <div class="row historyTools">
+            <label for="historyFilter" id="historyTotal">전체 내역</label>
+            <select id="historyFilter" aria-label="접수 상태 선택">
+              <option value="all">전체 보기</option>
+              <option value="private">비공개 접수</option>
+              <option value="pending">검수 대기</option>
+              <option value="approved">승인</option>
+              <option value="rejected">반려</option>
+              <option value="expired">사진 만료</option>
+            </select>
+          </div>
+          <p id="blankHistory" role="status" hidden></p>
+        </div>
+        <div id="view" hidden><canvas id="ownPhoto" aria-label="내 영수증 사진"></canvas><button id="closePhoto">사진 닫기</button></div>
+        <div id="items"></div>
+      </section>
+      <section class="sheet" data-service id="comparison" tabindex="-1" aria-label="병원별 비용과 후기"></section>
+      <section class="sheet">
+        <div class="row"><h2>검수한 가상 후기</h2><button id="feedRefresh" class="action">후기 조회</button></div>
+        <p>이 화면에서만 확인하는 시험 자료예요. 실제 홈페이지에는 게시되지 않아요.</p>
+        <div id="feed"></div>
+      </section>
+      <details id="settings">
+        <summary id="manage">시험 계정 삭제</summary>
+        <form id="withdrawForm" method="post" autocomplete="off">
+          <p>탈퇴하면 가상 영수증과 후기<span data-service>, 연결된 가격 정보</span>도 함께 삭제되며 되돌릴 수 없어요.</p>
+          <label for="current">현재 비밀번호</label>
+          <input id="current" type="password" minlength="15" maxlength="128" required autocomplete="off">
+          <button id="withdraw" class="danger">계정과 내역 삭제</button>
+        </form>
+      </details>
+    </div>
+  </div>
+  </div>
+  <nav data-service class="memberLinks" aria-label="홈과 이용 안내"><a href="/index.html" target="_blank" rel="noopener noreferrer">병원 찾기</a><a href="/terms.html" target="_blank" rel="noopener noreferrer">이용약관</a><a href="/privacy.html" target="_blank" rel="noopener noreferrer">개인정보 처리방침</a></nav>
+  <footer>로그인은 최대 1시간 유지됩니다. 화면을 다시 열면 로그인해 주세요. <span data-trial>가상 계정과 자료는 시험 시작 후 최대 24시간 안에 정리돼요.</span><span data-service>가상 계정과 승인 내역은 PC를 꺼도 남아요. ‘내 접수 내역’과 ‘시험 계정 삭제’에서 지울 수 있어요.</span></footer>
+</main>
+<script>
+'use strict';
+/*BUNDLE*/
+
+const allowFiles=false;
+// 비공개 개발판을 조립할 때만 켠다. 기존 서울 시험에서는 새 자료를 받거나 표시하지 않는다.
+const serviceMode=false;
+const hours=/*HOURS*/24;
+const $=id=>document.getElementById(id);
+// 회원용 홈페이지에서만 접수, 내역, 비교를 나눈다. 예전 시험 화면은 기존 방식으로 동작한다.
+let memberPanels=null;
+// 회원 화면에서만 지정한다. 로그인을 마치기 전에는 내역이나 후기를 열지 않는다.
+let memberDestination=null;
+// 직접 작성 기능은 개별 후기가 허용된 화면에서만 연결한다.
+let reviewWriter=null;
+function reviewContent(record){
+  // 선택 문장과 직접 쓴 글 중 회원이 제출한 내용만 표시한다.
+  return [choices[record.choice-1],record.reviewText].filter(Boolean).join('\n');
+}
+// 검수 화면의 모양을 바꾸는 도구다. 검수 권한은 계속 서버에서 확인한다.
+let reviewerUI=null;
+const choices=['진찰료와 약값을 나눠 안내받았어요.','검사 전에 추가 비용을 안내받았어요.','결제할 때 추가 비용을 알게 됐어요.','비용 항목별 설명을 듣지 못했어요.'];
+const reasons=['영수증을 읽기 어려움','접수 대상과 다른 자료','개인정보가 보임','중복 또는 확인 불가'];
+const reportLabels=['병원 또는 결제 월 오류','비용 오류','중복·변조 의심','개인정보 또는 부적절한 내용'];
+const states={private:'비공개 접수',pending:'검수 대기',approved:'표시 승인',rejected:'반려',expired:'사진 만료'};
+const kinds={clinic:'진료비',pharmacy:'약제비',card:'카드 전표'};
+const format=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+const date=ms=>format.format(ms);
+// 병원 번호는 목록 순서와 다를 수 있어서 서버가 보낸 번호로만 연결한다.
+const labels={visit:'진찰비',test:'검사비',drug:'약제비',other:'기타'};
+// 유형을 모르면 금액과 후기는 남기되, 진료·처방만 받은 사람의 평균에는 합치지 않는다.
+const visitTypes={consult:'진료·처방만',exam:'검사 포함',procedure:'시술 포함',partial:'일부 수납',pharmacy:'약국 결제',unknown:'유형 미확인'};
+const won=n=>n===null?'미확인':n.toLocaleString('ko-KR')+'원';
+let clinicMap=new Map();
+// 먼저 보낸 조회가 늦게 도착해 새 가격표를 덮어쓰지 않도록 조회 순서를 기억한다.
+let catalogVersion=0,lastCatalog='',checkingCatalog=false;
+let mode='signup',active=false,busy=false,session=0,deadline=0,reviewUntil=0,caseData;
+let sessionTimer,reviewTimer,queueTimer,photoTimer,caseTimer,recoveryTimer,recordsTimer;
+let setupTimer,setupUntil=0;
+// 다른 탭을 잠깐 열었다 돌아와도 이전 화면에서 요청한 사진을 다시 표시하지 않는다.
+let photoEpoch=0,preparingPhoto=false;
+function say(text,error=false){
+  $('message').textContent=text;
+  $('message').classList.toggle('error',error);
+  memberPanels?.announce(text,error);
+}
+// 가입할 때만 나이대를 묻는다. 다시 고르거나 다른 탭을 열면 이전 동의 표시를 지운다.
+function updateAge(){
+  const age=$('ageBand');
+  if(!age)return;
+  const joining=mode==='signup',teen=joining&&age.value==='teen';
+  age.required=joining;
+  age.setCustomValidity('');
+  $('guardianRow').hidden=!teen;
+  const guardian=$('guardianDeclared');
+  guardian.checked=false;
+  guardian.required=teen;
+  guardian.disabled=!teen;
+  const under=joining&&age.value==='under14';
+  const message='만 14세 미만은 아직 가입할 수 없어요. 가입 없이 병원 찾기와 가이드를 이용할 수 있어요.';
+  if(under)age.setCustomValidity(message);
+  // 청소년에게만 필요한 사진 안내는 나이대를 바꾸면 바로 갱신한다.
+  $('ageHelp').textContent=under?message:teen
+    ?'가입과 사진 접수, 후기 공개 범위를 법정대리인과 먼저 확인하세요.':'';
+}
+if($('ageBand'))$('ageBand').onchange=updateAge;
+function tab(name){
+  mode=name;
+  for(const id of ['signup','login','reset'])$(id).setAttribute('aria-pressed',String(name===id));
+  $('auth').reset();
+  $('joining').hidden=name!=='signup';
+  $('terms').required=$('privacy').required=name==='signup';
+  // 연령 확인은 운영 후보의 회원가입 화면에서만 필요해요. 로그인과 암호 재설정에는 묻지 않아요.
+  updateAge();
+  $('confirmation').hidden=name==='login';
+  $('confirm').required=name!=='login';
+  $('recovering').hidden=name!=='reset';
+  $('recovery').required=name==='reset';
+  $('password').autocomplete=name==='login'?'off':'new-password';
+  $('passLabel').textContent=name==='reset'?'새 비밀번호':'시험용 비밀번호';
+  $('passHelp').textContent=name==='login'?'':'다른 곳과 다르게, 15~128자';
+  $('userHelp').hidden=name==='login';
+  $('submit').textContent={signup:'시험 계정 만들기',login:'로그인',reset:'비밀번호 변경'}[name];
+  say('');
+}
+// 캔버스를 숨기는 것만으로는 사진이 지워지지 않는다. 내용과 입력값도 비운다.
+function clearUpload(){
+  $('upload').reset();
+  $('clinicAddress').textContent='';
+  $('upload').hidden=true;
+  $('file').value='';
+  drawPhoto($('preview'),null);
+  $('photoArea').classList.remove('enlarged');
+  $('zoomPhoto').textContent='확대';
+  $('maskStatus').textContent='';
+  $('photoQuality').textContent='';
+  $('undoMask').disabled=true;
+}
+function closePhoto(){
+  clearTimeout(photoTimer);
+  $('view').hidden=true;
+  drawPhoto($('ownPhoto'),null);
+}
+function closeCase(){
+  reviewerUI?.closed();
+  $('duplicateHint').textContent=$('differenceHint').textContent='';
+  clearTimeout(caseTimer);
+  caseData=null;
+  $('case').hidden=true;
+  $('checked').checked=false;
+  $('reason').value='';
+  $('selected').textContent=$('summary').textContent=$('caseDeadline').textContent='';
+  // 사진을 닫을 때 판독 후보와 검수자가 다시 입력한 금액도 함께 지운다.
+  for(const id of ['reviewClinic','reviewMonth','total',...Object.keys(labels)])$(id).value='';
+  $('reviewAddress').textContent=$('costSummary').textContent='';
+  $('decisionError').textContent='';
+  $('costSummary').classList.remove('error');
+  drawPhoto($('evidence'),null);
+}
+function clearReview(){
+  $('issues').replaceChildren();
+  clearTimeout(queueTimer);
+  clearTimeout(reviewTimer);
+  reviewUntil=0;
+  closeCase();
+  $('review').hidden=true;
+  $('until').textContent='';
+  $('queue').replaceChildren();
+}
+function autoLock(){
+  clearReview();
+  if(!active)return;
+  reviewAccess({canVerify:true});
+  say('검수 시간이 끝났어요. 인증 앱의 새 번호로 다시 열 수 있어요.');
+}
+function clearRecords(keepComparison=false){
+  clearTimeout(recordsTimer);
+  clearReview();
+  closePhoto();
+  $('items').replaceChildren();
+  $('feed').replaceChildren();
+  if(serviceMode){
+    if(!keepComparison)clearCatalog();
+    $('historyCounts').replaceChildren();
+    $('historyTotal').textContent='전체 내역';
+    $('blankHistory').hidden=true;
+  }
+}
+function forgetCode(){
+  clearTimeout(recoveryTimer);
+  $('savedCode').textContent='';
+  $('backup').hidden=true;
+}
+// 설정 키는 이 화면에서 한 번만 보여 주고 별도로 저장하거나 자동 복사하지 않는다.
+function forgetSetupKey(){
+  clearTimeout(setupTimer);
+  setupUntil=0;
+  $('setupKey').textContent='';
+  $('reviewKey').hidden=true;
+}
+function reviewAccess(data={}){
+  const enroll=data.canEnroll===true&&data.reviewer!==true;
+  const verify=data.canVerify===true&&data.reviewer!==true;
+  $('enrollProof').value=$('otp').value='';
+  $('enrollForm').hidden=!enroll;
+  $('verifyForm').hidden=!verify;
+  $('reviewAccess').hidden=!enroll&&!verify;
+  if(!verify)forgetSetupKey();
+  reviewerUI?.access(data.reviewer===true?'ready':enroll||verify?'locked':'off');
+}
+function signOut(note='',error=false){
+  reviewWriter?.reset();
+  // 다음 사람이 로그인할 때 이전 사람의 내역이나 선택한 메뉴가 보이지 않게 한다.
+  memberPanels?.reset();
+  session++;
+  deadline=0;
+  active=false;
+  api.clear?.();
+  clearTimeout(sessionTimer);
+  forgetCode();
+  reviewAccess();
+  clearRecords();
+  clearUpload();
+  $('historyFilter').value='all';
+  $('account').textContent='';
+  $('settings').open=false;
+  $('withdrawForm').reset();
+  $('member').hidden=true;
+  $('guest').hidden=false;
+  tab('login');
+  say(note,error);
+}
+// 대기 중 로그아웃하거나 권한이 끝나면 이전 응답을 화면에 표시하지 않는다.
+function checkExpiry(){
+  if(setupUntil&&Date.now()>=setupUntil)forgetSetupKey();
+  if(deadline&&Date.now()>=deadline)signOut('로그인 시간이 끝났어요. 다시 로그인하세요.',true);
+  if(reviewUntil&&Date.now()>=reviewUntil)autoLock();
+  if(caseData&&Date.now()>=caseData.until)closeCase();
+}
+// 점검 중에는 요청을 저장하지 않는다. 그 밖에 응답이 끊기면 저장된 뒤였을 수도 있다.
+function unknownResult(error){
+  return !error.paused&&(!error.status||error.status>=500);
+}
+async function run(work){
+  if(busy)return;
+  const generation=session;
+  busy=$('controls').inert=true;
+  $('controls').setAttribute('aria-busy','true');
+  say('처리하고 있어요.');
+  function guard(){
+    checkExpiry();
+    if(session!==generation)throw Error();
+  }
+  const call=async(action,fields={})=>{
+    guard();
+    const data=await api(action,fields);
+    guard();
+    return data;
+  };
+  try{
+    guard();
+    await work(call,guard);
+  }catch(e){
+    if(generation!==session)return;
+    if(active&&e.status===401)signOut('로그인이 만료됐어요. 다시 로그인하세요.',true);
+    else{
+      if(active&&e.status===403)clearReview();
+      if(active&&unknownResult(e)){
+        // 검수 중에 응답이 끊기면 같은 건을 다시 승인하지 않고 대기 상태부터 보게 한다.
+        const checking=reviewerUI&&$('member').dataset.panel==='review';
+        clearRecords();
+        say(checking?'결과를 받지 못했어요. 다시 확인을 눌러 대기 목록을 확인해 주세요.':
+          '결과를 확인하지 못했어요. 다시 보내기 전에 내 접수 내역을 새로고침하세요.',true);
+      }else{
+        const safe=e.status&&typeof e.message==='string'&&e.message.length<=180;
+        say(safe?e.message:'처리 결과를 확인하지 못했어요. 연결을 확인해 주세요.',true);
+      }
+    }
+  }finally{
+    busy=$('controls').inert=false;
+    $('controls').setAttribute('aria-busy','false');
+    $('current').value='';
+    if($('message').classList.contains('error'))$('message').focus();
+  }
+}
+function optionList(select,items,title){
+  select.add(new Option(title,''));
+  items.forEach((t,i)=>select.add(new Option(t,String(i+1))));
+}
+function node(tag,content='',cls=''){
+  const n=document.createElement(tag);
+  n.textContent=content;
+  n.className=cls;
+  return n;
+}
+function button(parent,label,cls,handler){
+  const b=node('button',label,cls);
+  b.type='button';
+  b.onclick=handler;
+  parent.append(b);
+}
+function section(parent,r){
+  const row=node('article');
+  row.dataset.id=r.id;
+  if(r.state)row.dataset.state=r.state;
+  row.append(node('small',date(r.created)+' 접수'));
+  parent.append(row);
+  return row;
+}
+// 새로고칠 때는 선택 중인 병원을 유지하고, 로그아웃할 때는 전 회원의 자료를 모두 비운다.
+function clearCatalog(){
+  catalogVersion++;
+  lastCatalog='';
+  clinicMap.clear();
+  $('comparison').replaceChildren();
+  $('feed').replaceChildren();
+  $('clinic').replaceChildren();
+  $('reviewClinic').replaceChildren();
+  $('clinicAddress').textContent=$('reviewAddress').textContent='';
+}
+function showAddress(id,address){
+  const clinic=clinicMap.get(Number($(id).value));
+  $(address).textContent=clinic?.address||'';
+}
+async function loadCatalog(call,requestedClinic=null){
+  // 비교 화면, 검수용 목록, 회원의 접수 폼에 같은 병원 정보를 사용한다.
+  catalogVersion++;
+  try{
+    const {clinics}=await call('catalog');
+    clinicMap=new Map(clinics.map(({id,name,address})=>[id,{name,address}]));
+    for(const [id,address] of [['clinic','clinicAddress'],['reviewClinic','reviewAddress']]){
+      const field=$(id),previous=field.value;
+      field.replaceChildren(new Option('병원을 선택하세요',''));
+      for(const clinic of clinics)field.add(new Option(clinic.name,String(clinic.id)));
+      if(clinicMap.has(Number(previous)))field.value=previous;
+      showAddress(id,address);
+    }
+    showComparison(clinics,requestedClinic);
+  }catch(error){
+    // 갱신에 실패한 경우 삭제됐을 수도 있는 가격을 이전 값으로 남기지 않는다.
+    clearCatalog();
+    throw error;
+  }
+}
+function showComparison(clinics,requestedClinic=null){
+    renderComparison($('comparison'),clinics,choices,requestedClinic);
+    lastCatalog=JSON.stringify(clinics);
+    // 사진, 작성자, 전체 날짜는 받지 않는다. 승인된 문장과 병원명만 연결한다.
+    const feed=$('feed');
+    feed.replaceChildren();
+    // 요약 공개 또는 비공개 상태에서는 개인별 후기 목록을 따로 만들지 않는다.
+    if(clinics[0]?.visibility){
+      feed.append(node('p',clinics[0].visibility==='private'?'다른 회원에게는 후기를 공개하지 않아요.':'같은 문장을 선택한 작성자가 3명 이상인 경우에만 위 병원별 비교에서 문장을 볼 수 있어요.'));
+      return;
+    }
+    const entries=clinics.flatMap(c=>c.entries.map(e=>({name:c.name,choice:e.choice,reviewText:e.reviewText,month:e.month})));
+    entries.sort((a,b)=>b.month.localeCompare(a.month));
+    for(const entry of entries.slice(0,10)){
+      const line=node('p',reviewContent(entry),'reviewCopy');
+      line.prepend(node('small',entry.name+' · '+entry.month));
+      feed.append(line);
+    }
+    if(!entries.length)feed.append(node('p','표시할 후기가 없어요.'));
+    if(entries.length>10)feed.append(node('small','최근 결제 월 순으로 10건을 표시해요. 병원별 비교에서 전체 내역을 확인하세요.'));
+}
+// 다른 창에서 검수하거나 탈퇴해도 열려 있는 가격표를 갱신한다.
+// 접수·검수 중에 쓰던 값은 건드리지 않고, 바뀐 가격과 후기만 다시 그린다.
+async function syncComparison(){
+  if(!active||document.hidden||busy||checkingCatalog||$('member').hidden||!clinicMap.size)return;
+  const version=catalogVersion;
+  checkingCatalog=true;
+  try{
+    const {clinics}=await api('catalog');
+    if(version!==catalogVersion||!active||busy||document.hidden||lastCatalog===JSON.stringify(clinics))return;
+    showComparison(clinics);
+  }catch(error){
+    if(version!==catalogVersion||!active||busy)return;
+    if(error.status===401)return signOut('로그인 시간이 끝났어요. 다시 로그인하세요.',true);
+    lastCatalog='';
+    $('comparison').replaceChildren(node('p','가격을 확인하지 못했어요. 위의 병원별 비교 메뉴에서 다시 조회하세요.'));
+    $('feed').replaceChildren();
+  }finally{checkingCatalog=false}
+}
+function refreshComparison(){
+  return run(async call=>{
+    await loadCatalog(call);
+    say('승인된 비용과 후기를 다시 확인했어요.');
+  });
+}
+// 내 접수 내역의 사진이나 글을 복사하지 않고, 그 병원에서 현재 공개된 자료만 다시 받는다.
+async function openClinicReviews(id){
+  if(busy||!memberPanels?.open('comparison'))return;
+  await run(async call=>{
+    await loadCatalog(call,id);
+    if(!clinicMap.has(id))return say('목록에 없는 병원이에요. 다른 병원을 선택해 주세요.');
+    say('승인된 비용과 후기를 다시 확인했어요.');
+  });
+  // 자료를 받는 동안 버튼이 잠겨 있어서, 처리가 끝난 뒤 실제 결과로 초점을 옮긴다.
+  if(!active||$('member').dataset.panel!=='comparison'||!clinicMap.has(id))return;
+  const result=$('comparison').querySelector('.cp-result');
+  result?.focus({preventScroll:true});
+  result?.scrollIntoView({block:'start'});
+}
+// 필터를 바꿔도 작성 중인 동의와 후기 선택은 유지한다. 숨겨지는 사진만 즉시 닫는다.
+function filterHistory(){
+  closePhoto();
+  const filter=$('historyFilter').value;
+  const rows=$('items').querySelectorAll('article');
+  let visible=0;
+  for(const row of rows){
+    row.hidden=filter!=='all'&&filter!==row.dataset.state;
+    if(!row.hidden)visible++;
+  }
+  $('historyTotal').textContent=filter==='all'?'전체 '+rows.length+'건':visible+'건 / 전체 '+rows.length+'건';
+  $('blankHistory').hidden=visible!==0;
+  $('blankHistory').textContent=rows.length?'선택한 상태의 접수 내역이 없어요.':'아직 접수한 영수증이 없습니다.';
+}
+function historyCounts(items){
+  const totals={private:'비공개',pending:'대기',approved:'승인',rejected:'반려',expired:'만료'};
+  for(const [state,label] of Object.entries(totals)){
+    const count=items.filter(r=>r.state===state).length;
+    const block=node('div',label);
+    block.dataset.count=state;
+    // 지금 없는 상태는 목록 위에서 생략해 필요한 숫자만 먼저 보여 준다.
+    if(!count)block.dataset.empty='';
+    block.append(node('strong',String(count)));
+    $('historyCounts').append(block);
+  }
+  filterHistory();
+}
+function receipt(r){
+  const row=section($('items'),r);
+  const heading=node('h3',serviceMode?clinicMap.get(r.clinic)?.name||'병원 미확인':states[r.state]);
+  if(serviceMode)heading.append(node('span',states[r.state],'badge'));
+  row.append(heading);
+  if(serviceMode&&r.state==='approved'){
+    const bill=node('div','','bill');
+    // 일부 낸 돈이나 약국에서 낸 돈은 진료 한 번의 전체 가격과 눈으로 구별할 수 있게 쓴다.
+    const kind=visitTypes[r.visitType];
+    bill.append(node('strong',r.month+' · '+(kind||'결제')+' · '+won(r.total)));
+    // 내역에는 확인한 항목만 적는다. 실제 0원은 남기고 확인하지 못한 항목을 0원으로 표시하지 않는다.
+    const breakdown=Object.entries(labels).filter(([key])=>!memberPanels||Number.isSafeInteger(r.costs[key]));
+    if(breakdown.length)bill.append(node('p',breakdown.map(([key,label])=>label+' '+won(r.costs[key])).join(' · ')));
+    // 개별 공개 방식에서만 연결한다. 철회된 글이나 통계만 허용한 자료에는 버튼을 만들지 않는다.
+    if(memberPanels&&reviewWriter&&r.displaying){
+      button(bill,'이 병원의 후기 보기','viewClinic action',()=>openClinicReviews(r.clinic));
+    }
+    row.append(bill);
+    // 최근 접수 요약에서도 실제로 승인된 금액만 사용한다.
+    if(memberPanels)row.dataset.amount=won(r.total);
+  }
+  if((r.choice||r.reviewText)&&!(r.state==='private'&&r.hasPhoto))row.append(node('p',reviewContent(r),'reviewCopy'));
+  if(r.reason)row.append(node('p','반려 사유 · '+reasons[r.reason-1]));
+  if(r.hasPhoto){
+    row.append(node('small','사진 열람 기한 · '+date(r.expires)+'까지 (한국 시간)'));
+    button(row,'사진 보기','showPhoto action',()=>run(async call=>{
+      closePhoto();
+      const epoch=photoEpoch;
+      const photo=await call('photo',{id:r.id});
+      if(photo.remaining<=0||document.hidden||epoch!==photoEpoch)return say('사진을 다시 열어 주세요.');
+      drawPhoto($('ownPhoto'),photo);
+      $('view').hidden=false;
+      photoTimer=setTimeout(closePhoto,Math.min(180000,photo.remaining));
+      $('view').scrollIntoView({block:'nearest'});
+      say('내 영수증을 열었어요.');
+    }));
+  }else if(serviceMode&&r.state==='approved'&&typeof r.displaying==='boolean'){
+    // 승인 내역을 보관하고 싶은 사람도 공개만 따로 중단할 수 있다.
+    row.append(node('small',r.displaying?'사진은 삭제됐어요. 후기와 비용은 회원 공개에 동의한 상태예요.':'사진은 삭제됐어요. 후기와 비용은 다른 회원에게 보이지 않아요.'));
+    if(r.displaying)button(row,'후기·비용 공개 철회','unshare action',()=>{
+      if(!confirm('다른 회원의 후기 목록과 비용 집계에서 뺄까요? 내 내역은 남아요. 이 건을 다시 공개할 수는 없어요.'))return;
+      run(async call=>{
+        await call('unshare',{id:r.id});
+        await refresh(call,'공개를 철회했어요. 내 접수 내역은 그대로 남아 있어요.');
+      });
+    });
+  }else if(r.state==='approved'){
+    row.append(node('small',serviceMode?'영수증 사진은 삭제됐어요. 내역을 지우면 후기와 병원별 금액 집계에서도 빠져요.':'영수증 사진은 삭제됐어요. 승인된 후기 문장은 시험판에 남아 있어요. 내역을 삭제하면 후기도 함께 사라져요.'));
+  }else if(r.state==='rejected'||r.state==='expired'){
+    row.append(node('small',r.state==='expired'?'보관 기한이 끝나 사진을 볼 수 없어요.':'검수 후 사진이 삭제됐어요.'));
+    row.append(node('p','후기는 공개되지 않았어요. 다시 검수를 받으려면 영수증을 새로 접수하세요.'));
+  }else row.append(node('small','영수증 사진은 삭제됐어요.'));
+  // 검수 중에 병원이나 후기를 바로잡으면, 이미 열려 있던 예전 검수표로는 승인할 수 없다.
+  if(serviceMode&&r.state==='pending'&&r.hasPhoto){
+    button(row,'검수 요청 취소·수정','revise action',()=>run(async call=>{
+      await call('revise',{id:r.id});
+      // 검수 요청 취소가 성공했을 때만 직전 문장을 보여 주고 동의는 새로 받는다.
+      memberPanels?.revise(r);
+      $('historyFilter').value='all';
+      await refresh(call,'비공개로 돌렸어요. 병원과 후기를 확인해 주세요.');
+      reviewWriter?.expand(r.id);
+    }));
+  }
+  if(r.state==='private'&&r.hasPhoto){
+    const hospital=node('select','','correctClinic');
+    const fields=node('div','','reviewFields');
+    if(serviceMode){
+      const title=node('label','병원 확인·수정');
+      for(const [id,clinic] of clinicMap)hospital.add(new Option(clinic.name,String(id)));
+      hospital.value=String(r.clinic);
+      hospital.onchange=()=>{share.checked=priceConsent.checked=false};
+      title.append(hospital);fields.append(title);
+    }
+    const label=node('label','비용 안내는 어땠나요?');
+    const choice=node('select','','choice');
+    optionList(choice,choices,'후기 한 문장 선택');
+    label.append(choice);
+    // 좁은 화면에서 선택 상자 끝이 잘려도 공개 동의 전에 문장 전체를 읽을 수 있게 한다.
+    const detail=node('p','','selectedChoice');
+    choice.onchange=()=>{detail.textContent=choices[Number(choice.value)-1]||'';share.checked=priceConsent.checked=false};
+    const share=node('input','','share');
+    share.type='checkbox';
+    const notice=node('label',serviceMode?'[선택] 승인된 후기 문장을 해당 병원과 함께 이 PC의 회원들에게 표시하는 데 동의합니다.':'[선택] 검수 후 승인된 문장만 같은 시험에 참여한 회원에게 보여 주는 데 동의합니다. 내역 삭제·탈퇴·시험 종료 중 가장 이른 때까지 표시됩니다.','agree');
+    // 선택 항목의 이름과 동의 범위를 분리해 긴 문장에서도 선택할 내용을 먼저 읽게 한다.
+    if(serviceMode){
+      const text=node('span','후기 검수 동의 (선택)','agreementInfo');
+      text.append(node('small',notice.textContent.replace('[선택] ','')));
+      notice.replaceChildren(text);
+    }
+    notice.prepend(share);
+    fields.append(label);
+    row.append(fields,detail,notice);
+    const priceConsent=node('input','','priceConsent');
+    if(serviceMode){
+      priceConsent.type='checkbox';
+      const priceNotice=node('label','[선택] 관리자가 확인·수정한 병원, 결제 월, 항목별 금액과 총액을 이 PC의 회원에게 표시하고 비용 비교에 사용하는 데 동의합니다. 내역을 삭제하거나 탈퇴하면 표시와 집계에서 빠집니다.','agree');
+      const detailText=node('span','비용 검수 동의 (선택)','agreementInfo');
+      detailText.append(node('small',priceNotice.textContent.replace('[선택] ','')));
+      priceNotice.replaceChildren(detailText);
+      priceNotice.prepend(priceConsent);
+      row.append(priceNotice);
+    }
+    // 동의를 거부해도 이미 접수한 비공개 내역을 관리할 수 있다.
+    row.append(node('small',serviceMode?'두 항목 중 하나라도 거부하면 검수 요청은 할 수 없지만 내역은 비공개로 유지됩니다.':'동의하지 않으면 후기를 올리지 않고 비공개로 유지해요. 내역을 삭제하면 표시 동의를 철회할 수 있어요. 기한 안에 검수가 끝나지 않으면 다시 접수해야 해요.'));
+    const written=reviewWriter?.attach(row,r,choice,share,priceConsent);
+    button(row,'검수 요청','feedback primary',()=>{
+      const reviewText=written?.value.trim()||'';
+      if(written&&!reviewWriter.validate(written))return;
+      if((!choice.value&&!reviewText)||!share.checked||(serviceMode&&!priceConsent.checked)){
+        // 빠진 내용이 있으면 작성하던 위치에서 바로 고칠 수 있게 한다.
+        if(memberPanels?.focusFeedback?.(row))return;
+        say(written?'후기를 쓰거나 문장을 고른 뒤 후기와 비용 공개에 각각 동의해 주세요.':serviceMode?'후기 문장을 선택하고 후기와 비용 표시 동의를 각각 확인하세요.':'후기 문장과 표시 동의를 확인하세요.',true);
+        $('message').focus();
+        return;
+      }
+      run(async call=>{
+        // 직접 쓴 글이 있을 때만 본문과 공개 동의를 같이 보낸다.
+        await call('feedback',{id:r.id,choice:choice.value?Number(choice.value):null,share:true,
+          ...(reviewText?{reviewText,reviewConsent:share.checked}:{}),
+          ...(serviceMode?{priceConsent:true,clinic:Number(hospital.value)}:{})});
+        reviewWriter?.forget(r.id);
+        $('historyFilter').value='all';
+        await refreshSaved(call,'검수를 요청했어요. 승인 전까지 후기는 비공개예요.','검수 요청이 접수됐어요.');
+      });
+    });
+  }
+  // 홈페이지에서는 검수를 요청할 때만 후기와 동의 항목을 펼쳐 읽는다.
+  memberPanels?.organize(row);
+  button(row,'내역 삭제','remove action danger',()=>{
+    if(confirm(serviceMode?'이 접수 내역을 삭제할까요? 사진과 후기가 지워지고 병원별 비용 집계에서도 빠져요.':'사진과 연결된 후기를 포함해 이 접수 내역을 삭제할까요?'))run(async call=>{
+      await call('remove',{id:r.id});
+      reviewWriter?.forget(r.id);
+      await refresh(call,'접수 내역과 연결된 자료를 삭제했어요.');
+    });
+  });
+}
+// 저장 성공 응답을 받은 뒤 내역만 못 불러온 경우다. 사진·후기를 다시 보내지 않게 한다.
+async function refreshSaved(call,note,completed){
+  try{
+    await refresh(call,note);
+    if(memberPanels)window.scrollTo(0,0);
+    return true;
+  }catch(error){
+    // 로그인 만료와 권한 문제는 원래 처리에 맡긴다. 이전 내역은 최신 결과처럼 보이지 않게 비운다.
+    if(!active||!memberPanels||!unknownResult(error))throw error;
+    clearRecords();
+    say(completed+' 내역을 불러오지 못했어요. 다시 보내지 말고 새로고침을 눌러 주세요.',true);
+    return false;
+  }
+}
+async function refresh(call,note='내 접수 내역을 확인했어요.'){
+  clearRecords(true);
+  const data=await call('status');
+  reviewWriter?.prune(data.items);
+  // 사진을 지웠거나 검수 요청을 마친 내역은 화면에서 수정하던 선택도 함께 지운다.
+  memberPanels?.prune(data.items);
+  // 서버가 알려 준 남은 시간에서 병원 목록을 기다린 시간과 화면을 그린 시간도 뺀다.
+  // PC의 현재 시각을 서버 시각과 직접 비교하면 두 시계의 차이만큼 만료가 늦어질 수 있다.
+  const received=performance.now();
+  const elapsed=()=>Math.ceil(performance.now()-received);
+  if(serviceMode)await loadCatalog(call);
+  const soonest=Math.min(...data.items.filter(r=>r.hasPhoto).map(r=>r.remaining));
+  function expireRecords(){
+    closePhoto();
+    // 보관 기한이 지난 영수증에 연결된 임시 글도 함께 지운다.
+    const unexpired=data.items.filter(item=>item.remaining>elapsed());
+    reviewWriter?.prune(unexpired);
+    memberPanels?.prune(unexpired);
+    if(serviceMode){
+      $('historyCounts').replaceChildren();
+      $('blankHistory').hidden=true;
+      $('historyTotal').textContent='새로고침 필요';
+    }
+    $('items').replaceChildren(node('p','사진 보관 기한이 지났어요. 새로고침으로 최신 내역을 확인하세요.'));
+  }
+  // 병원 목록을 받는 도중 사진이 만료됐다면 열기 버튼을 잠깐이라도 보여 주지 않는다.
+  if(soonest>elapsed()){
+    for(const item of data.items)receipt(item);
+    if(serviceMode)historyCounts(data.items);
+    else if(!data.items.length)$('items').append(node('p','접수한 영수증이 없어요.'));
+  }
+  if(Number.isFinite(soonest)){
+    const left=soonest-elapsed();
+    if(left>0)recordsTimer=setTimeout(expireRecords,left);
+    else expireRecords();
+  }
+  reviewAccess(data);
+  if(data.reviewer===true&&!reviewClock(data,elapsed()))return;
+  say(note);
+}
+function reviewClock(data,elapsed=0){
+  // 기다리다 검수 시간이 끝나면 검수표를 닫고 인증번호를 다시 입력할 수 있게 한다.
+  const left=data.reviewRemaining-elapsed;
+  if(!(left>0)){autoLock();return false}
+  clearTimeout(reviewTimer);
+  reviewUntil=Date.now()+left;
+  $('review').hidden=false;
+  $('until').textContent='자동 잠금 '+date(data.reviewUntil)+' (한국 시간)';
+  reviewTimer=setTimeout(autoLock,left);
+  return true;
+}
+async function showMember(call,note){
+  $('member').hidden=false;
+  $('guest').hidden=true;
+  await refresh(call,note);
+  // 회원가입 후 복구 코드를 보관했거나 로그인이 끝나면 처음 고른 화면을 연다.
+  if(active&&memberDestination)memberPanels?.open(memberDestination);
+}
+function backup(code){
+  if(!code||typeof code!=='string')throw Error();
+  $('guest').hidden=true;
+  $('savedCode').textContent=code;
+  $('backup').hidden=false;
+  recoveryTimer=setTimeout(()=>signOut('보안을 위해 복구 코드를 닫았어요. 다시 로그인하세요.',true),300000);
+  say('복구 코드는 5분 후 화면에서 사라져요.');
+}
+$('saved').onclick=()=>{
+  forgetCode();
+  if(active)run(call=>showMember(call,'가입이 완료됐어요.'));
+  else signOut('비밀번호가 바뀌었어요. 새 비밀번호로 로그인하세요.');
+};
+$('auth').onsubmit=e=>{
+  e.preventDefault();
+  const username=$('username').value,password=$('password').value;
+  if(!password.trim()||/^(?:sb_|eyJ)/.test(password.trim()))return say('키나 공백 대신 시험용 비밀번호를 입력하세요.',true);
+  if(mode!=='login'&&password!==$('confirm').value)return say('비밀번호가 서로 달라요.',true);
+  const fields={username,password};
+  if(mode==='signup')Object.assign(fields,{terms:$('terms').checked,privacy:$('privacy').checked});
+  // 미달·미선택·동의 미확인인 경우 아이디와 비밀번호도 서버로 보내지 않는다.
+  if(mode==='signup'&&$('ageBand')){
+    const ageBand=$('ageBand').value;
+    const guardianDeclared=ageBand==='teen'&&$('guardianDeclared').checked;
+    if(ageBand!=='adult'&&!guardianDeclared)return say('가입 연령과 법정대리인 동의를 확인해 주세요.',true);
+    Object.assign(fields,{ageBand,guardianDeclared,notice:'member-2'});
+  }
+  if(mode==='reset'){
+    fields.recovery=$('recovery').value.trim();
+    if(!fields.recovery||/^(?:sb_|eyJ)/.test(fields.recovery))return say('시험 계정의 복구 코드를 확인하세요.',true);
+  }
+  const action=mode;
+  run(async (call,guard)=>{
+    const started=Date.now();
+    let result;
+    try{result=await call(action,fields)}
+    catch(err){
+      guard();
+      if(unknownResult(err)&&action!=='login'){
+        const message=action==='reset'?'변경 결과를 확인하지 못했어요. 새 비밀번호로 먼저 로그인해 보세요.':'가입 결과를 확인하지 못했어요. 같은 아이디와 비밀번호로 먼저 로그인해 보세요.';
+        say(message,true);
+        $('message').focus();
+        return;
+      }
+      throw err;
+    }finally{
+      $('password').value=$('confirm').value=$('recovery').value='';
+    }
+    $('auth').reset();
+    if(action!=='reset')startSession(username,started);
+    if(action==='login')await showMember(call,'로그인했어요.');
+    else backup(result.recovery);
+  });
+};
+// 아이디로 로그인하든 연결한 계정으로 로그인하든 같은 한 시간 제한을 사용한다.
+function startSession(label,started){
+  clearTimeout(sessionTimer);
+  active=true;
+  $('account').textContent=label;
+  deadline=started+3600000;
+  sessionTimer=setTimeout(()=>signOut('로그인 시간이 끝났어요. 다시 로그인하세요.',true),Math.max(0,deadline-Date.now()));
+}
+$('logout').onclick=()=>run(async call=>{
+  try{await call('logout');signOut('로그아웃했어요.')}
+  catch{signOut('이 화면의 로그인 정보를 지웠어요. 서버 로그아웃은 확인하지 못했어요.',true)}
+});
+$('settings').ontoggle=()=>{if(!$('settings').open)$('current').value=''};
+$('withdrawForm').onsubmit=e=>{
+  e.preventDefault();
+  const password=$('current').value;
+  $('current').value='';
+  if(/^(?:sb_|eyJ)/.test(password.trim()))return say('키 대신 현재 비밀번호를 입력하세요.',true);
+  if(confirm('시험 계정과 접수 내역을 모두 삭제할까요?'))run(async (call,guard)=>{
+    // 탈퇴는 처리된 뒤 답만 끊길 수 있다. 자동 재전송 없이 화면의 로그인과 사진부터 지운다.
+    try{
+      if((await call('withdraw',{password}))?.ok!==true)throw Error();
+    }catch(error){
+      guard();
+      if(!unknownResult(error))throw error;
+      signOut('탈퇴 결과를 확인하지 못해 이 화면에서 로그아웃했어요. 연결이 돌아오면 다시 로그인해 계정이 남아 있는지 확인해 주세요.',true);
+      return;
+    }
+    signOut('계정과 연결 자료를 삭제했어요.');
+  });
+};
+
+// 사진을 바꾸거나 가릴 때마다 최종 전송본을 다시 확인하게 한다.
+let editor;
+function editPhoto(editable){
+  editor.setEditable(editable);
+  $('paintMask').setAttribute('aria-pressed',String(editable));
+  $('panPhoto').setAttribute('aria-pressed',String(!editable));
+  $('maskStatus').textContent=editable?'가릴 부분을 끌어서 선택하세요.':'사진을 스크롤해 확인하세요. 수정하려면 가리기를 누르세요.';
+}
+$('paintMask').onclick=()=>editPhoto(true);
+$('panPhoto').onclick=()=>editPhoto(false);
+$('autoMask').onclick=()=>{
+  if(!serviceMode||$('upload').hidden)return;
+  const count=editor.autoMask();
+  if(!count)return;
+  $('maskStatus').textContent=count+'개 영역을 가렸어요. 병원명과 결제 월, 금액이 보이는지, 개인정보가 남았는지 확인하세요.';
+};
+$('undoMask').onclick=()=>{
+  if(!serviceMode||$('upload').hidden||!editor.canUndo())return;
+  if(!confirm('마지막으로 가린 부분이 화면에 다시 보여요. 되돌릴까요?'))return;
+  if(editor.undo())$('maskStatus').textContent='마지막 가리기를 취소했어요. 공개하면 안 되는 부분을 다시 가려 주세요.';
+};
+$('preview').addEventListener('maskforgot',()=>{$('undoMask').disabled=true});
+// 사진을 돌리면 가린 부분은 유지하되 확대 위치를 되돌리고 동의를 다시 확인한다.
+$('rotatePhoto').onclick=()=>{
+  if($('upload').hidden||!editor.rotate())return;
+  $('photoArea').classList.remove('enlarged');
+  $('zoomPhoto').textContent='확대';
+  $('photoArea').scrollTo(0,0);
+  editPhoto(true);
+  if(serviceMode)$('photoQuality').textContent=editor.warnings().join(' ');
+  $('maskStatus').textContent='오른쪽으로 돌렸어요. 가린 부분과 결제 정보를 확인하세요.';
+};
+$('zoomPhoto').onclick=()=>{
+  const area=$('photoArea');
+  const enlarged=area.classList.toggle('enlarged');
+  $('zoomPhoto').textContent=enlarged?'원래 크기':'확대';
+  editPhoto(!enlarged);
+};
+function preview(photo){
+  clearUpload();
+  // 원본 파일은 남기지 않는다. 전송 전에 보이는 품질 안내도 이 화면에서만 사용한다.
+  try{
+    if(serviceMode)$('photoQuality').textContent=editor.warnings(photo).join(' ');
+    drawPhoto($('preview'),photo);
+  }finally{photo.pixels.fill(0)}
+  $('upload').hidden=false;
+  $('photoArea').scrollTo(0,0);
+  editPhoto(true);
+  say('사진에서 개인정보를 가려 주세요.');
+  // 회원은 상단 메뉴와 편집 화면을 같이 볼 수 있게 한다.
+  if(memberPanels)window.scrollTo(0,0);
+  else if(serviceMode)$('submission').scrollIntoView({block:'start'});
+}
+$('sample').onclick=()=>preview(sample(0));
+$('pharmacy').onclick=()=>preview(sample(1));
+// 사진을 수정하면 직전 사본에 대한 동의는 다시 받아야 한다. 병원 선택은 유지한다.
+function resetConsents(){
+  for(const id of ['masked','consent','sensitive'])$(id).checked=false;
+}
+$('preview').addEventListener('maskstart',resetConsents);
+$('preview').addEventListener('maskcancel',()=>{
+  resetConsents();
+  $('maskStatus').textContent='선택이 취소되어 이 부분은 가려지지 않았어요. 다시 끌어 선택하세요.';
+});
+$('preview').onchange=()=>{
+  resetConsents();
+  $('undoMask').disabled=!editor.canUndo();
+  $('maskStatus').textContent='선택한 부분을 가렸어요. 다른 개인정보가 남았는지 확인하세요.';
+};
+$('file').onchange=()=>{
+  const file=$('file').files[0];
+  clearUpload();
+  if(!file||!allowFiles)return;
+  run(async(call,guard)=>{
+    const epoch=photoEpoch;
+    preparingPhoto=true;
+    let photo;
+    try{
+      // 새 회원 화면에서만 휴대폰 대용량 사진을 받는다. 기존 단기 시험판은 5MB를 유지한다.
+      photo=await preparePhoto(file,{large:serviceMode});
+      guard();
+    }catch(error){
+      photo?.pixels.fill(0);
+      if(active&&epoch===photoEpoch)say(error?.photoHint||'JPG 또는 PNG 사진 한 장을 다시 선택하세요.',true);
+      return;
+    }finally{preparingPhoto=false}
+    if(epoch!==photoEpoch||document.hidden){
+      photo.pixels.fill(0);
+      return;
+    }
+    preview(photo);
+  });
+};
+$('clear').onclick=()=>{clearUpload();say('사진 선택을 취소했어요.')};
+$('upload').onsubmit=e=>{
+  e.preventDefault();
+  if($('upload').hidden||!$('masked').checked||!$('consent').checked||!$('sensitive').checked)return;
+  const clinic=Number($('clinic').value);
+  if(serviceMode&&!clinicMap.has(clinic)){
+    say('목록에서 진료받은 병원을 선택하세요.',true);
+    $('clinic').focus();
+    return;
+  }
+  let photo;
+  const draft=reviewWriter?.draft();
+  if(draft===false)return;
+  try{photo=exportPhoto($('preview'))}
+  catch{return say('개인정보 가리기를 마친 다음 사진을 확인하세요.',true)}
+  run(async call=>{
+    // 응답이 끊겨도 후기를 다시 쓸 필요가 없도록 현재 탭에 글만 잠시 남긴다.
+    if(draft)reviewWriter.hold(draft,clinic);
+    // 응답이 오지 않아도 임의로 재전송하지 않고 내역 조회로 확인한다.
+    clearUpload();
+    // 응답이 도중에 끊겨도 내역에서 접수 여부부터 확인하도록 한다.
+    memberPanels?.open('history');
+    const saved=await call('upload',{...photo,consent:true,sensitive:true,masked:true,...(serviceMode?{clinic}:{})});
+    // 영수증 번호가 발급된 뒤에만 해당 내역에 글을 옮긴다. 동의 전에는 본문을 전송하지 않는다.
+    if(draft)reviewWriter.remember(saved.id,draft,clinic);
+    $('historyFilter').value='all';
+    const note=draft?'영수증을 저장했어요. 후기를 확인한 뒤 검수를 요청해 주세요.':'비공개로 접수했어요. 내역에서 후기를 작성할 수 있어요.';
+    if(!await refreshSaved(call,note,'영수증을 비공개로 접수했어요.'))return;
+    if(draft)reviewWriter.expand(saved.id);
+    if(!memberPanels)$('items').scrollIntoView({block:'nearest'});
+  });
+};
+$('refresh').onclick=()=>run(call=>refresh(call));
+$('closePhoto').onclick=closePhoto;
+$('feedRefresh').onclick=()=>run(async call=>{
+  if(serviceMode){
+    await loadCatalog(call);
+    say('승인된 후기와 병원별 비용을 확인했어요.');
+    return;
+  }
+  $('feed').replaceChildren();
+  const data=await call('feed');
+  if(!data.choices.length)$('feed').append(node('p','표시할 후기가 없어요.'));
+  for(const choice of data.choices)$('feed').append(node('p',choices[choice-1]));
+  say('승인된 후기만 확인했어요.');
+});
+async function queue(call,note='검수 대기 목록을 확인했어요.'){
+  closeCase();
+  clearTimeout(queueTimer);
+  $('queue').replaceChildren();
+  const data=await call('queue');
+  if(!reviewUntil||!reviewClock(data))return;
+  const started=performance.now(),rows=new Map();
+  for(const item of data.items){
+    if(!(item.remaining>0))continue;
+    const row=section($('queue'),item);
+    rows.set(row,item.remaining);
+    if(serviceMode)row.append(node('h3',clinicMap.get(item.clinic)?.name||'병원 미확인'));
+    row.append(node('small','검수 기한 · '+date(item.expires)+'까지 (한국 시간)'));
+    // 최신 후기만 사진 옆에 보여 준다. 예전 시험판은 기존 응답 형식을 그대로 지원한다.
+    const preview=typeof item.written==='boolean'?(item.written?'직접 작성한 후기':'한 줄 후기'):reviewContent(item);
+    row.append(node('p',preview,'reviewCopy'));
+    button(row,'검수 사진 열기','inspect action',()=>run(request=>inspect(request,item)));
+    reviewerUI?.formatRow(row,item);
+  }
+  // 서버에 반복해서 접속하면 자동 잠금이 늦어진다. 받은 기한만으로 만료된 줄을 지운다.
+  function expireRows(){
+    const elapsed=performance.now()-started;
+    for(const [row,left] of rows){
+      if(left<=elapsed){row.remove();rows.delete(row)}
+    }
+    if(rows.size)queueTimer=setTimeout(expireRows,Math.ceil(Math.min(...rows.values())-elapsed));
+    else $('queue').append(node('p','검수를 기다리는 후기가 없어요.'));
+  }
+  expireRows();
+  say(note);
+}
+// 다른 창에서 취소했거나 먼저 처리했다면 목록만 갱신한다. 승인·반려를 재전송하지 않는다.
+async function reviewRequest(call,action,fields){
+  try{return await call(action,fields)}
+  catch(error){
+    if(!reviewerUI||!active||!reviewUntil||document.hidden||![404,409].includes(error.status))throw error;
+    await queue(call,error.status===404?'접수 상태가 바뀌어 대기 목록을 다시 불러왔어요.':
+      '중복되거나 이미 처리된 요청이에요. 대기 목록을 확인해 주세요.');
+    return null;
+  }
+}
+async function inspect(call,item){
+  closeCase();
+  const started=Date.now(),epoch=photoEpoch;
+  const data=await reviewRequest(call,'inspect',{id:item.id});
+  if(!data)return;
+  // 이미 잠긴 경우에는 다시 인증하라는 안내를 사진 안내로 덮어쓰지 않는다.
+  if(!reviewUntil||!reviewClock(data))return;
+  if(document.hidden||epoch!==photoEpoch||data.remaining<=0)return say('사진을 다시 열어 주세요.');
+  drawPhoto($('evidence'),data);
+  // 요청이 수정될 수 있어 사진과 함께 받은 최신 후기를 우선한다.
+  $('selected').textContent=reviewContent(Object.hasOwn(data,'choice')||data.reviewText?data:item);
+  const {kind,amount,date:day}=data.summary;
+  $('summary').textContent=['자동 판독 후보',kinds[kind]||'종류 미확인',
+    Number.isSafeInteger(amount)?amount.toLocaleString('ko-KR')+'원':'금액 미확인',day||'날짜 미확인'].join(' · ');
+  $('caseDeadline').textContent='검수 기한 · '+date(item.expires)+'까지 (한국 시간)';
+  if(serviceMode){
+    // 서버가 알려 준 현재 시각으로 한국의 이번 달까지만 허용한다.
+    const latest=new Date(data.serverTime+9*3600000).toISOString().slice(0,7);
+    $('reviewMonth').max=latest;
+    $('reviewMonth').value=day?.slice(0,7)||'';
+    $('reviewClinic').value=String(data.clinic);
+    showAddress('reviewClinic','reviewAddress');
+    $('total').value=Number.isSafeInteger(amount)?String(amount):'';
+    // 판독한 총액을 임의의 세부 항목에 배정하지 않는다. 검수자가 직접 입력해야 한다.
+    // 새 검수 화면은 사진의 종류와 금액 후보를 모두 채운 뒤 입력값을 확인한다.
+    if(!reviewerUI)checkCosts();
+  }
+  $('duplicateHint').textContent=data.similar?'이전에 승인된 자료와 배치가 비슷해요. 같은 양식일 수 있으니 날짜와 금액을 대조해 주세요.':'';
+  caseData={id:item.id,ticket:data.ticket,amount,month:day?.slice(0,7),until:Math.min(reviewUntil,started+180000,Date.now()+data.remaining)};
+  caseTimer=setTimeout(closeCase,Math.max(0,caseData.until-Date.now()));
+  $('case').hidden=false;
+  if(reviewerUI)reviewerUI.opened(data.clinic,item.id,day,amount,kind);
+  else{
+    $('case').scrollIntoView({block:'nearest'});
+    say('검수 사진은 최대 3분간 열려 있어요.');
+  }
+}
+// 쉼표 없는 숫자 또는 세 자리씩 끊은 금액만 읽는다. 빈칸은 0원과 구분한다.
+function readAmount(id){
+  const raw=$(id).value.trim();
+  if(!raw)return null;
+  if(!/^(?:0|[1-9][0-9]{0,8}|[1-9][0-9]{0,2}(?:,[0-9]{3}){1,2})$/.test(raw))return NaN;
+  return Number(raw.replaceAll(',',''));
+}
+// 첫 판독이 비어 있으면 비교할 값이 없다. 고친 항목만 같은 순서로 두 줄에 보여 준다.
+function paymentDifference(total,month){
+  const first=[],entered=[];
+  if(Number.isSafeInteger(caseData?.amount)&&Number.isSafeInteger(total)&&caseData.amount!==total){
+    first.push(won(caseData.amount));
+    entered.push(won(total));
+  }
+  if(caseData?.month&&/^\d{4}-(0[1-9]|1[0-2])$/.test(month)&&caseData.month!==month){
+    const display=value=>value.replace(/^(\d{4})-0?(\d+)$/,'$1년 $2월');
+    first.push(display(caseData.month));
+    entered.push(display(month));
+  }
+  return first.length?'첫 판독  '+first.join(' · ')+'\n등록할 값  '+entered.join(' · '):'';
+}
+function showPaymentDifference(text){
+  const hint=$('differenceHint');
+  if(hint.textContent===text)return;
+  hint.textContent=text;
+  if(reviewerUI)$('checked').nextElementSibling.textContent=text?
+    '변경한 값을 영수증과 대조하고 후기를 확인했습니다.':'영수증과 후기를 확인했습니다.';
+}
+function checkCosts(showError=false){
+  const clinic=Number($('reviewClinic').value),month=$('reviewMonth').value;
+  const total=readAmount('total');
+  // 새 검수에서는 이번에 낸 금액 한 칸이면 된다. 예전 연습판은 기존 합계 검사를 유지한다.
+  const simple=reviewerUI?.pricing();
+  const costs=simple?.costs||Object.fromEntries(Object.keys(labels).map(key=>[key,readAmount(key)]));
+  const parts=Object.values(costs).filter(n=>n!==null);
+  const sum=parts.reduce((running,n)=>running+n,0);
+  let error='';
+  if(simple?.blocked)error=simple.blocked;
+  else if(!clinicMap.has(clinic))error='영수증에 해당하는 병원을 선택하세요.';
+  else if(!/^[0-9]{4}-(0[1-9]|1[0-2])$/.test(month)||month<'2000-01'||month>$('reviewMonth').max)error='2000년 1월부터 이번 달 사이의 결제 월을 선택하세요.';
+  else if(Number.isNaN(total)||Number.isNaN(sum))error='금액은 0원부터 999,999,999원까지 정수로 입력하세요.';
+  else if(total===null)error='영수증의 납부한 금액 합계를 입력하세요.';
+  else if(simple){
+    // 일부 항목만 보이는 경우가 있어 합계가 작은 것은 허용한다. 차액을 기타로 만들지 않는다.
+    if(sum>total)error='세부 금액이 이번 결제액보다 '+won(sum-total)+' 많아요.';
+    else if(simple.expected!=null&&total!==simple.expected)error='연습 영수증의 납부액과 '+won(Math.abs(total-simple.expected))+' 차이가 나요.';
+  }else if(!parts.length)error='영수증에서 확인한 항목별 금액을 입력하세요.';
+  else if(sum!==total)error='항목 합계 '+won(sum)+' · 총액보다 '+won(Math.abs(total-sum))+(sum<total?' 적어요.':' 많아요.');
+  const summary=$('costSummary');
+  // 반려 중에는 금액을 보내지 않으므로 확인 안내도 숨긴다.
+  showPaymentDifference($('priceReview').hidden?'':paymentDifference(total,month));
+  // 처음 사진을 열 때 비어 있는 칸에 오류를 띄우지 않는다. 승인 시에는 모든 항목을 다시 검사한다.
+  const waiting=simple&&!showError&&!parts.length&&!Number.isNaN(total);
+  summary.textContent=waiting?'':error||(simple?'':'항목 합계 '+won(sum)+' · 총액과 일치해요.');
+  summary.classList.toggle('error',Boolean(error)&&!waiting);
+  if(error&&showError){
+    say(error,true);
+    summary.scrollIntoView({block:'nearest'});
+  }
+  return error?null:{clinic,month,costs,total,...(simple?{visitType:simple.visitType}:{})};
+}
+function decide(state){
+  checkExpiry();
+  // 화면 맨 위로 이동하지 않아도 승인이나 반려가 막힌 이유를 바로 알 수 있게 한다.
+  const explain=message=>{
+    say(message,true);
+    if(serviceMode)$('decisionError').textContent=message;
+  };
+  $('decisionError').textContent='';
+  if(!caseData||!$('checked').checked){
+    if(state==='approved'&&$('differenceHint').textContent)return explain('등록할 값을 영수증과 대조한 뒤 체크해 주세요.');
+    return explain('사진을 열고 직접 확인한 뒤 체크해 주세요.');
+  }
+  const reason=state==='rejected'?Number($('reason').value):null;
+  if(state==='rejected'&&!reason)return explain('반려 사유를 선택하세요.');
+  if(state==='approved'&&$('reason').value)return explain('승인하려면 선택한 반려 사유를 지우세요.');
+  const fields={id:caseData.id,ticket:caseData.ticket,state,reason,checked:true};
+  if(serviceMode&&state==='approved'){
+    // 반려하는 건은 비용과 결제 월을 보내지 않는다. 승인할 때만 검수 결과를 저장한다.
+    const confirmed=checkCosts(true);
+    if(!confirmed)return;
+    // 첫 판독이 비어 있어도 병원, 월, 총액, 결제 구분과 세부 금액을 체크한 순간과 비교한다.
+    // 금액은 숫자로 비교하므로 10,000과 10000은 같고, 빈칸과 0원은 서로 다르다.
+    const compared=caseData.compared;
+    const changed=reviewerUI?
+      !compared||['clinic','month','total','visitType'].some(key=>compared[key]!==confirmed[key])||
+        Object.keys(confirmed.costs).some(key=>compared.costs[key]!==confirmed.costs[key]):
+      (compared||paymentDifference(confirmed.total,confirmed.month))&&
+        (compared?.total!==confirmed.total||compared?.month!==confirmed.month);
+    if(changed){
+      caseData.compared=null;
+      $('checked').checked=false;
+      reviewerUI?.syncSelection();
+      return explain('확인한 뒤 등록할 값이 바뀌었어요. 영수증과 다시 대조한 뒤 체크해 주세요.');
+    }
+    Object.assign(fields,confirmed);
+  }
+  closeCase();
+  $('feed').replaceChildren();
+  run(async call=>{
+    if(!await reviewRequest(call,'decide',fields))return;
+    // 승인 결과와 다음 목록 조회는 별개다. 공개 범위와 관계없이 서버가 확인한 결정만 알린다.
+    const note=state==='rejected'?'후기를 반려했어요.':reviewerUI?'승인 결과를 등록했어요.':
+      serviceMode?'후기와 병원별 비용에 반영했어요.':'시험판 표시를 승인했어요.';
+    try{
+      if(serviceMode)await loadCatalog(call);
+      await queue(call,note);
+    }catch(error){
+      // 이미 처리한 결정을 다시 보내지 않는다. 만료·권한 오류는 기존 공통 처리로 돌려보낸다.
+      if(!reviewerUI||!active||!reviewUntil||!unknownResult(error))throw error;
+      clearRecords();
+      return say(note+' 새 목록을 받지 못했어요. 다시 확인을 눌러 주세요.',true);
+    }
+    reviewerUI?.focusQueue();
+  });
+}
+$('queueRefresh').onclick=()=>run(call=>queue(call));
+// 가격을 고칠 때 원본 사진을 다시 받을 수 없으므로, 잘못된 건은 내리고 새 증빙을 요청한다.
+function reportControl(entry){
+  const form=node('details'),label=node('summary','오류 신고·정정 요청');
+  const reason=node('select','','issueReason');
+  reason.setAttribute('aria-label','신고 사유');
+  optionList(reason,reportLabels,'사유를 선택하세요');
+  const note=node('small','신고 사유만 관리자에게 전달돼요. 사진은 다시 전송하지 않아요.');
+  form.append(label,reason,note);
+  button(form,'신고 접수','reportButton action',()=>{
+    if(!reason.value){reason.focus();return}
+    run(async call=>{
+      await call('report',{id:entry.ref,reason:Number(reason.value)});
+      form.replaceWith(node('p','신고를 접수했어요. 관리자가 내용을 확인해요.'));
+      say('관리자에게 정정 요청을 전달했어요.');
+    });
+  });
+  return form;
+}
+async function showIssues(call){
+  const panel=$('issues');
+  panel.replaceChildren();
+  const {issues,stats:s}=await call('issues');
+  if(!reviewUntil||document.hidden)return;
+  if(reviewerUI)reviewerUI.stats(panel,s);
+  else panel.append(node('h3','회원 '+s.members+'명 · 승인 '+s.approved+'건 · 반려 '+s.rejected+'건'),
+    node('p','대기 '+s.pending+'건 · 2시간 이내 만료 '+s.urgent+'건 · 미처리 신고 대상 '+s.reports+'건'));
+  if(!issues.length)panel.append(node('small','직접 처리할 신고가 없어요. 자기 후기는 검수할 수 없어요.'));
+  for(const item of issues){
+    const row=node('article','','issue');
+    // 신고를 검토할 때도 결제 구분과 실제로 기재한 세부 금액만 읽는다.
+    const type=visitTypes[item.visitType];
+    const details=Object.entries(labels).filter(([k])=>Number.isInteger(item.costs[k]));
+    row.append(node('h3',[clinicMap.get(item.clinic)?.name,item.month,type,won(item.total)].filter(Boolean).join(' · ')));
+    if(details.length)row.append(node('p',details.map(([k,label])=>label+' '+won(item.costs[k])).join(' · ')));
+    row.append(node('p',reviewContent(item),'reviewCopy'),node('p','신고 '+item.count+'건 · '+item.reasons.map(n=>reportLabels[n-1]).join(', ')));
+    for(const [decision,title] of [['hide','게시 중단'],['keep','게시 유지']]){
+      button(row,title,'action '+decision,()=>{
+        if(!confirm(title+'로 신고를 처리할까요? 게시 중단 시 가격과 후기가 집계에서 빠지고 재접수가 필요해요.'))return;
+        run(async request=>{
+          await request('resolve',{id:item.id,decision,checked:true});
+          await loadCatalog(request);await showIssues(request);
+          say('신고를 처리했어요.');
+        });
+      });
+    }
+    panel.append(row);
+  }
+  say('신고와 검수 현황을 조회했어요.');
+}
+$('issuesRefresh').onclick=()=>run(showIssues);
+$('enrollForm').onsubmit=e=>{
+  e.preventDefault();
+  if(!active||busy||$('enrollForm').hidden)return;
+  const proof=$('enrollProof').value;
+  $('enrollProof').value='';
+  if(!/^[a-f0-9]{64}$/.test(proof))return say('검수자 등록 코드를 확인하세요.',true);
+  run(async (call,guard)=>{
+    // 일회용 코드는 이미 사용됐을 수 있다. 설정 키를 못 받았을 때 같은 코드를 다시 보내지 않는다.
+    let data;
+    try{
+      data=await call('claim',{proof});
+      if(typeof data?.setupKey!=='string'||!/^[A-Z2-7]{32}$/.test(data.setupKey))throw Error();
+    }catch(error){
+      guard();
+      if(!unknownResult(error))throw error;
+      reviewAccess();
+      return say('검수자 등록 결과를 확인하지 못했어요. 내 접수 내역을 새로고침하세요. 설정 키 없이 6자리 번호만 묻는다면 관리자에게 인증 앱 재등록을 요청하세요.',true);
+    }
+    forgetSetupKey();
+    reviewAccess({canVerify:true});
+    $('setupKey').textContent=data.setupKey;
+    $('reviewKey').hidden=false;
+    setupUntil=Date.now()+300000;
+    setupTimer=setTimeout(forgetSetupKey,300000);
+    say('설정 키를 인증 앱에 등록한 뒤 6자리 숫자를 입력하세요.');
+  });
+};
+$('verifyForm').onsubmit=e=>{
+  e.preventDefault();
+  if(!active||busy||$('verifyForm').hidden)return;
+  const otp=$('otp').value;
+  $('otp').value='';
+  if(!/^[0-9]{6}$/.test(otp))return say('인증 앱의 6자리 숫자를 입력하세요.',true);
+  run(async call=>{
+    // 인증 실패 때는 검수 자료만 닫고 다음 번호를 입력할 수 있도록 폼을 유지한다.
+    await call('verify',{otp});
+    reviewAccess();
+    await refresh(call,'검수자 인증을 마쳤어요.');
+    // 처음 인증할 때 한 번만 목록을 읽는다. 자동 조회로 잠금 시간을 늘리지 않는다.
+    if(reviewerUI&&reviewUntil)await queue(call);
+  });
+};
+$('lockReview').onclick=()=>run(async call=>{
+  clearReview();
+  // 서버 응답이 불확실하면 새로고침으로 검수 권한이 되살아나지 않도록 기기에서 로그인 정보를 지운다.
+  try{
+    if((await call('lock'))?.ok!==true)throw Error();
+  }catch{
+    if(active)signOut('서버에서 검수가 잠겼는지 확인하지 못해 이 화면에서 로그아웃했어요. 다시 로그인해 주세요.',true);
+    return;
+  }
+  await refresh(call,'관리자 검수를 잠갔어요.');
+});
+$('approve').onclick=()=>decide('approved');
+$('reject').onclick=()=>decide('rejected');
+$('closeCase').onclick=closeCase;
+for(const id of ['signup','login','reset'])$(id).onclick=()=>tab(id);
+if(typeof api==='function'){
+  if(serviceMode){
+    document.documentElement.classList.add('service');
+    setInterval(syncComparison,30000);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncComparison()});
+    $('clinic').required=true;
+    $('clinic').onchange=()=>{
+      showAddress('clinic','clinicAddress');
+      resetConsents();
+    };
+    $('historyFilter').onchange=filterHistory;
+    $('case').addEventListener('input',()=>{$('decisionError').textContent=''});
+    $('toUpload').onclick=()=>{
+      if(memberPanels)memberPanels.open('submission');
+      else $('submission').focus();
+    };
+    $('toHistory').onclick=async()=>{
+      if(memberPanels&&!memberPanels.open('history'))return;
+      await run(call=>refresh(call));
+      if(active&&!memberPanels)$('history').focus();
+    };
+    $('toCompare').onclick=async()=>{
+      if(memberPanels&&!memberPanels.open('comparison'))return;
+      await refreshComparison();
+      if(active&&!memberPanels)$('comparison').focus();
+    };
+    // 별도 체크를 하나 더 만들지 않고, 바뀐 값을 본 상태에서 확인한 경우만 기억한다.
+    // 이 기록은 지금 연 사진을 닫으면 함께 버린다. 서버와 브라우저 저장소에는 남기지 않는다.
+    $('checked').onchange=()=>{
+      if(!caseData)return;
+      const total=readAmount('total'),month=$('reviewMonth').value;
+      const difference=paymentDifference(total,month);
+      if(reviewerUI){
+        // 화면에 나온 대조 문구를 확인한 경우만 기억한다. 반려 확인은 승인에 쓰지 않는다.
+        const ready=$('checked').checked&&!$('priceReview').hidden&&difference===$('differenceHint').textContent;
+        caseData.compared=ready?checkCosts():null;
+        return;
+      }
+      caseData.compared=$('checked').checked&&difference&&difference===$('differenceHint').textContent?
+        {total,month}:null;
+    };
+    // 1원이라도 고친 뒤에는 마지막 확인 표시를 다시 받아 실수로 승인하는 일을 막는다.
+    $('priceReview').oninput=event=>{
+      $('checked').checked=false;
+      if(caseData)caseData.compared=null;
+      reviewerUI?.priceChanged(event.target);
+      showAddress('reviewClinic','reviewAddress');
+      checkCosts();
+    };
+  }
+  $('hours').textContent=String(hours);
+  $('pick').hidden=!allowFiles;
+  optionList($('reason'),reasons,'사유 선택');
+  editor=maskPhoto($('preview'),{allowUndo:serviceMode});
+  signOut();
+  tab('signup');
+  window.addEventListener('pagehide',()=>signOut());
+  document.addEventListener('visibilitychange',()=>{
+    if(!document.hidden)return checkExpiry();
+    photoEpoch++;
+    closeCase();
+    closePhoto();
+    if(preparingPhoto||!$('upload').hidden){
+      clearUpload();
+      say('화면을 벗어나 접수 전 사진과 동의 선택을 지웠어요. 사진을 다시 선택해 주세요.');
+    }
+  });
+}else say('이 파일은 화면 원본이에요. 연결된 검사용 화면에서 이용해 주세요.',true);
+</script>
+</body>
+</html>

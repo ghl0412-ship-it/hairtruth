@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>영수증 접수 시험 | 헤어트루스</title>
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/account.css">
+<script defer src="/account.js"></script>
+</head>
+<body>
+<header><div class="wrap bar"><a class="logo" href="/">헤어<span>트루스</span></a><span>로컬 시험판</span></div></header>
+<main class="wrap inside">
+<h1>영수증 접수</h1>
+<p class="note"><strong>가상 영수증으로만 시험하세요.</strong><br>실제 영수증, 진료기록, 이름이나 연락처가 포함된 사진은 올리지 마세요. 접수한 사진은 공개되지 않습니다.</p>
+<p id="message" role="status" tabindex="-1"></p>
+<section id="guest" hidden>
+<div class="choices" aria-label="계정 이용 방식"><button aria-pressed="true" id="login">로그인</button><button aria-pressed="false" id="signup">회원가입</button></div>
+<form id="auth" method="post">
+<label>아이디<input id="username" required minlength="4" maxlength="24" pattern="[a-zA-Z0-9_]{4,24}" autocomplete="username"></label>
+<small>영문, 숫자, 밑줄 4~24자 · 대소문자 구분 없음</small>
+<label for="password">비밀번호</label><div class="pass"><input id="password" type="password" required minlength="15" maxlength="128" autocomplete="current-password" aria-describedby="rules"><button type="button" id="showPass" aria-pressed="false">보기</button></div>
+<small id="rules">15~128자 · 다른 사이트에서 쓰지 않는 시험용 비밀번호를 사용하세요.</small>
+<label id="repeat" hidden>비밀번호 확인<input id="confirm" maxlength="128" type="password" autocomplete="new-password"></label>
+<small id="feedback" aria-live="polite"></small>
+<p id="notice" hidden>아이디와 비밀번호 확인용 해시값은 이 PC에 탈퇴할 때까지 저장됩니다. 이메일 인증과 비밀번호 찾기는 제공하지 않습니다.</p>
+<button class="primary" id="submit">로그인</button>
+</form>
+</section>
+<section id="member" hidden>
+<div class="bar"><strong id="who"></strong><button id="manage">계정 관리</button><button id="logout">로그아웃</button></div>
+<div id="inbox"><p><a href="/reviews.html">시험판 후기 보기 →</a></p><section id="desk" hidden><h2>후기 검수</h2><p>가상 자료 전용 · 본인 후기는 검수할 수 없습니다.</p><button id="reloadQueue">대기 목록 갱신</button><div id="queue"></div></section><form id="upload" method="post">
+<h2>가상 영수증 한 장 선택</h2>
+<p>JPG 또는 PNG · 최대 5MB, 2천만 화소 · 계정당 10장</p>
+<button type="button" id="sample">가상 영수증 만들기</button>
+<input type="file" required id="photo" aria-label="가상 영수증 선택" accept="image/jpeg,image/png">
+<figure id="preview" hidden><figcaption>접수 전 미리보기</figcaption><img alt="접수할 가상 영수증"><button type="button" id="clear">선택 취소</button></figure>
+<label class="consent"><input type="checkbox" required id="consent">가상 자료임을 확인했습니다. 사진은 이 PC에서만 처리하며 후기 제출 시 검수자가 열람하고 글자를 자동으로 읽습니다. 사진을 최대 24시간 보관하는 데 동의합니다.</label>
+<button id="send" disabled class="primary">비공개 접수</button>
+</form>
+<h2>내 접수 내역</h2><button id="refreshList">검수 결과 새로고침</button>
+<p>접수 후 24시간이 지나면 조회할 수 없습니다. 만료된 사진은 서버 실행 중 1분마다, 재시작할 때 삭제됩니다.</p>
+<div id="list"></div></div>
+<section id="settings" hidden>
+<h2>계정 관리</h2>
+<p>이 시험판에는 비밀번호 찾기 기능이 없습니다.</p>
+<details><summary>시험 계정 삭제</summary>
+<p>탈퇴하면 계정과 등록된 모든 영수증과 후기가 삭제됩니다. 되돌릴 수 없습니다.</p>
+<form id="withdraw" method="post"><label>현재 비밀번호<input id="current" type="password" required autocomplete="current-password"></label>
+<button>계정과 접수 내역 모두 삭제</button></form></details></section>
+</section>
+</main>
+<dialog id="deletion" aria-labelledby="deleteTitle">
+<h2 id="deleteTitle">이 영수증을 삭제할까요?</h2>
+<p id="deleteTime"></p><img alt="삭제 대상 영수증">
+<p>연결된 후기까지 삭제되며 복구할 수 없습니다.</p>
+<div class="actions"><button id="cancel" autofocus>취소</button><button class="primary" id="remove">영수증 삭제</button></div>
+</dialog>
+</body></html>

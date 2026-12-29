@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://hairtruth.kr/</loc>
-    <lastmod>2026-04-09</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
+  <url><loc>https://hairtruth.kr/</loc></url>
+  <url><loc>https://hairtruth.kr/guide.html</loc></url>
+  <url><loc>https://hairtruth.kr/hospitals.html</loc></url>
+  <url><loc>https://hairtruth.kr/price.html</loc></url>
+  <url><loc>https://hairtruth.kr/reviews.html</loc></url>
+  <url><loc>https://hairtruth.kr/qa.html</loc></url>
+  <url><loc>https://hairtruth.kr/ranking.html</loc></url>
 </urlset>

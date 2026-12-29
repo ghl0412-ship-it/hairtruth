@@ -1,0 +1,117 @@
+/* 홈과 동일한 기본색, 로고, 한글 서체를 사용한다. */
+.service.branded{--ink:#1a1a1a;--mid:#655f55;--line:#d4ccc0;--accent-soft:#e8a090;--paper:#fffdfa}
+.branded body{letter-spacing:normal}
+.branded header .bar{width:90%;min-height:64px}
+.branded .bar b{font:400 1.3rem/1.6 'Noto Serif KR',serif;letter-spacing:normal}
+.branded .bar em,.branded .bar #switchRole{font-size:.85rem;font-weight:400}
+.branded main{width:min(90%,1360px)}
+.branded h2,.branded .paper h3,.branded #priceReview b{font-family:'Noto Serif KR',serif;letter-spacing:normal}
+.branded main :is(button,p,small,footer){letter-spacing:normal}
+.branded .quick button{font-weight:500}
+.branded .primary,.branded #practiceSample,.branded #queueRefresh,.branded #approve{font-size:.9rem;border-radius:6px;font-weight:500}
+.branded #practiceSample{background:var(--accent);padding:13px 24px}
+.branded #practiceSample:hover{background:#a83d24}
+.branded #member .sheet h2{font-size:1.35rem}
+.branded #member :is(input:not([type=checkbox]),select){border-radius:8px}
+.branded #member .sheet{padding-top:25px}
+.branded #member .sheet>p{line-height:1.75}
+.branded #member .introText{max-width:60ch}
+.branded :is(.homeBackdrop,.authLogo,#closeAccount){display:none}
+/* 가입 화면은 주소를 직접 열어도 홈 위에 뜨는 창과 같은 모습이다. 긴 양식은 페이지 전체로 스크롤한다. */
+.branded body:has(#member[hidden]){display:flex;min-height:100dvh;background:var(--cream);padding:26px 0}
+.branded body:has(#member[hidden]) header{display:none}
+.branded body:has(#member[hidden]) .homeBackdrop{display:block;position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.branded .homeBackdrop:after{content:"";position:absolute;inset:0;z-index:10;background:rgba(0,0,0,.58);backdrop-filter:blur(4px)}
+.branded.service main:has(#member[hidden]){
+  position:relative;display:flex;align-items:stretch;flex-direction:column;width:min(440px,94%);max-width:440px;
+  margin:auto;padding:32px 32px 18px;border-radius:16px;background:#fefefe;box-shadow:0 18px 52px #0003;
+}
+.branded main:has(#member[hidden]) .authLogo{display:block;text-align:center;font:400 1.2rem/1.6 'Noto Serif KR',serif;margin-bottom:20px}
+.branded .authLogo span{color:var(--accent)}
+.branded main:has(#guest:not([hidden])) #closeAccount{
+  display:grid;place-items:center;position:absolute;right:10px;top:12px;width:44px;height:44px;
+  text-decoration:none;font:400 24px/1 Arial,sans-serif;color:var(--mid);
+}
+.branded #closeAccount:hover{color:var(--accent)}
+.branded main:has(#controls[inert]) #closeAccount{visibility:hidden}
+.branded main:has(#member[hidden]) #message{font-size:.88rem}
+.branded main:has(#member[hidden]) #message:not(:empty){padding:10px 12px;margin-bottom:16px;border-radius:8px;line-height:1.55}
+.branded #backup{margin:0;padding:0 0 8px}
+.branded #backup .lead{font-size:.9rem}
+.branded #backup #saved,.branded #guest #submit{background:var(--ink);font:500 .9rem/1.4 'Noto Sans KR',sans-serif;padding:13px;margin-top:16px;border-radius:8px;min-height:46px}
+.branded #backup #saved:hover,.branded #guest #submit:hover{background:#333}
+/* 두 탭의 폭은 고정하고, 선택한 항목만 밝게 표시해 눌러도 글자 위치가 바뀌지 않게 한다. */
+.branded #guest .tabs{gap:0;border:0;border-radius:8px;padding:4px;background:var(--cream)}
+.branded #guest .tabs button{flex:1;margin:0;padding:9px;border-radius:6px;min-height:44px;font:400 .92rem/1.5 'Noto Sans KR',sans-serif;letter-spacing:normal}
+.branded #guest .tabs button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #0002;font-weight:600;color:var(--ink)}
+/* 로그인하거나 새로 가입한 뒤 어느 화면으로 이동하는지 미리 알려 준다. */
+.branded #guest .entryGoal{text-align:center;font-size:.9rem;line-height:1.55;color:var(--teal);margin:0 0 12px}
+/* 사용 설정이 끝난 서비스만 한 줄씩 노출한다. 가입 화면에는 필수 입력만 남긴다. */
+.branded .socialArea:not([hidden]){display:grid;gap:8px;border-top:1px solid var(--line);padding:16px 0 0;margin-top:10px}
+.branded .socialArea>small{color:var(--mid);margin:0 0 3px}
+.branded #guest .socialArea>small{text-align:center}
+.branded :is(#guest,#settings) .socialArea>button{width:100%;min-height:44px;font:500 .9rem/1.4 'Noto Sans KR',sans-serif;border:1px solid #b8afa4;border-radius:8px;background:var(--paper,#fffdfa);color:var(--ink)}
+.branded :is(#guest,#settings) .socialArea>button:hover{border-color:var(--teal);color:var(--teal)}
+.branded #settings .socialArea{max-width:440px;margin:8px 0 24px;border:0;padding:0}
+.branded #settings .socialArea input{margin-top:6px}
+.branded #guest #reset{display:block;padding:4px 8px;margin:4px auto 0;min-height:44px;color:var(--mid);font-size:.86rem;font-weight:400;border:0;text-decoration:underline;text-underline-offset:3px}
+/* 재설정 화면은 제목과 제출 버튼만 남겨 같은 링크를 다시 누르지 않게 한다. */
+.branded #guest #resetTitle{margin:22px 0 0;font-size:1.17rem;line-height:1.45}
+.branded #guest:has(#recovering[hidden]) #resetTitle,
+.branded #guest:has(#login[aria-pressed=false]) #reset{display:none}
+.branded #guest .practiceHint{margin:6px 0 -8px;font-size:.8rem}
+.branded #guest #practiceFill{font-size:.82rem;font-weight:500;min-height:38px}
+.branded #guest .fieldTitle,.branded #guest #confirmation{margin-top:14px}
+.branded #guest:has(#recovering[hidden]) .tabs+form>.fieldTitle:first-of-type{margin-top:20px}
+.branded #guest label{font-size:.9rem;font-weight:500}
+.branded #guest small{font-size:.82rem;line-height:1.55}
+.branded #guest :is(input:not([type=checkbox]),select){
+  background:white;font-size:1rem;line-height:1.45;min-height:44px;margin:5px 0 0;padding:10px 14px;
+  border:1px solid var(--line);border-radius:8px;
+}
+.branded :is(#guest,#backup) :is(button,input,select):focus-visible,.branded #closeAccount:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
+/* 암호가 길어져도 글자가 보기 버튼 아래로 들어가지 않는다. */
+.branded #guest .passwordField{position:relative;margin-top:5px}
+.branded #guest #password{margin:0;padding-right:68px}
+.branded #guest .passwordField button{position:absolute;right:3px;top:0;bottom:0;padding:0 10px;min-width:58px;font-size:.84rem;font-weight:500;color:var(--mid);border:0}
+.branded #guest .passwordField button:focus-visible{outline-offset:-3px}
+.branded #guest .authHint{color:#99311f;font-weight:500;margin:5px 0 0}
+.branded #guest :is(input,select)[aria-invalid=true]{border-color:#99311f;outline:2px solid #99311f;outline-offset:1px}
+.branded #guest .agree:has([aria-invalid=true])+.authHint{margin:-5px 0 0 27px}
+/* 필수 동의와 보관 기간은 접지 않고 같은 바탕 안에서 함께 읽게 한다. */
+.branded #guest .agreements{margin-top:16px;display:grid;gap:9px;background:var(--cream);border:0;border-radius:8px;padding:14px}
+.branded #guest .agree{gap:9px;font-size:.85rem;font-weight:400;padding:3px 0;line-height:1.55}
+.branded #guest .agree input{width:18px;height:18px;margin-top:2px;flex-shrink:0}
+.branded #guest #joinNotice{margin:0;padding-top:10px;border-top:1px solid var(--line)}
+.branded #guest #joinNotice dl{font-size:.82rem;column-gap:10px;row-gap:3px;line-height:1.55}
+.branded main:has(#member[hidden]) .memberLinks{margin:6px 0 0;align-self:stretch;justify-content:center;gap:0 14px}
+.branded main:has(#member[hidden]) .memberLinks a[href="/index.html"]{display:none}
+.branded main:has(#member[hidden]) .memberLinks a{font-size:.78rem;font-weight:400;min-height:38px}
+.branded main:has(#member[hidden]) #dataNotice summary{font-size:.8rem;font-weight:400;color:var(--mid);min-height:36px;text-align:center}
+.branded main:has(#member[hidden]) #dataNotice p{font-size:.84rem}
+/* 노트북에서는 입력칸 높이는 유지하고 위아래 공간만 조금 줄인다. */
+@media(min-width:601px) and (max-height:940px){
+  .branded body:has(#member[hidden]){padding:14px 0}
+  .branded.service main:has(#member[hidden]){padding-top:20px}
+  .branded main:has(#member[hidden]) .authLogo{margin-bottom:12px}
+  .branded #guest .fieldTitle,.branded #guest #confirmation{margin-top:10px}
+  .branded #guest .agreements{margin-top:12px;gap:6px;padding:12px}
+}
+@media(max-width:600px){
+  /* 작은 화면에선 아래쪽에 붙이고 입력할 때 자동 확대되지 않게 한다. */
+  .branded body:has(#member[hidden]){padding:4dvh 0 0}
+  .branded.service main:has(#member[hidden]){width:100%;max-width:none;margin:auto 0 0;padding:22px 5% max(14px,env(safe-area-inset-bottom));border-radius:20px 20px 0 0}
+  .branded main:has(#member[hidden]) .authLogo{margin-bottom:14px}
+  .branded #guest :is(input:not([type=checkbox]),select){font-size:16px;padding:9px 12px}
+  .branded #guest .fieldTitle{column-gap:4px}
+  .branded #guest :is(.agreements,.agree){font-size:.84rem}
+  .branded #guest .agreements{padding:12px}
+  .branded #guest #joinNotice{margin:0}
+  .branded #guest #joinNotice dl,.branded #guest small{font-size:.8rem}
+  .branded .bar em,.branded .bar #switchRole{font-size:.78rem}
+}
+@media(max-width:360px){
+  .branded #guest .practiceHint{justify-content:center}
+  .branded header .bar{gap:6px}
+  .branded .bar b{font-size:1.1rem}
+}

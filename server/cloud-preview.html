@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://czvwbhureqzcdbobtmfz.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>영수증 접수 시험판 | 헤어트루스</title>
+<style>
+:root{--ink:#18272e;--cream:#f5f0e8;--teal:#2a6b6e;--accent:#c84b2f;--line:#d4ccc0;--mid:#625e54}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:var(--cream);font:16px/1.6 'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;letter-spacing:-.025em;word-break:keep-all;overflow-wrap:anywhere}
+header{background:var(--ink);color:var(--cream)}
+.bar,main{width:min(92%,520px);margin:auto}
+.bar,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.bar{min-height:60px;font-size:14px}
+.bar b{font-size:21px;letter-spacing:-.065em}
+.bar span{color:#f29874}
+main{padding:clamp(20px,4vh,46px) 0 48px}
+h1,h2,p,dl,dd{margin:0}
+h1{font-size:clamp(26px,5vw,32px);letter-spacing:-.055em;line-height:1.3}
+h2{font-size:19px}
+p,small{color:var(--mid);font-size:14px}
+small{display:block;margin-top:4px}
+.lead{font-size:15px;margin-top:8px}
+.sheet{background:#fffdfa;border:1px solid var(--line);border-radius:10px;padding:clamp(16px,4vw,28px);margin-top:20px}
+button,input,summary{font:inherit;letter-spacing:inherit}
+button,summary{cursor:pointer;color:var(--teal);font-weight:600;min-height:44px}
+button{border:1px solid #a0b2b1;border-radius:7px;padding:9px 14px;background:transparent}
+button:hover,summary:hover{color:var(--accent)}
+:focus-visible{outline:3px solid #246b9b;outline-offset:3px}
+button:disabled{opacity:.6;cursor:default}
+.primary{display:block;width:100%;background:var(--teal);color:white;border:none;margin-top:18px;min-height:49px}
+.primary:hover{background:#1b5153;color:white}
+.tabs{display:flex;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;border:0;border-bottom:3px solid transparent;border-radius:0;color:var(--mid)}
+.tabs [aria-pressed=true]{color:var(--ink);border-color:var(--accent)}
+label{display:block;font-weight:600;margin-top:15px}
+input[type=password]{display:block;width:100%;min-height:46px;margin-top:5px;border:1px solid #929a96;border-radius:6px;padding:8px 12px;background:white;color:var(--ink)}
+.agree{display:flex;align-items:flex-start;gap:9px;font-weight:400;font-size:14px}
+input[type=checkbox]{margin:2px 0 0;flex:none;width:19px;height:19px;accent-color:var(--teal)}
+#message:not(:empty){margin-top:14px;padding:10px 13px;border-left:3px solid currentColor;background:#fffdfa;font-weight:600;color:var(--teal)}
+#message.error:not(:empty),.danger{color:#9b311e}
+.danger{border-color:#cfa39a}
+#account,.num{font-family:'DM Mono',monospace;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.paper{margin:20px 0 16px;padding:18px;background:var(--cream)}
+.paper .row{align-items:baseline}
+.paper h2{font:700 18px 'Noto Serif KR','Batang',serif}
+.paper dl{margin-top:12px;padding-top:12px;border-top:1px dashed #a79e8c}
+.paper dd{font-size:23px;font-weight:600}
+#receipt h2{color:var(--teal)}
+#receipt button,#withdraw{margin-top:12px}
+#refresh{border:0;text-decoration:underline;text-underline-offset:4px;padding:8px 0;margin:10px 0}
+details{border-top:1px solid var(--line)}
+summary{padding:13px 0 0}
+details[open] summary{padding-bottom:10px}
+footer{margin:16px 4px;color:var(--mid);font-size:13px}
+@media(max-width:380px){.paper{padding:13px}.bar{min-height:54px}.sheet{padding:14px}}
+</style>
+</head>
+<body>
+<header><div class="bar"><b>헤어<span>트루스</span></b>서울 시험 서버</div></header>
+<main>
+  <h1>영수증 접수 시험판</h1>
+  <p class="lead">준비된 가상 영수증으로 접수부터 삭제까지 확인해 보세요. 실제 사진이나 개인정보는 입력하지 마세요.</p>
+  <noscript>이 파일을 자바스크립트가 켜진 브라우저에서 열어 주세요.</noscript>
+  <p id="message" role="status" aria-live="polite" tabindex="-1"></p>
+  <section id="guest" class="sheet" aria-label="시험 계정">
+    <div class="tabs" role="group" aria-label="이용 방식">
+      <button id="signup" type="button" aria-pressed="true">회원가입</button>
+      <button id="login" type="button" aria-pressed="false">로그인</button>
+    </div>
+    <form id="auth" method="post" autocomplete="off">
+      <label for="invite">초대 코드</label>
+      <input id="invite" type="password" required autocomplete="off" spellcheck="false" aria-describedby="inviteHelp">
+      <small id="inviteHelp">초대 코드 64자리를 붙여넣으세요. 발급 후 30분 안에 가입하고, 다시 로그인할 때 같은 코드를 사용하세요.</small>
+      <label for="password">시험용 비밀번호</label>
+      <input id="password" type="password" required minlength="15" maxlength="128" autocomplete="new-password" aria-describedby="passHelp">
+      <small id="passHelp">15~128자 · 다른 곳에서 쓰지 않는 비밀번호를 만드세요.</small>
+      <div id="joining">
+        <label for="confirm">비밀번호 확인</label>
+        <input id="confirm" type="password" required minlength="15" maxlength="128" autocomplete="new-password">
+        <label class="agree"><input id="agreed" type="checkbox" required>시험 계정과 가상 접수 내역을 서울 시험 서버에서 가입 후 최대 24시간 동안 사용하는 데 동의합니다.</label>
+      </div>
+      <button class="primary" id="submit">시험 계정 만들기</button>
+    </form>
+  </section>
+  <section id="member" class="sheet" hidden aria-label="내 시험 계정">
+    <div class="row"><strong id="account"></strong><button id="logout" type="button">로그아웃</button></div>
+    <small>계정과 내역 만료 · <span id="expires"></span></small>
+    <div class="paper">
+      <div class="row"><h2>가상 영수증</h2><span class="num">2026-01-15</span></div>
+      <dl class="row"><dt>가상 결제 금액</dt><dd class="num">10,000원</dd></dl>
+    </div>
+    <form id="sampleForm" method="post">
+      <p>계정당 한 장만 접수할 수 있어요. 사진 파일은 전송하지 않아요.</p>
+      <label class="agree"><input id="consent" type="checkbox" required>위 가상 영수증의 접수 내역을 계정 만료 시점까지 비공개로 저장하는 데 동의합니다.</label>
+      <button class="primary" id="send">비공개 접수</button>
+    </form>
+    <div id="receipt" hidden>
+      <h2>비공개 접수 완료</h2>
+      <p>접수 시각 · <span id="created"></span></p>
+      <button id="remove" class="danger" type="button">접수 내역 삭제</button>
+    </div>
+    <button type="button" id="refresh">접수 상태 새로고침</button>
+    <details id="settings">
+      <summary id="manage">시험 계정 삭제</summary>
+      <form id="withdrawForm" method="post" autocomplete="off">
+        <p>계정과 접수 내역을 모두 삭제하면 복구할 수 없어요.</p>
+        <label for="current">현재 시험용 비밀번호</label>
+        <input id="current" type="password" minlength="15" maxlength="128" autocomplete="off" required>
+        <button id="withdraw" class="danger">계정과 접수 내역 삭제</button>
+      </form>
+    </details>
+  </section>
+  <footer>인터넷 연결이 필요해요. 로그인은 최대 1시간 유지되며, 이 파일을 새로 열면 다시 로그인해야 해요.</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const endpoint='https://czvwbhureqzcdbobtmfz.supabase.co/functions/v1/ht-invite?forceFunctionRegion=ap-northeast-2';
+const hex=/^[a-f0-9]{64}$/;
+const format=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'long',day:'numeric',hour:'numeric',minute:'2-digit'});
+// 초대 코드와 비밀번호는 입력에만 사용한다. 로그인 토큰은 이 화면의 메모리에만 둔다.
+let joining=true,token='',receiptId='',busy=false,epoch=0,timeout;
+function say(text,error=false){
+  $('message').classList.toggle('error',error);
+  $('message').textContent=text;
+  if(text)$('message').focus();
+}
+function mode(create){
+  joining=create;
+  $('signup').setAttribute('aria-pressed',String(create));
+  $('login').setAttribute('aria-pressed',String(!create));
+  $('joining').hidden=!create;
+  $('confirm').required=$('agreed').required=create;
+  $('inviteHelp').textContent=create?'초대 코드 64자리를 붙여넣으세요. 발급 후 30분 안에 가입하고, 다시 로그인할 때 같은 코드를 사용하세요.':'가입할 때 사용한 초대 코드 64자리를 붙여넣으세요.';
+  $('password').autocomplete=create?'new-password':'off';
+  $('password').value=$('confirm').value='';
+  $('agreed').checked=false;
+  $('passHelp').textContent=create?'15~128자 · 다른 곳에서 쓰지 않는 비밀번호를 만드세요.':'가입할 때 사용한 시험용 비밀번호를 입력하세요.';
+  $('submit').textContent=create?'시험 계정 만들기':'로그인';
+  say('');
+}
+function hideReceipt(){
+  receiptId='';
+  $('created').textContent='';
+  $('sampleForm').hidden=$('receipt').hidden=true;
+  $('consent').checked=false;
+}
+function reset(){
+  epoch++;
+  clearTimeout(timeout);
+  token='';
+  hideReceipt();
+  $('account').textContent=$('expires').textContent='';
+  $('auth').reset();
+  $('current').value='';
+  $('settings').open=false;
+  $('member').hidden=true;
+  $('guest').hidden=false;
+  mode(false);
+}
+function show(data){
+  if(!/^HT-[a-zA-Z0-9-]+$/.test(data?.account)||!Number.isSafeInteger(data.expires)||
+    (data.receipt!==null&&(!/^[0-9a-f-]{36}$/i.test(data.receipt?.id)||!Number.isSafeInteger(data.receipt.created))))
+    throw Error();
+  hideReceipt();
+  $('account').textContent=data.account;
+  $('expires').textContent=format.format(data.expires)+' (한국 시간)';
+  if(data.receipt){
+    receiptId=data.receipt.id;
+    $('created').textContent=format.format(data.receipt.created);
+    $('receipt').hidden=false;
+  }else $('sampleForm').hidden=false;
+  $('guest').hidden=true;
+  $('member').hidden=false;
+}
+async function request(action,values={}){
+  const generation=epoch;
+  const body=JSON.stringify(token?{action,token,...values}:{action,...values});
+  // URL·쿠키에 인증 정보를 넣지 않는다. 다른 주소로 이동하거나 자동 재전송하지 않는다.
+  const response=await fetch(endpoint,{method:'POST',mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',
+    redirect:'error',cache:'no-store',signal:AbortSignal.timeout(15000),
+    headers:{'Content-Type':'application/json','x-region':'ap-northeast-2'},body});
+  const data=await response.json();
+  if(generation!==epoch)throw new DOMException('종료된 화면','AbortError');
+  if(!response.ok){
+    const safe=[400,401,403,409,429,503].includes(response.status)&&typeof data?.error==='string'&&data.error.length<=160;
+    throw Object.assign(Error(),{status:response.status,notice:safe?data.error:''});
+  }
+  return data;
+}
+// 접수나 삭제 응답이 끊긴 경우 이전 상태를 숨기고 조회만 허용한다.
+async function run(action,values={}){
+  if(busy)return;
+  // 키 설정 화면에서 복사한 값을 실수로 붙여넣어도 서버로 전송하지 않는다.
+  if(values.password&&(/^sb_|^eyJ/.test(values.password.trim())||values.password===values.invite))
+    return say('API 키나 초대 코드를 비밀번호로 쓸 수 없어요. 시험 전용 비밀번호를 만들어 주세요.',true);
+  const generation=epoch;
+  busy=true;
+  const controls=document.querySelectorAll('input,button');
+  for(const item of controls)item.disabled=true;
+  say('서버에 연결하고 있어요.');
+  try{
+    const data=await request(action,values);
+    if(action==='logout'||action==='withdraw'){
+      if(data?.ok!==true)throw Error();
+      reset();
+      if(action==='withdraw')mode(true);
+      say(action==='logout'?'로그아웃했어요.':'시험 계정과 접수 내역을 삭제했어요.');
+    }else{
+      const signingIn=action==='signup'||action==='login';
+      if(signingIn&&!hex.test(data?.token))throw Error();
+      show(data);
+      if(signingIn){
+        token=data.token;
+        $('auth').reset();
+        clearTimeout(timeout);
+        // 만료 직전에 로그인한 경우에도 계정 만료 시각을 넘겨 표시하지 않는다.
+        const remaining=data.expires-Date.now();
+        timeout=setTimeout(()=>{
+          reset();
+          say(remaining<=3600000?'시험 계정의 이용 기한이 끝났어요.':'로그인 시간이 끝났어요. 다시 로그인하세요.',true);
+        },Math.max(0,Math.min(3600000,remaining)));
+      }
+      say(({signup:'가입이 완료됐어요. 아래에서 가상 영수증을 접수하세요.',login:'로그인했어요.',status:'접수 상태를 확인했어요.',
+        submit:'접수 내역을 저장했어요.',remove:'접수 내역을 삭제했어요.'})[action]);
+    }
+  }catch(e){
+    if(generation!==epoch)return;
+    if(action==='logout'){
+      reset();
+      say('이 화면의 로그인 정보를 지웠어요. 서버의 로그아웃은 확인하지 못했어요.',true);
+    }else if(action==='withdraw'&&token&&e.status===401){
+      // 비밀번호 오입력과 로그인 만료가 같은 응답을 준다. 탈퇴를 반복하지 않고 로그인 상태만 확인한다.
+      $('current').value='';
+      hideReceipt();
+      try{
+        const current=await request('status');
+        if(generation!==epoch)return;
+        show(current);
+        say('현재 비밀번호가 일치하지 않아요. 계정은 삭제되지 않았어요. 다시 입력하세요.',true);
+      }catch(err){
+        if(generation!==epoch)return;
+        reset();
+        say(err.status===401?'로그인이 만료됐어요. 다시 로그인하세요.':'로그인 상태를 확인하지 못했어요. 연결을 확인하고 다시 로그인하세요.',true);
+      }
+    }else if(token&&[401,403].includes(e.status)){
+      reset();
+      say('로그인 상태를 확인할 수 없어요. 다시 로그인하세요.',true);
+    }else if(token){
+      hideReceipt();
+      say((e.notice||'처리 결과를 확인하지 못했어요.')+' 다시 보내기 전에 접수 상태를 새로고침하세요.',true);
+    }else say(e.notice||(action==='signup'?'가입 결과를 확인하지 못했어요. 같은 초대 코드로 로그인을 시도하세요.':'연결을 확인하고 다시 시도하세요.'),true);
+  }finally{
+    $('current').value='';
+    for(const item of controls)item.disabled=false;
+    busy=false;
+  }
+}
+$('signup').onclick=()=>mode(true);
+$('login').onclick=()=>mode(false);
+$('auth').onsubmit=event=>{
+  event.preventDefault();
+  const invite=$('invite').value.trim(),password=$('password').value;
+  if(!hex.test(invite))return say('시험 초대 코드 64자리를 확인하세요. Supabase API 키는 입력하지 마세요.',true);
+  if(password.length<15||password.length>128||!password.trim())return say('시험용 비밀번호를 15~128자로 입력하세요.',true);
+  if(joining&&password!==$('confirm').value)return say('입력한 비밀번호가 서로 달라요.',true);
+  if(joining&&!$('agreed').checked)return;
+  run(joining?'signup':'login',joining?{invite,password,agreed:true}:{invite,password});
+};
+$('sampleForm').onsubmit=event=>{
+  event.preventDefault();
+  if(token&&$('consent').checked&&!$('sampleForm').hidden)run('submit',{sample:'demo-10000-v1',consent:true});
+};
+$('refresh').onclick=()=>run('status');
+$('remove').onclick=()=>{if(receiptId&&confirm('접수한 가상 영수증을 삭제할까요?'))run('remove',{id:receiptId})};
+$('logout').onclick=()=>run('logout');
+$('settings').ontoggle=()=>{if(!$('settings').open)$('current').value=''};
+$('withdrawForm').onsubmit=event=>{
+  event.preventDefault();
+  if(confirm('시험 계정과 접수 내역을 모두 삭제할까요? 삭제 후에는 복구할 수 없어요.'))run('withdraw',{password:$('current').value});
+  else $('current').value='';
+};
+// 뒤로 가기 캐시에 계정 정보가 남지 않도록 페이지를 떠날 때 비운다.
+window.addEventListener('pagehide',reset);
+</script>
+</body>
+</html>

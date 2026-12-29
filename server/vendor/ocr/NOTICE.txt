@@ -1,0 +1,34 @@
+HairTruth uses the following unmodified Apache-2.0 components for on-device recognition.
+Tesseract.js Core 7.0.0, tesseract-core-lstm.wasm.js, https://github.com/naptha/tesseract.js-core
+Tesseract OCR, https://github.com/tesseract-ocr/tesseract
+Korean LSTM data, https://github.com/tesseract-ocr/tessdata_fast/blob/main/kor.traineddata
+Git blob 60986d44497689f3abace0b148199476d93292e1
+
+한국어 인쇄 글자를 읽는 범용 모델이다. 의료 영수증 전용 모델로 표기하지 않는다.
+학습 파일 원본과 엔진은 수정하지 않았고 한국어 수납일·납부액 분류와 후보 표시는 헤어트루스에서 작성했다.
+두 구성 요소의 Apache License 2.0 전문은 LICENSE.core.txt 및 조립된 파일의 맨 위에 있다.
+
+Leptonica, included by the OCR engine, https://github.com/DanBloomberg/leptonica
+ -  Copyright (C) 2001-2020 Leptonica.  All rights reserved.
+ -
+ -  Redistribution and use in source and binary forms, with or without
+ -  modification, are permitted provided that the following conditions
+ -  are met:
+ -  1. Redistributions of source code must retain the above copyright
+ -     notice, this list of conditions and the following disclaimer.
+ -  2. Redistributions in binary form must reproduce the above
+ -     copyright notice, this list of conditions and the following
+ -     disclaimer in the documentation and/or other materials
+ -     provided with the distribution.
+ -
+ -  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+ -  ``AS IS'' AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+ -  LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+ -  A PARTICULAR PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL ANY
+ -  CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+ -  EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+ -  PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+ -  PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY
+ -  OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+ -  NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+ -  SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.

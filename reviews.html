@@ -1,540 +1,110 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="naver-site-verification" content="b8cba84b3f635f6add33efc51ef47979f31ca9a1"/>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-T0L14PBQVW"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-T0L14PBQVW');</script>
-<script src="analytics-events.js" defer></script>
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>영수증 인증 후기 — 헤어트루스</title>
-<meta name="description" content="탈모 병원 실제 가격을 영수증으로 인증해 공개하는 플랫폼.">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-:root{--ink:#1a1a1a;--cream:#f5f0e8;--warm:#f0e8d5;--accent:#c84b2f;--accent-soft:#e8a090;--teal:#2a6b6e;--teal-light:#e0f0f0;--gold:#b8932a;--mid:#6b6355;--line:#d4ccc0;--white:#fefefe;--verified:#2a7a4b;--verified-bg:#e8f5ee;}
-*{margin:0;padding:0;box-sizing:border-box;}
-body{background:var(--cream);color:var(--ink);font-family:'Noto Sans KR',sans-serif;line-height:1.6;overflow-x:hidden;}
-
-.notif-banner{background:linear-gradient(90deg,#1a1a1a 0%,#2a1a14 100%);padding:10px 5%;display:flex;align-items:center;justify-content:center;gap:16px;position:relative;}
-.notif-banner p{color:#ccc;font-size:0.78rem;}
-.notif-banner strong{color:var(--accent-soft);}
-.notif-badge{background:var(--accent);color:white;padding:2px 8px;border-radius:10px;font-size:0.7rem;font-weight:700;animation:pulse 2s infinite;}
-.notif-close{position:absolute;right:5%;background:none;border:none;color:#555;cursor:pointer;font-size:1rem;}
-@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.6;}}
-
-header{background:var(--ink);padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:64px;position:sticky;top:0;z-index:200;}
-.logo{font-family:'Noto Serif KR',serif;font-size:1.3rem;color:var(--cream);}
-.logo span{color:var(--accent-soft);}
-nav{display:flex;gap:1.8rem;align-items:center;}
-nav a{color:#aaa;text-decoration:none;font-size:0.85rem;transition:color 0.2s;}
-nav a:hover{color:var(--cream);}
-.nav-cta{background:var(--accent)!important;color:var(--white)!important;padding:8px 18px;border-radius:4px;}
-.mobile-menu-btn{display:none;background:none;border:none;color:var(--cream);font-size:1.4rem;cursor:pointer;}
-.mobile-nav{display:none;position:fixed;top:64px;left:0;right:0;background:var(--ink);border-top:1px solid #333;z-index:199;padding:20px 5%;flex-direction:column;gap:0;}
-.mobile-nav a{color:#aaa;text-decoration:none;font-size:0.95rem;padding:14px 0;border-bottom:1px solid #222;display:block;}
-.mobile-nav.open{display:flex;}
-
-.hero{background:var(--ink);padding:80px 5% 70px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative;overflow:hidden;}
-.hero::before{content:'';position:absolute;top:-40%;right:-10%;width:500px;height:500px;background:radial-gradient(circle,rgba(200,75,47,0.12) 0%,transparent 70%);pointer-events:none;}
-.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(200,75,47,0.15);border:1px solid rgba(200,75,47,0.35);color:var(--accent-soft);padding:6px 14px;border-radius:20px;font-size:0.78rem;margin-bottom:24px;}
-.hero-badge::before{content:'●';font-size:0.5rem;}
-.hero h1{font-family:'Noto Serif KR',serif;font-size:clamp(2rem,3.5vw,2.8rem);color:var(--cream);line-height:1.35;margin-bottom:20px;}
-.hero h1 em{color:var(--accent-soft);font-style:normal;border-bottom:2px solid var(--accent);}
-.hero>div>p{color:#8a8278;font-size:0.95rem;line-height:1.8;margin-bottom:36px;}
-.hero-actions{display:flex;gap:14px;flex-wrap:wrap;}
-.btn-primary{background:var(--accent);color:white;padding:13px 28px;border-radius:6px;border:none;cursor:pointer;font-size:0.9rem;font-family:'Noto Sans KR',sans-serif;font-weight:500;transition:all 0.2s;text-decoration:none;display:inline-block;}
-.btn-primary:hover{background:#a83d24;transform:translateY(-1px);}
-.btn-secondary{background:transparent;color:var(--cream);padding:13px 28px;border-radius:6px;border:1px solid #444;font-size:0.9rem;font-family:'Noto Sans KR',sans-serif;text-decoration:none;display:inline-block;transition:all 0.2s;}
-.hero-stats{background:rgba(255,255,255,0.04);border:1px solid #333;border-radius:12px;padding:32px;}
-.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
-.stat-item{padding:20px;background:rgba(255,255,255,0.03);border:1px solid #2a2a2a;border-radius:8px;}
-.stat-num{font-family:'DM Mono',monospace;font-size:2rem;color:var(--accent-soft);line-height:1;margin-bottom:6px;}
-.stat-label{color:#666;font-size:0.78rem;}
-.receipt-proof{margin-top:20px;padding:16px;background:rgba(42,106,110,0.1);border:1px solid rgba(42,106,110,0.3);border-radius:8px;display:flex;align-items:center;gap:12px;}
-.receipt-icon{width:36px;height:36px;background:var(--teal);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
-.receipt-proof p{color:#7ab8bb;font-size:0.8rem;line-height:1.5;}
-.receipt-proof strong{color:#a8d8da;}
-
-.trust-bar{background:var(--warm);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 5%;display:flex;justify-content:center;gap:48px;flex-wrap:wrap;}
-.trust-item{display:flex;align-items:center;gap:8px;font-size:0.82rem;color:var(--mid);}
-
-section{padding:70px 5%;}
-.section-label{font-family:'DM Mono',monospace;font-size:0.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:10px;}
-.section-title{font-family:'Noto Serif KR',serif;font-size:clamp(1.5rem,2.5vw,2rem);color:var(--ink);margin-bottom:12px;line-height:1.4;}
-.section-sub{color:var(--mid);font-size:0.9rem;max-width:540px;line-height:1.7;margin-bottom:40px;}
-
-/* SEARCH */
-.search-section{background:var(--white);padding:48px 5%;}
-.search-center{text-align:center;margin-bottom:28px;}
-.search-center .section-title{margin-bottom:6px;}
-.search-center .section-sub{margin:0 auto 0;}
-.search-box{background:var(--cream);border:2px solid var(--line);border-radius:12px;padding:16px 20px;display:flex;gap:12px;align-items:center;max-width:760px;margin:0 auto 24px;transition:border-color 0.2s;}
-.search-box:focus-within{border-color:var(--teal);}
-.search-box input{flex:1;border:none;background:transparent;font-size:0.95rem;font-family:'Noto Sans KR',sans-serif;color:var(--ink);outline:none;}
-.search-box input::placeholder{color:#bbb;}
-.search-btn{background:var(--ink);color:var(--cream);padding:10px 22px;border-radius:8px;border:none;cursor:pointer;font-family:'Noto Sans KR',sans-serif;font-size:0.85rem;white-space:nowrap;transition:background 0.2s;}
-.search-btn:hover{background:#333;}
-
-/* 새 필터 패널 */
-.filter-panel{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:0;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:var(--white);}
-.fp-row{display:flex;align-items:stretch;border-bottom:1px solid var(--line);}
-.fp-row:last-child{border-bottom:none;}
-.fp-label{width:72px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:0.72rem;font-weight:700;color:var(--mid);font-family:'DM Mono',monospace;letter-spacing:0.5px;text-transform:uppercase;background:var(--warm);border-right:1px solid var(--line);padding:12px 8px;text-align:center;}
-.fp-chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px;align-items:center;flex:1;}
-.fp-chip{padding:6px 14px;border-radius:20px;border:1.5px solid var(--line);background:var(--white);font-size:0.8rem;cursor:pointer;color:#555;transition:all 0.18s;font-family:'Noto Sans KR',sans-serif;font-weight:400;white-space:nowrap;line-height:1;}
-.fp-chip:hover{border-color:var(--teal);color:var(--teal);background:var(--teal-light);}
-.fp-chip.on{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:600;}
-.fp-chip.on-accent{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600;}
-
-/* 예산·거리 슬라이더 행 */
-.fp-slider-row{display:flex;align-items:stretch;border-bottom:1px solid var(--line);}
-.fp-slider-row:last-child{border-bottom:none;}
-.fp-slider-body{flex:1;display:flex;align-items:center;gap:14px;padding:12px 16px;flex-wrap:wrap;}
-.fp-slider-body span{font-size:0.8rem;color:var(--mid);}
-.fp-slider-body input[type=range]{flex:1;min-width:100px;accent-color:var(--teal);}
-.fp-range-val{font-family:'DM Mono',monospace;color:var(--teal);font-size:0.82rem;min-width:58px;font-weight:600;}
-
-/* 필터 초기화 */
-.fp-reset{display:flex;align-items:center;justify-content:flex-end;max-width:760px;margin:10px auto 0;}
-.fp-reset-btn{background:none;border:none;font-size:0.78rem;color:#aaa;cursor:pointer;font-family:'Noto Sans KR',sans-serif;display:flex;align-items:center;gap:4px;transition:color 0.2s;}
-.fp-reset-btn:hover{color:var(--accent);}
-
-.price-slider-row{display:none;}/* hide old */
-.search-filters{display:none;}/* hide old */
-
-/* HOW */
-.how-section{background:var(--white);}
-.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;}
-.step{background:var(--white);padding:40px 32px;}
-.step-num{font-family:'DM Mono',monospace;font-size:3rem;color:var(--line);line-height:1;margin-bottom:20px;}
-.step-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:16px;}
-.step h3{font-size:1rem;font-weight:700;margin-bottom:10px;}
-.step p{font-size:0.85rem;color:var(--mid);line-height:1.7;}
-
-/* HOSPITALS */
-.hospitals-section{background:#f7f8fa;}
-.filter-bar{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap;align-items:center;}
-.filter-chip{padding:7px 15px;border-radius:20px;border:1.5px solid #e0e0e0;background:#fff;font-size:0.8rem;cursor:pointer;color:#666;transition:all 0.2s;font-family:'Noto Sans KR',sans-serif;font-weight:500;}
-.filter-chip:hover,.filter-chip.active{background:var(--ink);color:#fff;border-color:var(--ink);}
-.sort-select{margin-left:auto;padding:7px 14px;border:1.5px solid #e0e0e0;background:#fff;border-radius:8px;font-size:0.8rem;color:#555;font-family:'Noto Sans KR',sans-serif;outline:none;}
-
-/* NEW CARD GRID — 모두닥 스타일 */
-.hospital-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;}
-.hospital-card{background:#fff;border:1.5px solid #ebebeb;border-radius:14px;overflow:hidden;transition:all 0.2s;cursor:pointer;position:relative;padding:18px 18px 14px;}
-.hospital-card:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,0,0,0.09);border-color:#d0d0d0;}
-
-/* 상단: 지하철+거리 */
-.hc-subway{font-size:0.72rem;color:#999;margin-bottom:6px;font-family:'DM Mono',monospace;}
-
-/* 시술명 */
-.hc-treatment{font-size:1rem;font-weight:700;color:#111;margin-bottom:8px;line-height:1.3;}
-
-/* 가격 행 */
-.hc-price-row{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;}
-.hc-discount{font-size:1rem;font-weight:800;color:#e53935;}
-.hc-price{font-size:1.25rem;font-weight:800;color:#111;font-family:'DM Mono',monospace;}
-.hc-price-orig{font-size:0.8rem;color:#bbb;text-decoration:line-through;font-family:'DM Mono',monospace;}
-
-/* 병원명 행 */
-.hc-hosp-row{display:flex;align-items:center;gap:6px;margin-bottom:8px;}
-.hc-hosp-icon{font-size:0.72rem;color:#888;}
-.hc-hosp-name{font-size:0.85rem;color:#333;font-weight:500;}
-
-/* 별점 행 */
-.hc-rating-row{display:flex;align-items:center;gap:5px;}
-.hc-star{color:#f5a623;font-size:0.88rem;}
-.hc-score{font-size:0.9rem;font-weight:700;color:#111;}
-.hc-cnt{font-size:0.82rem;color:#888;}
-
-/* 인증 배지 */
-.hc-verified{display:inline-flex;align-items:center;gap:4px;background:#e8f5ee;color:#2a7a4b;padding:3px 8px;border-radius:8px;font-size:0.68rem;font-weight:600;margin-top:10px;}
-
-/* 기관유형 태그 — 카드 우상단 */
-.hc-type-tag{position:absolute;top:14px;right:14px;padding:3px 9px;border-radius:8px;font-size:0.68rem;font-weight:600;}
-
-/* 구분선 안내 박스 (모두닥 하단 info box) */
-.card-info-box{background:#f7f8fa;border:1px solid #ebebeb;border-radius:10px;padding:11px 14px;font-size:0.77rem;color:#666;line-height:1.6;display:flex;gap:8px;align-items:flex-start;margin-top:6px;}
-.card-info-box .info-i{color:#999;flex-shrink:0;margin-top:1px;}
-
-/* 통계 대시보드 (모두닥 하단 stat bar) */
-.stat-dashboard{background:#fff;border:1.5px solid #ebebeb;border-radius:14px;padding:24px 28px;display:flex;gap:0;margin-top:28px;}
-.stat-dash-item{flex:1;padding:0 20px;border-right:1px solid #ebebeb;}
-.stat-dash-item:first-child{padding-left:0;}
-.stat-dash-item:last-child{border-right:none;}
-.sd-label{font-size:0.78rem;color:#888;margin-bottom:4px;}
-.sd-val{font-size:1.5rem;font-weight:800;color:#111;font-family:'DM Mono',monospace;line-height:1.1;}
-.sd-unit{font-size:0.78rem;color:#555;font-weight:400;margin-left:2px;}
-
-.rank-badge{position:absolute;top:14px;left:14px;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.65rem;font-weight:700;font-family:'DM Mono',monospace;z-index:2;}
-.rank-1{background:var(--gold);color:white;}.rank-2{background:#a8a8a8;color:white;}.rank-3{background:#c87d4b;color:white;}
-
-/* RANKING */
-.ranking-section{background:var(--white);}
-.ranking-tabs{display:flex;gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:28px;width:fit-content;}
-.rank-tab{padding:10px 20px;background:var(--white);border:none;cursor:pointer;font-family:'Noto Sans KR',sans-serif;font-size:0.82rem;color:var(--mid);border-right:1px solid var(--line);transition:all 0.2s;}
-.rank-tab:last-child{border-right:none;}
-.rank-tab.active{background:var(--ink);color:var(--cream);}
-.rank-table-wrap{border:1px solid var(--line);border-radius:12px;overflow:hidden;}
-.rank-table{width:100%;border-collapse:collapse;}
-.rank-table thead{background:var(--ink);}
-.rank-table th{padding:14px 18px;text-align:left;font-size:0.75rem;color:#888;font-family:'DM Mono',monospace;letter-spacing:0.5px;}
-.rank-table tbody tr{border-bottom:1px solid var(--line);transition:background 0.15s;cursor:pointer;}
-.rank-table tbody tr:hover{background:var(--warm);}
-.rank-table tbody tr:last-child{border-bottom:none;}
-.rank-table td{padding:14px 18px;font-size:0.85rem;vertical-align:middle;}
-.rank-num{font-family:'DM Mono',monospace;font-weight:700;font-size:1rem;color:var(--line);}
-.rank-num.top{color:var(--gold);}
-.rank-score{font-family:'DM Mono',monospace;color:var(--teal);font-weight:500;}
-.rank-bar-wrap{width:90px;background:var(--cream);border-radius:4px;height:6px;overflow:hidden;}
-.rank-bar{height:6px;background:linear-gradient(90deg,var(--teal),var(--accent-soft));border-radius:4px;}
-.rank-up{color:var(--verified);font-size:0.75rem;}
-.rank-down{color:var(--accent);font-size:0.75rem;}
-.rank-same{color:#aaa;font-size:0.75rem;}
-
-/* PRICE */
-.price-section{background:var(--cream);}
-.chart-row{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:28px;}
-.chart-card{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:22px;}
-.chart-title{font-size:0.9rem;font-weight:700;margin-bottom:3px;}
-.chart-sub{font-size:0.75rem;color:var(--mid);margin-bottom:16px;}
-.chart-svg{width:100%;height:72px;}
-.chart-leg{display:flex;align-items:center;justify-content:space-between;margin-top:10px;}
-.leg-left{display:flex;align-items:center;gap:6px;font-size:0.72rem;color:var(--mid);}
-.leg-dot{width:8px;height:8px;border-radius:50%;}
-.price-table-wrap{border:1px solid var(--line);border-radius:12px;overflow:hidden;}
-.price-table{width:100%;border-collapse:collapse;}
-.price-table thead{background:var(--ink);}
-.price-table th{padding:14px 18px;text-align:left;font-size:0.75rem;color:#888;font-family:'DM Mono',monospace;letter-spacing:0.5px;}
-.price-table tbody tr{border-bottom:1px solid var(--line);transition:background 0.15s;}
-.price-table tbody tr:hover{background:var(--warm);}
-.price-table tbody tr:last-child{border-bottom:none;}
-.price-table td{padding:14px 18px;font-size:0.85rem;}
-.price-range{font-family:'DM Mono',monospace;font-weight:500;color:var(--teal);}
-.sample-count{color:var(--mid);font-size:0.75rem;}
-.trend-up{color:var(--accent);font-size:0.75rem;}
-.trend-stable{color:var(--teal);font-size:0.75rem;}
-
-/* GUIDE */
-.guide-section{background:var(--white);}
-.guide-tabs{display:flex;gap:0;border-bottom:2px solid var(--line);margin-bottom:32px;}
-.guide-tab{padding:12px 22px;background:none;border:none;cursor:pointer;font-family:'Noto Sans KR',sans-serif;font-size:0.85rem;color:var(--mid);border-bottom:2px solid transparent;margin-bottom:-2px;transition:all 0.2s;}
-.guide-tab.active{color:var(--ink);border-bottom-color:var(--accent);font-weight:600;}
-.guide-content{display:none;}
-.guide-content.active{display:grid;grid-template-columns:1fr 1fr;gap:28px;}
-.guide-info h3{font-family:'Noto Serif KR',serif;font-size:1.15rem;margin-bottom:10px;}
-.guide-info p{font-size:0.87rem;color:var(--mid);line-height:1.8;margin-bottom:14px;}
-.gtags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;}
-.gt{padding:4px 10px;border-radius:4px;font-size:0.72rem;}
-.gt.g{background:var(--verified-bg);color:var(--verified);}
-.gt.c{background:#fff3e0;color:#c67800;}
-.gt.b{background:#fef3f0;color:var(--accent);}
-.eff-row{margin-top:14px;}
-.eff-label{display:flex;justify-content:space-between;font-size:0.72rem;color:var(--mid);margin-bottom:5px;}
-.eff-track{background:var(--line);border-radius:4px;height:7px;overflow:hidden;}
-.eff-fill{height:7px;background:linear-gradient(90deg,var(--teal),var(--accent-soft));border-radius:4px;transition:width 1s ease;}
-.gstat{background:var(--warm);border-radius:10px;padding:18px;}
-.gstat-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);}
-.gstat-row:last-child{border-bottom:none;}
-.gstat-label{font-size:0.82rem;color:var(--mid);}
-.gstat-val{font-family:'DM Mono',monospace;font-size:0.85rem;font-weight:500;color:var(--teal);}
-
-/* MAP */
-.map-section{background:var(--cream);}
-.map-layout{display:grid;grid-template-columns:1fr 1.6fr;gap:20px;align-items:start;}
-.map-list{display:flex;flex-direction:column;gap:8px;max-height:460px;overflow-y:auto;}
-.map-list::-webkit-scrollbar{width:3px;}
-.map-list::-webkit-scrollbar-thumb{background:var(--line);border-radius:2px;}
-.map-item{background:var(--white);border:1px solid var(--line);border-radius:8px;padding:13px 15px;cursor:pointer;transition:all 0.2s;}
-.map-item:hover,.map-item.active{border-color:var(--teal);background:var(--teal-light);}
-.map-item-name{font-size:0.88rem;font-weight:600;margin-bottom:2px;}
-.map-item-loc{font-size:0.75rem;color:var(--mid);}
-.map-item-row{display:flex;justify-content:space-between;margin-top:5px;}
-.map-item-rating{font-family:'DM Mono',monospace;font-size:0.78rem;color:var(--teal);}
-.map-item-dist{font-size:0.72rem;color:#aaa;}
-.map-box{background:var(--white);border:1px solid var(--line);border-radius:12px;height:460px;position:relative;overflow:hidden;}
-.map-bg{width:100%;height:100%;background:linear-gradient(135deg,#e8f0f0,#d0e4e4);}
-.map-grid-lines{position:absolute;inset:0;background-image:linear-gradient(rgba(42,107,110,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(42,107,110,0.05) 1px,transparent 1px);background-size:36px 36px;}
-.road-h{position:absolute;background:rgba(255,255,255,0.65);height:7px;border-radius:3px;}
-.road-v{position:absolute;background:rgba(255,255,255,0.65);width:7px;border-radius:3px;}
-.mpin{position:absolute;width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,0.2);transition:transform 0.2s;}
-.mpin:hover{transform:rotate(-45deg) scale(1.2);}
-.mpin span{transform:rotate(45deg);font-size:0.68rem;font-weight:700;color:white;}
-.mpin-tip{position:absolute;top:-26px;left:50%;transform:translateX(-50%) rotate(45deg);background:var(--ink);color:var(--cream);padding:2px 7px;border-radius:4px;font-size:0.62rem;white-space:nowrap;opacity:0;transition:opacity 0.2s;pointer-events:none;}
-.mpin:hover .mpin-tip{opacity:1;}
-.map-topbar{position:absolute;top:12px;left:12px;background:white;border:1px solid var(--line);border-radius:6px;padding:7px 12px;font-size:0.72rem;color:var(--mid);}
-.map-btns{position:absolute;bottom:12px;right:12px;display:flex;flex-direction:column;gap:5px;}
-.map-btn{width:30px;height:30px;background:white;border:1px solid var(--line);border-radius:5px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:0.9rem;color:var(--mid);}
-
-/* Q&A */
-.qa-section{background:var(--ink);}
-.qa-section .section-label{color:var(--accent-soft);}
-.qa-section .section-title{color:var(--cream);}
-.qa-section .section-sub{color:#555;}
-.qa-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px;}
-.qa-card{background:rgba(255,255,255,0.04);border:1px solid #2a2a2a;border-radius:12px;padding:20px;cursor:pointer;transition:border-color 0.2s;}
-.qa-card:hover{border-color:#444;}
-.qa-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
-.qa-cat{background:rgba(200,75,47,0.2);color:var(--accent-soft);padding:3px 9px;border-radius:10px;font-size:0.7rem;}
-.qa-ans{background:rgba(42,106,110,0.2);color:#7ab8bb;padding:3px 9px;border-radius:10px;font-size:0.7rem;}
-.qa-q{color:var(--cream);font-size:0.88rem;font-weight:500;margin-bottom:8px;line-height:1.5;}
-.qa-p{color:#555;font-size:0.78rem;line-height:1.6;margin-bottom:12px;}
-.qa-foot{display:flex;justify-content:space-between;align-items:center;}
-.qa-meta{font-size:0.7rem;color:#3a3a3a;}
-.qa-votes{font-size:0.72rem;color:#444;}
-.qa-write{background:rgba(200,75,47,0.12);border:1px solid rgba(200,75,47,0.25);color:var(--accent-soft);padding:13px 28px;border-radius:8px;font-family:'Noto Sans KR',sans-serif;font-size:0.88rem;cursor:pointer;width:100%;transition:all 0.2s;}
-.qa-write:hover{background:rgba(200,75,47,0.22);}
-
-/* REVIEWS */
-.review-section{background:var(--cream);}
-.review-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px;}
-.review-card{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:22px;transition:box-shadow 0.2s;}
-.review-card:hover{box-shadow:0 6px 20px rgba(0,0,0,0.07);}
-.review-top{display:flex;justify-content:space-between;margin-bottom:14px;align-items:flex-start;}
-.reviewer-info{display:flex;gap:12px;align-items:center;}
-.avatar{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.9rem;font-weight:700;flex-shrink:0;}
-.reviewer-name{font-size:0.9rem;font-weight:600;}
-.reviewer-sub{font-size:0.75rem;color:var(--mid);margin-top:2px;}
-.receipt-verified{display:flex;align-items:center;gap:5px;background:var(--verified-bg);color:var(--verified);padding:4px 9px;border-radius:4px;font-size:0.7rem;font-weight:600;white-space:nowrap;}
-.review-stars{color:var(--gold);margin-bottom:8px;font-size:0.85rem;}
-.review-hospital{font-size:0.78rem;color:var(--teal);font-weight:500;margin-bottom:10px;}
-.review-text{font-size:0.85rem;line-height:1.75;margin-bottom:14px;}
-.review-cost-box{background:var(--warm);border-radius:8px;padding:11px 13px;margin-bottom:12px;}
-.cost-row{display:flex;justify-content:space-between;font-size:0.8rem;}
-.cost-label{color:var(--mid);}
-.cost-value{font-family:'DM Mono',monospace;font-weight:500;}
-.review-tags{display:flex;gap:5px;flex-wrap:wrap;}
-.tag{padding:3px 9px;background:var(--cream);border-radius:12px;font-size:0.7rem;color:var(--mid);border:1px solid var(--line);}
-
-.cta-section{background:var(--ink);padding:80px 5%;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
-.cta-text h2{font-family:'Noto Serif KR',serif;font-size:clamp(1.5rem,2.5vw,2rem);color:var(--cream);line-height:1.4;margin-bottom:14px;}
-.cta-text p{color:#555;font-size:0.9rem;line-height:1.8;}
-.upload-box{border:2px dashed #333;border-radius:12px;padding:36px;text-align:center;transition:all 0.2s;cursor:pointer;}
-.upload-box:hover{border-color:var(--accent);background:rgba(200,75,47,0.05);}
-.upload-icon{font-size:2.4rem;margin-bottom:10px;}
-.upload-box h3{color:var(--cream);font-size:0.93rem;margin-bottom:6px;}
-.upload-box p{color:#555;font-size:0.8rem;margin-bottom:18px;line-height:1.6;}
-.upload-steps{display:flex;justify-content:center;gap:18px;margin-top:16px;flex-wrap:wrap;}
-.upload-step{display:flex;align-items:center;gap:7px;font-size:0.72rem;color:#555;}
-.step-dot{width:18px;height:18px;border-radius:50%;background:#2a2a2a;display:flex;align-items:center;justify-content:center;font-size:0.6rem;color:#777;flex-shrink:0;}
-
-footer{background:#111;padding:48px 5% 32px;color:#555;}
-.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px;}
-.footer-brand .logo{font-size:1.1rem;display:block;margin-bottom:10px;}
-.footer-brand p{font-size:0.8rem;line-height:1.7;color:#444;}
-.footer-col h4{font-size:0.75rem;letter-spacing:1px;text-transform:uppercase;color:#555;margin-bottom:12px;font-family:'DM Mono',monospace;}
-.footer-col a{display:block;color:#3a3a3a;text-decoration:none;font-size:0.8rem;margin-bottom:8px;transition:color 0.2s;}
-.footer-col a:hover{color:#777;}
-.footer-bottom{border-top:1px solid #1a1a1a;padding-top:22px;display:flex;justify-content:space-between;font-size:0.72rem;color:#2a2a2a;flex-wrap:wrap;gap:10px;}
-.disclaimer{background:#1a1a1a;border:1px solid #222;border-radius:6px;padding:9px 13px;font-size:0.7rem;color:#333;margin-top:14px;line-height:1.6;}
-
-@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
-.hero-content{animation:fadeUp 0.6s ease both;}
-.hero-stats{animation:fadeUp 0.6s ease 0.15s both;}
-
-@media(max-width:900px){
-  .hero,.cta-section{grid-template-columns:1fr;gap:36px;}
-  .steps-grid,.guide-content.active,.chart-row,.map-layout,.qa-grid{grid-template-columns:1fr;}
-  .map-box{height:280px;}
-  .footer-grid{grid-template-columns:1fr 1fr;}
-  nav{display:none;}
-  .mobile-menu-btn{display:block;}
-}
-@media(max-width:600px){
-  .footer-grid{grid-template-columns:1fr;}
-  .trust-bar{gap:18px;}
-}
-
-/* ── SPA 라우터 ── */
-.ht-page { display: none; }
-.ht-page.active { display: block; }
-.ht-page-fade { animation: htFadeIn 0.25s ease; }
-@keyframes htFadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
-
-/* 후기 상세 페이지 */
-.review-detail-wrap { max-width: 720px; margin: 0 auto; padding: 40px 5%; }
-.review-detail-card { background: var(--white); border-radius: 16px; padding: 32px; border: 1px solid var(--line); }
-.review-detail-back { display: inline-flex; align-items: center; gap: 8px; color: var(--teal); font-size: 0.88rem; font-weight: 600; cursor: pointer; margin-bottom: 24px; background: none; border: none; font-family: 'Noto Sans KR', sans-serif; }
-.review-detail-back:hover { opacity: 0.7; }
-
-/* 네비 활성 상태 */
-nav a.nav-active { color: var(--accent-soft) !important; border-bottom: 2px solid var(--accent-soft); }
-</style>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="naver-site-verification" content="b8cba84b3f635f6add33efc51ef47979f31ca9a1">
+<title>탈모 진료비 후기 접수 안내 | 헤어트루스</title>
+<meta name="description" content="실제 영수증 접수는 준비 중입니다. 개인정보를 보내지 않고 병원 선택 경험 설문에 참여하는 방법과 후기 검수 기준을 확인하세요.">
+<link rel="canonical" href="https://hairtruth.kr/reviews.html">
+<meta property="og:url" content="https://hairtruth.kr/reviews.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="헤어트루스">
+<meta property="og:title" content="탈모 진료비 후기 접수 안내 | 헤어트루스">
+<meta property="og:description" content="실제 영수증 접수는 준비 중입니다. 개인정보를 보내지 않고 병원 선택 경험 설문에 참여하는 방법과 후기 검수 기준을 확인하세요.">
+<link rel="stylesheet" href="site.css">
+<script defer src="shared.js">
+</script>
+<script defer src="price-data-status.js">
+</script>
+<script defer src="analytics-events.js">
+</script>
 </head>
 <body>
-<div class="notif-banner" id="nb">
-  <span class="notif-badge">알림</span>
-  <p>🧾 <strong>영수증 인증</strong> 기반 탈모 병원 정보 — <a href="https://open.kakao.com/o/gSX50zki" target="_blank" style="color:var(--accent-soft)">채팅방 참여하기 →</a></p>
-  <button class="notif-close" onclick="document.getElementById('nb').style.display='none'">✕</button>
-</div>
+<a class="skip" href="#main">본문으로 이동</a>
+<div class="notice-bar">접수 준비 중 · 영수증은 보내지 마세요.</div>
+<a data-member-link hidden>회원 서비스</a>
 <header>
-  <div class="logo" onclick="location.href='index.html'" style="cursor:pointer;">헤어<span>트루스</span></div>
-  <nav>
-    <a href="hospitals.html">병원 찾기</a>
-    <a href="ranking.html">랭킹</a>
-    <a href="price.html">가격표</a>
-    <a href="guide.html">치료 가이드</a>
-    <a href="reviews.html">후기</a>
-    <a href="qa.html">Q&A</a>
-    <a href="#" onclick="openDiag();return false;" style="color:var(--accent-soft)!important">🔬 자가진단</a>
-    <a href="#" id="navAuthBtn" onclick="handleNavAuth();return false;" style="border:1px solid #444;padding:7px 16px;border-radius:4px;color:#aaa;text-decoration:none;">로그인</a>
-    <a href="#" onclick="openReviewModal();return false;" class="nav-cta">후기 수집 안내</a>
-  </nav>
-  <button class="mobile-menu-btn" onclick="document.getElementById('mn').classList.toggle('open')">☰</button>
+<div class="wrap bar">
+<a class="logo" href="index.html" aria-label="헤어트루스 홈">헤어<span>트루스</span>
+</a>
+<button class="toggle" aria-expanded="false" aria-controls="menu">메뉴</button>
+<nav id="menu" aria-label="주 메뉴">
+<a href="hospitals.html">병원 찾기</a>
+<a href="ranking.html">랭킹</a>
+<a href="price.html">진료비 비교</a>
+<a href="guide.html">치료 가이드</a>
+<a href="reviews.html" aria-current="page">후기</a>
+<a href="qa.html">Q&A</a>
+<a class="out mobile-only" href="https://docs.google.com/forms/d/e/1FAIpQLSfzLDILyNgFxTaTLzO3Gt4l86FhPUPzcrwuTO4UfRlKgAgMlQ/viewform" target="_blank" rel="noopener noreferrer">베타 설문<span class="sr"> (새 창)</span>
+</a>
+<button class="check" data-check>상담 준비하기</button>
+</nav>
+</div>
 </header>
-<div class="mobile-nav" id="mn">
-  <a href="hospitals.html">병원 찾기</a>
-  <a href="ranking.html">병원 랭킹</a>
-  <a href="price.html">비급여 가격표</a>
-  <a href="guide.html">치료 가이드</a>
-  <a href="reviews.html">후기</a>
-  <a href="qa.html">Q&A 커뮤니티</a>
-  <a href="#" onclick="openDiag();return false;">🔬 탈모 자가진단</a>
-  <a href="#" id="mobileAuthBtn" onclick="handleNavAuth();return false;">로그인 / 회원가입</a>
-  <a href="#" onclick="openReviewModal();return false;" style="color:var(--accent-soft)!important;font-weight:500">후기 수집 안내</a>
+<main id="main" class="inside wrap">
+<h1>영수증 인증 후기</h1>
+<p class="lead">운영 사이트의 인증 후기는 0건입니다. 실제 영수증과 후기는 아직 받지 않습니다.</p>
+<p class="note">오픈채팅과 설문에 영수증 사진이나 진료기록을 올리지 마세요.</p>
+<h2>후기는 어떻게 확인하나요?</h2>
+<ul>
+<li>접수를 시작하기 전에 수집 항목과 보관 기간, 삭제 방법을 안내합니다.</li>
+<li>운영자가 직접 증빙을 검토합니다. 영수증은 치료 효과나 후기 내용의 진실성을 보증하지 않습니다.</li>
+<li>영수증 원본은 공개하지 않습니다. 작성자가 동의하고 검수자가 승인한 항목만 표시할 예정입니다.</li>
+</ul>
+<div class="actions">
+<a href="price.html#compare">받은 견적 비교하기</a>
+<a class="out" href="https://blog.naver.com/hair_truth" target="_blank" rel="noopener noreferrer">블로그에서 비용 안내 읽기<span class="sr"> (새 창)</span>
+</a>
 </div>
-
-
-<section style="background:var(--ink);padding:40px 5% 24px;">
-  <div class="section-label" style="color:var(--accent-soft);">인증 후기</div>
-  <h1 style="font-family:'Noto Serif KR',serif;color:var(--cream);font-size:2rem;margin-bottom:8px;">실제 방문자의 목소리</h1>
-  <p style="color:#888;font-size:0.9rem;margin-bottom:0;">영수증으로 인증된 후기만 게재됩니다.</p>
-</section>
-
-<div id="listView" style="padding:40px 5%;">
-  <div class="review-grid" id="reviewGrid"></div>
-  <div id="emptyReview" style="display:none;text-align:center;padding:60px 0;">
-    <div style="font-size:3rem;margin-bottom:12px;">🧾</div>
-    <div style="font-weight:700;font-size:1.1rem;margin-bottom:8px;">아직 등록된 후기가 없어요</div>
-    <div style="color:var(--mid);font-size:0.88rem;">후기 수집 준비 중입니다. 수집 항목 안내와 동의 절차를 마련한 뒤 다시 열겠습니다.</div>
-  </div>
+<div class="row">
+<div>
+<h2>병원 선택 경험 설문</h2>
+<p>영수증이나 진료기록은 적지 마세요. 설문은 구글 설문지에서 열립니다.</p>
 </div>
-
-<div id="detailView" style="display:none;padding:40px 5%;max-width:720px;margin:0 auto;">
-  <button onclick="goList()" style="display:inline-flex;align-items:center;gap:6px;background:none;border:1px solid var(--line);padding:10px 18px;border-radius:8px;cursor:pointer;font-family:'Noto Sans KR',sans-serif;color:var(--mid);font-size:0.88rem;margin-bottom:24px;">← 목록으로</button>
-  <div id="detailCard"></div>
+<a class="out " href="https://docs.google.com/forms/d/e/1FAIpQLSfzLDILyNgFxTaTLzO3Gt4l86FhPUPzcrwuTO4UfRlKgAgMlQ/viewform" target="_blank" rel="noopener noreferrer">설문 참여<span class="sr"> (새 창)</span>
+</a>
 </div>
-
-
+</main>
 <footer>
-  <div class="footer-grid">
-    <div class="footer-brand">
-      <span class="logo">헤어<span style="color:var(--accent-soft)">트루스</span></span>
-      <p>영수증 인증 기반 탈모 병원 정보 플랫폼.<br>광고 없는 투명한 탈모 정보를 제공합니다.<br>후기는 영수증을 확인한 뒤에만 게재합니다.</p>
-      <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;">
-        <a href="https://open.kakao.com/o/gSX50zki" target="_blank" style="background:#FEE500;color:#3C1E1E;padding:8px 16px;border-radius:6px;font-size:0.78rem;text-decoration:none;font-weight:600;">💬 카카오 채팅방</a>
-        <a href="https://instagram.com/hairtruth_kr" target="_blank" style="background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);color:white;padding:8px 16px;border-radius:6px;font-size:0.78rem;text-decoration:none;font-weight:600;">📷 @hairtruth_kr</a>
-      </div>
-      <div class="disclaimer">⚠️ 본 사이트의 정보는 의학적 조언을 대체하지 않습니다. 진료 관련 결정은 반드시 의료 전문가와 상담하세요.</div>
-    </div>
-    <div class="footer-col">
-      <h4>서비스</h4>
-      <a href="hospitals.html">병원 찾기</a>
-      <a href="ranking.html">병원 랭킹</a>
-      <a href="price.html">비급여 가격표</a>
-    </div>
-    <div class="footer-col">
-      <h4>정보</h4>
-      <a href="guide.html">탈모 치료 가이드</a>
-      <a href="qa.html">Q&A 커뮤니티</a>
-      <a href="#" onclick="openDiag();return false;">탈모 자가진단</a>
-    </div>
-    <div class="footer-col">
-      <h4>채널</h4>
-      <a href="https://open.kakao.com/o/gSX50zki" target="_blank">카카오 오픈채팅</a>
-      <a href="https://instagram.com/hairtruth_kr" target="_blank">인스타그램</a>
-      <a href="https://blog.naver.com/hair_truth" target="_blank" rel="noopener noreferrer">네이버 블로그</a>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <span>© 2026 헤어트루스. All rights reserved.</span>
-    <span>광고비 미수취 플랫폼 · 영수증 인증 후기만 게재</span>
-  </div>
-</footer>
-<div id="floatingBtn" onclick="openReviewModal()" style="position:fixed;bottom:28px;right:28px;z-index:999;display:none;align-items:center;gap:10px;background:var(--accent);color:white;padding:14px 22px;border-radius:50px;cursor:pointer;box-shadow:0 4px 20px rgba(200,75,47,0.45);font-family:'Noto Sans KR',sans-serif;font-weight:700;font-size:0.95rem;">
-  후기 수집 안내
+<div class="wrap">
+<div class="bottom">
+<a class="logo" href="index.html" aria-label="헤어트루스 홈">헤어<span>트루스</span>
+</a>
+<nav aria-label="관련 링크">
+<a href="terms.html">이용약관(초안)</a>
+<a href="privacy.html">개인정보 처리방침(초안)</a>
+<a class="out " href="https://blog.naver.com/hair_truth" target="_blank" rel="noopener noreferrer">블로그<span class="sr"> (새 창)</span>
+</a>
+<a class="out " href="https://open.kakao.com/o/gSX50zki" target="_blank" rel="noopener noreferrer">오픈채팅<span class="sr"> (새 창)</span>
+</a>
+<a class="out " href="https://docs.google.com/forms/d/e/1FAIpQLSfzLDILyNgFxTaTLzO3Gt4l86FhPUPzcrwuTO4UfRlKgAgMlQ/viewform" target="_blank" rel="noopener noreferrer">베타 설문<span class="sr"> (새 창)</span>
+</a>
+</nav>
 </div>
-<script>
-window.addEventListener('scroll',function(){
-  var b=document.getElementById('floatingBtn');
-  if(b) b.style.display=window.scrollY>300?'flex':'none';
-});
-</script>
-<script src="shared.js"></script>
-
-<script>
-var _reviews = [];
-
-function goList() {
-  document.getElementById('listView').style.display = 'block';
-  document.getElementById('detailView').style.display = 'none';
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-
-function goDetail(id) {
-  var r = _reviews.find(function(x){ return String(x.id) === String(id); });
-  if (!r) return;
-  var stars = '★'.repeat(r.rating||0) + '☆'.repeat(5-(r.rating||0));
-  var clr = ['#fef3f0,#c84b2f','#e8f5ee,#2a7a4b','#fff8e0,#b8932a','#f0e8fe,#6a3fa8','#e8f0fe,#1a5fce'];
-  var c = clr[r.id % clr.length].split(',');
-  var av = r.nickname ? r.nickname.charAt(0) : '익';
-  document.getElementById('detailCard').innerHTML =
-    '<div style="background:var(--white);border-radius:16px;padding:28px;border:1px solid var(--line);">'
-    +'<div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;">'
-    +'<div style="width:48px;height:48px;border-radius:50%;background:'+c[0]+';color:'+c[1]+';display:flex;align-items:center;justify-content:center;font-size:1.2rem;font-weight:700;">'+av+'</div>'
-    +'<div><div style="font-weight:700;">'+(r.nickname||'익명')+'</div>'
-    +'<div style="font-size:0.78rem;color:#aaa;">'+(r.region||'')+' '+(r.date||'')+'</div></div>'
-    +'<span style="margin-left:auto;background:var(--verified-bg);color:var(--verified);padding:4px 10px;border-radius:20px;font-size:0.75rem;font-weight:600;">🧾 영수증 인증</span>'
-    +'</div>'
-    +'<div style="font-size:1.4rem;color:#f5a623;margin-bottom:12px;">'+stars+'</div>'
-    +'<div style="background:var(--teal-light);border-radius:10px;padding:14px;margin-bottom:16px;">'
-    +'<div style="font-size:1rem;font-weight:700;color:var(--teal);margin-bottom:8px;">🏥 '+r.hospitalName+'</div>'
-    +'<div style="display:flex;gap:24px;font-size:0.82rem;">'
-    +'<div><span style="color:var(--mid);">시술</span><br><strong>'+r.treatment+'</strong></div>'
-    +'<div><span style="color:var(--mid);">실제 금액</span><br><strong style="color:var(--accent);">'+r.amount+'원</strong></div>'
-    +'</div></div>'
-    +'<div style="line-height:1.8;font-size:0.95rem;padding:18px;background:#fafafa;border-radius:10px;border-left:3px solid var(--teal);">'+r.content+'</div>'
-    +(r.receiptImg ? '<div style="margin-top:16px;"><img src="'+r.receiptImg+'" style="width:100%;max-height:280px;object-fit:contain;border-radius:10px;border:1px solid var(--line);"><div style="font-size:0.75rem;color:var(--verified);margin-top:6px;font-weight:600;">✅ 영수증 인증 완료</div></div>' : '')
-    +'</div>';
-  document.getElementById('listView').style.display = 'none';
-  document.getElementById('detailView').style.display = 'block';
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-
-function loadReviews() {
-  _reviews = getReviews().filter(function(r){ return r.status === 'approved'; });
-  var grid = document.getElementById('reviewGrid');
-  var empty = document.getElementById('emptyReview');
-  if (!grid) return;
-  if (_reviews.length === 0) {
-    grid.innerHTML = '';
-    if (empty) empty.style.display = 'block';
-    return;
-  }
-  if (empty) empty.style.display = 'none';
-  var clr = ['#fef3f0,#c84b2f','#e8f5ee,#2a7a4b','#fff8e0,#b8932a','#f0e8fe,#6a3fa8','#e8f0fe,#1a5fce'];
-  grid.innerHTML = _reviews.map(function(r) {
-    var stars = '★'.repeat(r.rating||0)+'☆'.repeat(5-(r.rating||0));
-    var c = clr[r.id % clr.length].split(',');
-    var av = r.nickname ? r.nickname.charAt(0) : '익';
-    return '<div class="review-card" style="cursor:pointer;" data-rid="'+r.id+'" onclick="goDetail(this.dataset.rid)">'+
-      '<div class="review-top"><div class="reviewer-info">'+
-      '<div class="avatar" style="background:'+c[0]+';color:'+c[1]+'">'+av+'</div>'+
-      '<div><div class="reviewer-name">'+(r.nickname||'익명')+'</div>'+
-      '<div class="reviewer-sub">'+(r.region||'')+' · '+(r.gender||'')+'</div></div></div>'+
-      '<div class="receipt-verified">🧾 영수증 인증</div></div>'+
-      '<div style="color:#f5a623;font-size:1rem;margin:8px 0;">'+stars+'</div>'+
-      '<div style="font-weight:700;color:var(--teal);margin-bottom:6px;">'+r.hospitalName+'</div>'+
-      '<div class="review-text">'+r.content+'</div>'+
-      '<div class="review-cost-box">'+
-      '<div class="cost-row"><span class="cost-label">시술명</span><span class="cost-value">'+r.treatment+'</span></div>'+
-      '<div class="cost-row" style="margin-top:4px"><span class="cost-label">실제 금액</span><span class="cost-value" style="color:var(--accent);font-weight:700">'+r.amount+'원</span></div>'+
-      '</div><div style="font-size:0.72rem;color:#aaa;margin-top:8px;">'+(r.date||'')+' 등록</div>'+
-      '</div>';
-  }).join('');
-}
-
-document.addEventListener('DOMContentLoaded', loadReviews);
-</script>
-
+<p>헤어트루스는 일반 정보를 제공합니다. 진단과 치료 결정은 의료진과 상담하세요.</p>
+<p>오픈채팅과 설문에 영수증 사진이나 진료기록을 올리지 마세요.</p>
+<details class="diagnostics">
+<summary>이 탭의 이용 횟수 확인</summary>
+<p>직접 켜면 페이지 열기와 기능별 이용 횟수만 이 탭에 남아요. 검색어, 병원명, 금액은 기록하지 않고 외부로 전송하지 않아요. 끄거나 탭을 닫으면 지워져요.</p>
+<button data-count-toggle aria-pressed="false">횟수 기록 시작</button>
+<p data-count-status role="status">
+</p>
+<ul data-count-list hidden>
+</ul>
+</details>
+</div>
+</footer>
+<dialog aria-labelledby="dialogTitle">
+<div class="bar">
+<h2 id="dialogTitle">상담 준비하기</h2>
+<button data-close aria-label="상담 준비 닫기">닫기</button>
+</div>
+<p>병원에 가져갈 질문을 정리해요. 답변은 이 창을 닫으면 사라집니다.</p>
+<div id="steps" aria-live="polite">
+</div>
+</dialog>
 </body>
 </html>

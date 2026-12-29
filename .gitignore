@@ -2,3 +2,19 @@ index-redesign.html
 _to_delete/
 _backup/
 team-output/
+
+node_modules/
+*.sqlite*
+*.key
+.hairtruth-local/
+.env
+
+.env.*
+*.pfx
+*.pem
+*.htbackup
+.hairtruth-stage/
+
+# 연습 화면에는 병원명과 예시 금액이 보인다. 결과는 글로 남기고 캡처는 PC에만 보관한다.
+server/registration-20261229.png
+server/ui-review-20261229.png

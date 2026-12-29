@@ -1,0 +1,24 @@
+<!-- 첫 화면에서 본 영수증 모양을 이어 쓴다. 아래 예시는 회원 자료를 불러오지 않는다. -->
+<div class="receiptStart">
+  <div class="receiptLead">
+    <h2>영수증 접수</h2>
+    <!-- 영수증을 올리는 것만으로 후기 검수가 시작되지는 않는다. -->
+    <p class="introText">영수증은 비공개로 접수돼요.<br>후기를 남기려면 ‘내 접수 내역’에서 검수를 요청하세요.</p>
+    <p data-service class="editingHint">화면을 나가면 사진과 동의가 지워져요.</p>
+    <div class="choosePhoto"><!--PHOTO_CHOICE--></div>
+    <small class="fileHint">JPG·PNG 한 장 · 최대 12MB, 2천만 화소</small>
+  </div>
+  <!-- 노출되면 안 되는 부분을 글 대신 검은 막대로 보여 준다. -->
+  <aside class="sampleSlip" aria-label="개인정보를 가린 영수증 예시">
+    <div class="slipTitle"><b>진료비 영수증</b><span>가림 예시</span></div>
+    <!-- 휴대폰에서도 남길 정보와 검게 가릴 정보를 한 장에서 비교하게 한다. -->
+    <dl>
+      <div><dt>의료기관</dt><dd>○○피부과</dd></div>
+      <div><dt>결제일</dt><dd>2026. 01. 15.</dd></div>
+      <div class="slipAmount"><dt>납부한 금액</dt><dd>○○,○○○원</dd></div>
+      <div><dt>환자명</dt><dd class="redaction" aria-label="가림"></dd></div>
+      <div><dt>연락처</dt><dd class="redaction" aria-label="가림"></dd></div>
+    </dl>
+    <p>병원명·결제일·금액은 보이게 남겨 주세요.</p>
+  </aside>
+</div>

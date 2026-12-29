@@ -1,0 +1,6 @@
+# Windows 명령 처리기가 한글 안내를 잘못 나누지 않도록 한다.
+*.cmd text eol=crlf
+
+# 내려받은 학습 자료와 실행 엔진은 줄바꿈을 손대면 검증값이 바뀌므로 원래 바이트 그대로 보관한다.
+server/vendor/ocr/kor.traineddata binary
+server/vendor/ocr/tesseract-core-lstm.wasm.js binary

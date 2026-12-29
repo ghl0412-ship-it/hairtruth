@@ -3,6 +3,40 @@
   "private": true,
   "version": "0.1.0",
   "scripts": {
-    "test": "node scripts/static-check.mjs"
+    "render": "node scripts/render.mjs",
+    "test": "node scripts/static-check.mjs && node --check shared.js && node scripts/check-pages.mjs",
+    "start": "node server/app.cjs",
+    "test:free": "node server/check-free.cjs",
+    "test:free-ui": "node server/browser-check.cjs --pg",
+    "check:seoul": "node server/seoul.cjs --check",
+    "test:seoul": "node server/browser-check.cjs --seoul",
+    "test:cloud": "node server/check-cloud.cjs",
+    "test:care": "node server/care-ocr-test.cjs && node server/check-care-photo.cjs && node server/check-care-db.cjs && node server/check-care.cjs && node server/check-care-preview.cjs",
+    "test:receipts": "node server/check-care-print.cjs --cross && node server/check-care-holdout.cjs",
+    "test:ops": "node server/check-care-operations.cjs && node server/check-receipt-lab.cjs",
+    "preview:care": "node server/care-preview.cjs",
+    "preview:step3": "node server/care-preview.cjs --step3",
+    "test:step3": "node server/check-service-db.cjs && node server/check-comparison.cjs && node server/check-step3.cjs",
+    "test:preflight": "node server/check-release.cjs",
+    "test:social": "node server/check-social-provider.cjs && node server/check-social-login.cjs && node server/check-social-screen.cjs",
+    "test:korean": "node server/check-pretrained.cjs && node server/check-reader-ui.cjs",
+    "test:receipt-local": "node server/check-real-receipt.cjs",
+    "test:receipt-public": "node server/check-public-receipts.cjs",
+    "test:receipt-samples": "node server/check-receipt-samples.cjs",
+    "prepare:release": "node server/prepare-release.cjs",
+    "preview:free": "node server/stage.cjs free",
+    "stage:init": "node server/stage.cjs init",
+    "stage": "node server/stage.cjs",
+    "stage:backup": "node server/recovery.cjs",
+    "test:stage-ui": "node server/browser-check.cjs --stage",
+    "test:stage": "node server/check-stage.cjs",
+    "test:server": "node server/check.cjs",
+    "test:account": "node server/browser-check.cjs"
+  },
+  "dependencies": {
+    "sharp": "0.35.5"
+  },
+  "engines": {
+    "node": ">=24.15.0"
   }
 }

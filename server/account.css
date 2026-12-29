@@ -1,0 +1,43 @@
+body{background:var(--cream)}
+.inside{max-width:660px;padding-top:32px}
+form,article{padding:24px;background:white;border:1px solid var(--line);border-radius:8px;margin:14px 0 24px}
+label,small{display:block}
+label{font-weight:600;margin-top:12px}
+small{color:var(--mid);font-size:14px}
+input:not([type=checkbox]){display:block;margin:8px 0;width:100%;padding:10px;border:1px solid var(--line);border-radius:5px;font:inherit;min-width:0}
+.consent{font-weight:400;display:flex;gap:10px;align-items:start}
+input[type=checkbox]{flex:none;width:19px;height:19px}
+form button,#notice{margin-top:20px}
+#message{color:#1b5e53;font-weight:600;scroll-margin-top:96px}
+#message.error{color:#942b19}
+article img{display:block;margin:auto;max-width:100%;max-height:480px}
+article .actions{margin:10px 0}
+article{padding:16px}
+@media(max-width:440px){form{padding:14px}.choices button{min-width:0}}
+
+.choices{display:flex;gap:0;margin-bottom:0;border-bottom:1px solid var(--line)}
+.choices button{flex:1;border:0;border-radius:0;background:none;color:var(--mid)}
+.choices button[aria-pressed=true]{color:var(--ink);background:white;box-shadow:inset 0 -3px var(--accent);font-weight:700}
+.pass{display:flex;align-items:center;gap:8px}
+.pass button{margin:0;flex:none}
+#member .bar{flex-wrap:wrap;gap:8px;padding:10px 0}
+#who{margin-right:auto}
+#message:not(:empty){padding:12px 14px;border-left:3px solid currentColor;background:white;margin:16px 0}
+#feedback{color:var(--teal)}
+#feedback.error{color:#942b19}
+#preview{margin:16px 0}
+#preview img,dialog img{display:block;max-width:100%;max-height:40dvh;margin:12px auto}
+#preview button{margin:0}
+dialog{padding:24px}
+#send{width:100%}
+#send:disabled{color:#555;background:#eee}
+#settings{padding-top:20px}
+#settings summary{color:#942b19}
+article p{font-size:14px}
+article strong{color:var(--teal)}
+article:focus{outline:2px solid var(--teal)}
+body.locked #member,body.locked dialog{visibility:hidden}
+article.fresh{border-left:4px solid var(--teal)}
+
+article select{font:inherit;width:100%;max-width:100%;padding:10px 5px;background:white;color:var(--ink);border:1px solid var(--line)}
+article label{display:block;margin:12px 0} article button{margin:4px 5px 4px 0} #desk{border-bottom:2px solid var(--teal);padding-bottom:18px} article input[type=checkbox]{width:20px;height:20px;vertical-align:middle} article{min-width:0;overflow-wrap:anywhere} article img{height:auto}

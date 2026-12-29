@@ -1,0 +1,333 @@
+/* 검수자도 회원과 같은 방식으로 한 번에 하나의 메뉴만 연다. */
+.branded #member[data-panel]:not([data-panel="submission"]) #submission,
+.branded #member[data-panel]:not([data-panel="history"]) #history,
+.branded #member[data-panel]:not([data-panel="comparison"]) :is(#comparison,.moreReviews){display:none}
+/* 상단은 홈의 검은 배경, 64px 메뉴, 좌우 5% 여백을 그대로 쓴다. */
+html.branded{--warm:#f0e8d5;--verified:#2a7a4b;--verified-bg:#e8f5ee;--gutter:max(5%,(100% - 1360px)/2)}
+.branded header .bar{display:none}
+.branded.practice header .bar{
+  display:flex;width:100%;min-height:42px;gap:16px;justify-content:center;flex-wrap:nowrap;
+  background:linear-gradient(90deg,var(--ink),#2a1a14);padding:0 5%;
+}
+.branded header .bar em{background:var(--accent);font-size:.72rem;line-height:1.6;padding:2px 8px;border-radius:9px;color:white;margin:0;white-space:nowrap}
+.branded header .bar span{font-size:.78rem;color:#e7d8ce}
+.branded header .bar #switchRole{min-height:40px;padding:0;font-size:.8rem;text-decoration:underline;text-underline-offset:4px;color:var(--accent-soft)}
+.branded .bar #switchRole:before{display:none}
+.branded header .memberTop{width:90%;margin:auto;display:flex;align-items:center;gap:clamp(24px,3vw,48px);min-height:64px}
+.branded .memberBrand{margin-right:auto;white-space:nowrap;text-decoration:none;color:var(--cream)}
+.branded .memberBrand b{font:400 1.3rem/1.6 'Noto Serif KR',serif}
+.branded .memberBrand span{color:var(--accent-soft)}
+.branded header .quick,.branded header .accountLine{margin:0;display:flex;align-items:center;gap:clamp(18px,2.1vw,30px)}
+.branded header .accountLine{gap:18px}
+.branded header .quick button,.branded header #account,.branded header #logout{font-size:.86rem;font-weight:400;letter-spacing:normal;color:#d6d1cc}
+.branded header .quick button{padding:0;border-radius:0;position:relative;white-space:nowrap}
+.branded header .quick button[aria-current],.branded header .quick button:hover{color:var(--accent-soft)}
+.branded header .quick button[aria-current]:after{content:"";position:absolute;bottom:1px;left:0;right:0;height:2px;background:var(--accent)}
+.branded header #account{max-width:16ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#b8b0a6;font-size:.8rem}
+.branded header #logout{padding:6px 16px;border:1px solid #555;border-radius:4px;min-height:38px}
+.branded header #logout:hover{border-color:var(--cream);color:white}
+.branded header :focus-visible,.branded .receiptStart :focus-visible{outline-color:var(--cream)}
+.branded main:has(#member:not([hidden])){display:flex;width:100%;max-width:none;padding:0 0 40px}
+.branded #member{display:block}
+.branded main:has(#member:not([hidden])) :is(.memberLinks,#dataNotice,footer),
+.branded #member>:is(#settings,#reviewAccess,#review,.moreReviews){
+  width:min(90%,1360px);max-width:none;margin:0 auto;
+}
+.branded #member>#settings{margin-top:26px;padding-top:12px}
+.branded #settings #manage,.branded #member~footer{font-size:.85rem;color:var(--mid);font-weight:400}
+.branded #settings #withdrawForm{max-width:480px;margin:0 0 20px}
+.branded main:has(#member:not([hidden])) .memberLinks{gap:22px}
+.branded main:has(#member:not([hidden])) :is(.memberLinks a,#dataNotice summary,footer){font-size:.82rem;font-weight:400}
+.branded main:has(#member:not([hidden])) footer{padding:8px 0}
+.branded #message:not(:empty){margin:0;padding:10px var(--gutter);background:var(--warm);font-size:.9rem}
+.branded #message.quietUpdate{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0;padding:0}
+.branded #member>:is(#submission,#history,#comparison){padding:0;margin:0;border:0;outline-offset:-3px}
+.branded #member :is(#submission,#history,#comparison) h2{font:700 clamp(1.6rem,2.5vw,2rem)/1.4 'Noto Serif KR',serif;color:var(--cream);letter-spacing:normal}
+
+/* 사진을 고르기 전에는 접수 버튼과 가림 예시만 나란히 둔다. */
+.branded .receiptStart{
+  background:radial-gradient(circle at 89% 0%,#32211d,transparent 25%),var(--ink);
+  color:var(--cream);padding:48px 5% 54px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:60px;
+}
+.branded #member #submission .receiptLead h2{font-size:clamp(2rem,3.5vw,2.8rem);line-height:1.35}
+.branded #submission .receiptLead p{margin:18px 0 0;color:#d6d1cc;font-size:.95rem;line-height:1.8;word-break:keep-all}
+.branded #submission .choosePhoto{margin-top:30px}
+.branded #submission #pick,.branded #submission #practiceSample{
+  position:relative;inset:auto;display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:white;
+  font-size:.9rem;font-weight:500;line-height:1.6;margin:0;padding:13px 28px;border-radius:6px;border:0;cursor:pointer;min-height:50px;
+}
+.branded #submission #pick:hover,.branded #submission #practiceSample:hover{background:#a83d24}
+.branded #submission #file{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:pointer}
+.branded #submission #pick:focus-within{outline:2px solid white;outline-offset:4px}
+.branded #submission .fileHint{margin-top:10px;color:#c5beb6;font-size:.8rem}
+.practice.branded .fileHint{display:none}
+/*  홈페이지의 영수증처럼 종이 아래는 잘라낸 모양으로 마감한다. */
+.branded .sampleSlip{
+  width:min(100%,360px);justify-self:center;transform:rotate(-1.6deg);color:var(--ink);background:var(--cream);padding:24px 26px 30px;
+  mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%;
+}
+.branded .sampleSlip :is(.slipTitle,dl div){display:flex;align-items:center;justify-content:space-between;gap:12px}
+.branded .slipTitle b{font:700 1.04rem 'Noto Serif KR',serif}
+.branded .slipTitle span{padding:2px 8px;border:1px solid var(--line);color:var(--mid);font-size:.74rem;border-radius:3px}
+.branded .sampleSlip dl{border-block:1px dashed var(--mid);padding:14px 0;margin:14px 0 0;display:grid;gap:7px;font-size:.87rem}
+.branded .sampleSlip dt{color:var(--mid)}
+.branded .sampleSlip dd{margin:0;font-variant-numeric:tabular-nums}
+.branded .redaction{width:70px;height:.82em;background:var(--ink);border-radius:2px}
+.branded dl div:last-child .redaction{width:106px}
+.branded .sampleSlip .slipAmount{padding-bottom:9px;margin-bottom:2px;border-bottom:1px solid var(--line)}
+.branded .sampleSlip .slipAmount :is(dt,dd){font-weight:550;color:var(--ink)}
+.branded #submission .sampleSlip p{margin:0;padding-top:10px;color:var(--teal);font-size:.84rem;line-height:1.65}
+.branded #submission .recentList,.branded #member #upload{width:min(90%,1360px);margin:40px auto}
+.branded .recentList .row{align-items:center}
+.branded #member .recentList h3{font:700 1.4rem/1.5 'Noto Serif KR',serif}
+.branded #showAllReceipts{padding:0;font-weight:500;font-size:.9rem;color:var(--ink);text-decoration-color:var(--accent)}
+.branded #recentReceipts{margin-top:12px;border-top:1px solid var(--ink)}
+.branded #recentReceipts>p{padding:28px 0;font-size:.92rem}
+.branded .recentLine{display:grid;align-items:center;grid-template-columns:1.3fr 1fr 1fr 110px;gap:18px;padding:19px 0;border-bottom:1px solid var(--line)}
+.branded .recentLine strong{font-weight:550;font-size:.98rem}
+.branded .recentLine small{margin:0;font-size:.85rem}
+.branded .recentAmount{font:500 1rem/1.5 'DM Mono',monospace;text-align:right}
+.branded #recentReceipts .recentAmount .action{min-height:44px;padding:0;font:500 .9rem/1.6 'Noto Sans KR',sans-serif}
+.branded #member :is(.recentLine,#items article) .badge{background:var(--warm);color:var(--mid);font-size:.78rem;line-height:1.6;font-weight:500;padding:4px 9px;justify-self:end;border-radius:4px}
+/* 최근 접수와 전체 내역에 같은 색을 쓰고 글자로도 상태를 표시한다. */
+.branded #member :is(.recentLine,#items article)[data-state=approved] .badge{color:#216439;background:var(--verified-bg)}
+.branded #member :is(.recentLine,#items article)[data-state=pending] .badge{color:var(--teal);background:#e0f0f0}
+.branded #member :is(.recentLine,#items article)[data-state=rejected] .badge{color:#973823;background:#f9e7df}
+/* 사진을 선택하면 큰 예시를 접고, 사진과 동의를 나란히 놓는다. */
+.branded #submission:has(#upload:not([hidden])) :is(.sampleSlip,.fileHint,.recentList){display:none}
+.branded #submission:has(#upload:not([hidden])) .receiptStart{display:block;padding:36px 5% 32px}
+.branded #submission:has(#upload:not([hidden])) .receiptLead{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:24px}
+.branded #member #submission:has(#upload:not([hidden])) h2{font-size:2rem}
+.branded #submission .receiptLead .editingHint{grid-column:1;margin-top:8px;font-size:.88rem}
+.branded #submission:has(#upload:not([hidden])) .choosePhoto{grid-row:1/3;grid-column:2;margin:0}
+.branded #submission:has(#upload:not([hidden])) :is(#practiceSample,#pick){padding:8px 16px;min-height:44px;background:transparent;color:var(--cream);border:1px solid #706a62}
+.branded #member #upload{align-items:start;gap:clamp(28px,5vw,76px)}
+.branded #upload .paper h3,.branded #upload label[for=clinic]{font:700 1.2rem/1.6 'Noto Serif KR',serif;color:var(--ink);margin:0}
+.branded #upload #clinic{margin-top:12px}
+.branded #upload #clinicAddress:empty{display:none}
+/* 남길 항목과 가릴 항목을 한 줄씩 구분한다. 두 줄로 넘어가도 제목 밑에 본문이 붙지 않는다. */
+.branded #member #upload #maskHelp{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:12px 0;word-break:keep-all}
+.branded #upload #maskHelp strong{color:var(--ink);font-weight:600}
+.branded #upload #maskHelp strong:first-child{color:var(--teal)}
+.branded #upload .maskTools{gap:10px}
+.branded #upload .maskTools button{font-size:.88rem;font-weight:500;min-height:44px}
+.branded #member #upload .agree{font-size:.94rem;padding:14px 0;font-weight:500}
+.branded #member #upload :is(small,p){font-size:.86rem;line-height:1.7}
+.branded #upload .agree small{margin-top:6px}
+.branded #member #upload .storage{margin:10px 0 0}
+.branded #member #send{background:var(--teal);margin:12px 0 0}
+.branded #member #send:hover{background:#1c5457}
+
+/* 내역과 비교의 제목은 기존 후기 페이지와 같은 검은 띠에 둔다. */
+.branded #member #history>.row,.branded #member #comparison .cp-heading{
+  padding:40px 5% 28px;background:var(--ink);color:var(--cream);align-items:center;justify-content:space-between;flex-direction:row;gap:12px;
+}
+.branded #member #comparison .cp-heading{padding-bottom:10px}
+.branded #member #comparison>.cp-note{margin:0;padding:0 5% 28px;color:#c5beb6;background:var(--ink);font-size:.9rem;line-height:1.75}
+.branded #member #comparison>.cp-note a{color:var(--accent-soft)}
+.branded #member :is(#refresh,#catalogRefresh){color:var(--cream);padding:6px 14px;border:1px solid #555;border-radius:4px;font-size:.85rem;font-weight:400;min-height:38px;text-decoration:none}
+.branded #member :is(#refresh,#catalogRefresh):hover{border-color:var(--cream)}
+.branded #history>div[data-service],.branded #history :is(#items,#view){width:min(90%,1360px);margin:0 auto}
+.branded #history>div[data-service]{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:26px 0 0}
+.branded #member #historyCounts{margin:0;gap:8px 20px}
+.branded #member #historyCounts div{font-size:.9rem}
+.branded #history .historyTools{margin:0 0 0 auto;gap:16px;flex-direction:row}
+.branded #historyFilter{width:auto;min-width:130px;font-size:.88rem}
+.branded #history #historyTotal{font-size:.88rem;font-weight:500}
+.branded #member #blankHistory{padding:26px 0;border-block:1px solid var(--line);width:100%}
+.branded #member #items article{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:24px 28px;margin:18px 0 0}
+.branded #member #items article>small:first-child{display:block;margin:0 0 6px;font-size:.8rem;padding-right:5rem}
+.branded #member #items h3{font:700 1.16rem/1.55 'Noto Serif KR',serif;margin:0 0 10px}
+.branded #member #items :is(p,small){font-size:.87rem;line-height:1.7}
+.branded #member #items .bill{display:flex;gap:4px 18px;align-items:baseline;justify-content:space-between;flex-wrap:wrap;background:var(--warm);border-radius:8px;margin:12px 0;padding:14px 16px}
+.branded #member #items .bill strong{font:600 1rem/1.6 'Noto Sans KR',sans-serif;color:var(--ink)}
+.branded #member #items .bill p{margin:0}
+.branded #member #items .action{font-size:.85rem;font-weight:500;padding:6px 0;margin:0;text-underline-offset:4px;min-height:38px}
+.branded #member #items .remove{position:absolute;top:16px;right:28px;color:var(--mid)}
+.branded #member #items .remove:hover{color:var(--accent)}
+.branded #member #items .showPhoto{display:inline-flex;align-items:center;margin-left:18px}
+.branded #member #items article:has(.showPhoto)>small:not(:first-child){display:inline}
+.branded #member #items .reviewDraft{margin:12px 0 0;padding:6px 0 0;border-top:1px dashed var(--line)}
+.branded #member #items .reviewDraft summary{font-size:.96rem;padding:10px 0 6px;min-height:44px}
+.branded #member #items .reviewDraft[open] summary{color:var(--ink)}
+.branded #items .reviewFields{gap:0 16px;margin-bottom:12px}
+.branded #items .reviewFields label{min-width:0}
+/* 작성 중인 글과 동의 항목을 한 화면에서 대조하고 작은 화면에서는 글부터 읽는다. */
+.branded #items .reviewDraft{container-type:inline-size}
+.branded #items .reviewPermission{border-top:1px solid var(--line);padding-top:2px}
+/* 정정한 병원은 동의 바로 위에서 원래 병원과 대조한다. 좁은 화면의 긴 이름도 잘리지 않는다. */
+.branded #items .clinicCorrection{display:block;color:var(--teal);font-size:.92rem;margin-top:12px;overflow-wrap:anywhere}
+.branded #member #items .reviewNext{display:block;margin:10px 0 0;color:var(--mid);word-break:keep-all}
+.branded #member #items .reviewError{color:#973823;font-size:.9rem;font-weight:550;margin:6px 0 14px}
+.branded #member #items [aria-invalid=true]{outline:2px solid #973823;outline-offset:2px}
+@container (min-width:780px){
+  .branded #items .reviewForm{
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,3vw,48px);
+  }
+  .branded #items .reviewPermission{
+    padding:0 0 0 clamp(22px,3vw,48px);border-top:0;border-left:1px solid var(--line);
+  }
+}
+/* 직접 쓴 후기는 영수증 옆에서 시작하고, 본인 내역에서 같은 모양으로 다시 확인한다. */
+.branded .writeReview{margin:18px 0 16px;min-width:0}
+.branded .writeReview label{display:block;margin:0 0 8px;font-size:.92rem;font-weight:550}
+.branded #member .writeReview textarea{box-sizing:border-box;display:block;width:100%;min-height:98px;resize:vertical;padding:12px 14px;font:400 1rem/1.65 'Noto Sans KR',sans-serif;color:var(--ink);background:var(--paper);border:1px solid #c7bfaf;border-radius:7px}
+.branded #member .writeReview textarea:focus{outline:2px solid var(--teal);outline-offset:1px}
+.branded #member .writeReview textarea::placeholder{color:#746e66;font-size:.9rem}
+/* 작은 휴대폰에서도 글자 수가 입력칸 바깥으로 밀려나지 않게 한다. */
+.branded #member .reviewHints{display:flex;gap:2px 10px;flex-wrap:wrap;justify-content:space-between;margin-top:6px}
+.branded #member .reviewHints small{min-width:0;overflow-wrap:anywhere}
+.branded #member .writeReview .reviewHints .charCount{flex:none;margin-left:auto}
+.branded #member .writeReview :is(small,.charCount){margin:0;font-size:.81rem;line-height:1.6;color:var(--mid)}
+.branded .charCount{white-space:nowrap;font-variant-numeric:tabular-nums}
+/* 접수에 문제가 있었을 때만 복구 버튼이 보인다. 긴 안내와 버튼은 휴대폰에서 다음 줄로 나눈다. */
+.branded #member .writeReview .charCount.tooLong{color:#973823;font-weight:600}
+.branded #history .draftNotice{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 14px;margin:14px auto 0;padding:12px 16px;width:min(90%,1360px);background:var(--warm)}
+.branded #member #history .draftNotice p{margin:0;font-size:.9rem}
+.branded #history .draftNotice .action,.branded #member .writeReview .restoreReview,.branded #member #items .restoreReview{color:var(--teal);min-height:44px;margin:0;padding:6px 0;font-size:.9rem;font-weight:500}
+.branded #member #items .restoreReview{display:block}
+/* 접수 직후에도 병원명과 ‘비공개 접수’ 상태가 입력칸 위에 보이게 한다. */
+.branded .reviewDraft{scroll-margin-top:min(180px,24vh)}
+.reviewCopy{white-space:pre-wrap;overflow-wrap:anywhere}
+.branded #items .reviewFields label{font-size:.88rem;font-weight:500}
+.branded #items .reviewDraft .agree{margin:14px 0}
+.branded #items .reviewDraft .agreementInfo{font-size:.9rem;max-width:74ch;font-weight:550}
+.branded #member #items .feedback{margin:14px 0 0;min-height:46px;width:100%;max-width:none}
+.branded #history #ownPhoto{margin:20px auto 10px;display:block}
+.branded #history #closePhoto{display:block;margin:auto}
+
+/* 왼쪽에서 병원을 고르면 오른쪽 표에 결제 항목을 같은 순서로 보여 준다. */
+.branded #member #comparison .cp-layout{width:min(90%,1360px);margin:36px auto;display:grid;grid-template-columns:minmax(300px,36%) 1fr;gap:clamp(36px,5vw,76px);align-items:start}
+.branded #comparison .cp-picker>.cp-line:first-child{margin-bottom:6px}
+/* 작은 그림은 글씨와 같은 색을 따른다. 검색칸에서 돋보기를 눌러도 바로 입력할 수 있다. */
+.branded .toolIcon{vertical-align:-.19em;margin-right:6px;flex:none;pointer-events:none}
+.branded .clinicLookup{position:relative}
+.branded .clinicLookup .toolIcon{position:absolute;top:50%;left:13px;transform:translateY(-50%);color:var(--mid)}
+.branded #member #comparison .clinicLookup:has(svg) #clinicSearch{padding-left:38px}
+/* 검수자가 요청한 경우에만 금액 옆에 후보를 보여 준다. 좁은 화면에서는 아래 줄로 보낸다. */
+.branded #case #priceReview .readTools{display:flex;gap:3px 14px;align-items:center;flex-wrap:wrap;font-size:.88rem}
+.branded #case #priceReview .readTools[hidden]{display:none}
+.branded #case #priceReview .readTools button{padding:4px 0;font-size:.88rem;min-height:40px;color:var(--teal)}
+.branded #case #priceReview .readTools span{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media(max-width:400px){
+  /* 버튼 이름이 두 줄로 꺾일 경우 그림보다 문구를 우선한다. */
+  .branded :is(#undoMask,#autoMask,#catalogRefresh,#refresh) .toolIcon{display:none}
+}
+.branded #member #comparison #clinicSearch{font-size:.9rem;background:var(--paper);border:1px solid var(--line);margin:0;border-radius:8px;padding:12px 14px}
+.branded #member #comparison .cp-line label,.branded #comparison #comparisonClear{font-size:.85rem;font-weight:500}
+.branded #comparison .cp-picker>.cp-line p{font-size:.84rem}
+.branded #comparison .cp-picker .cp-grid{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--ink)}
+/* 병원 이름 앞에 선택 표시를 둬 색을 구별하기 어려워도 선택 여부를 알 수 있다. */
+.branded #member #comparison .cp-choice{position:relative;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:14px 12px 14px 44px;background:none;font-size:.95rem;font-weight:500;scroll-margin-top:64px}
+.branded #comparison .cp-choice:before{content:"";position:absolute;left:12px;top:18px;width:16px;height:16px;border-radius:4px;border:1px solid var(--mid)}
+.branded #comparison .cp-choice[aria-pressed=true]:before{background:var(--teal);border-color:var(--teal)}
+.branded #comparison .cp-choice[aria-pressed=true]:after{content:"";position:absolute;left:18px;top:21px;width:5px;height:9px;border:solid white;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.branded #member #comparison .cp-choice[aria-pressed=true]{background:var(--warm);box-shadow:inset 3px 0 var(--accent)}
+.branded #member #comparison .cp-choice:not(:disabled):hover{background:var(--paper)}
+.branded #member #comparison .cp-choice small{font-size:.84rem;margin-top:4px}
+.branded #member #comparison .cp-choice .cp-meta{font-size:.82rem;font-weight:500;color:var(--mid)}
+.branded #member #comparison .cp-choice[aria-pressed=true] .cp-meta{color:var(--teal)}
+.branded #member #comparison .cp-jump{display:none}
+.branded #comparison .cp-result{scroll-margin-top:20px}
+.branded #member #comparison .cp-table{border-collapse:separate;border-spacing:0}
+.branded #member #comparison .cp-table caption,.branded #member #comparison h3{font:700 1.18rem/1.6 'Noto Serif KR',serif;letter-spacing:normal;color:var(--ink);margin:6px 0 14px}
+.branded #member #comparison .cp-table thead{background:var(--ink);color:var(--cream)}
+.branded #member #comparison .cp-table thead th{font-size:.87rem;font-weight:500}
+.branded #member #comparison .cp-table thead th:first-child{border-radius:9px 0 0 0}
+.branded #member #comparison .cp-table thead th:last-child{border-radius:0 9px 0 0}
+.branded #member #comparison .cp-table :is(th,td){padding:14px 16px;border-bottom:1px solid var(--line)}
+.branded #member #comparison .cp-table tbody th{font-weight:500}
+.branded #member #comparison .cp-table td{font-size:1rem;font-weight:550}
+.branded #member #comparison .cp-table td.cp-blank{font-size:.83rem;font-weight:400}
+.branded #member #comparison .cp-table tbody tr:hover{background:var(--warm)}
+.branded #member #comparison .cp-table small{display:inline;margin-left:8px}
+.branded #member #comparison .cp-tips{margin:14px 0 24px;font-size:.82rem;line-height:1.75}
+.branded #member #comparison [data-reviews-for]{border:1px solid var(--line);padding:18px 22px;background:var(--paper);border-radius:12px;margin:14px 0 0}
+.branded #member #comparison [data-reviews-for] h3{font-size:1rem;margin:0}
+.branded #member #comparison .cp-entry{border-top:1px dashed var(--line);margin:12px 0 0;padding-top:12px}
+.branded #member #comparison .cp-entry p{margin-top:10px;font-size:.93rem}
+.branded #member #comparison .cp-entry .action{font-size:.82rem;font-weight:400;padding:4px 0}
+.branded #member #comparison .cp-empty{margin:10px 0;line-height:1.7;font-size:.92rem}
+.branded #member #comparison .cp-result>.cp-empty:only-child{border-block:1px solid var(--line);padding:24px 0}
+/* 공개 후기가 없는 상태에는 빈 목록을 펼치는 버튼도 두지 않는다. */
+.branded #member .moreReviews:not(:has(#feed .reviewCopy)){display:none}
+.branded #member .moreReviews{padding:16px 0 0}
+.branded #member .moreReviews details{margin:0;padding:0;border-top:1px solid var(--line)}
+.branded #member .moreReviews summary{padding:12px 0;min-height:46px;font-size:.95rem;color:var(--teal)}
+.branded #member .moreReviews h2{font-size:.95rem}
+.branded #member .moreReviews .row{flex-direction:row;align-items:center}
+/* 넓은 모니터에서도 위쪽 제목과 아래 내역이 같은 선에서 시작한다. */
+@media(min-width:1512px){
+  .branded #member #history>.row,.branded #member #comparison :is(.cp-heading,.cp-note),
+  .branded .receiptStart,.branded #submission:has(#upload:not([hidden])) .receiptStart{padding-inline:var(--gutter)}
+  .branded #history #items:has(>article:not([hidden])~article:not([hidden])){
+    display:grid;grid-template-columns:1fr 1fr;column-gap:22px;align-items:start;
+  }
+}
+/* 작은 화면에서는 회원 이름과 로그아웃을 맨 위로 두고, 세 메뉴를 같은 줄에 놓는다. */
+@media(max-width:900px){
+  .branded header .memberTop{display:grid;grid-template-columns:1fr auto;gap:0 10px;padding-top:9px}
+  .branded header .accountLine{grid-column:2;grid-row:1;gap:12px}
+  .branded header #account{max-width:min(26vw,14ch);font-size:.76rem}
+  .branded header #logout{font-size:.8rem;min-height:36px;padding:5px 10px}
+  .branded header .quick{grid-column:1/-1;grid-row:2;justify-content:space-between;gap:6px;margin-top:6px;padding:4px 0}
+  .branded header .quick button{font-size:.9rem}
+  .branded .receiptStart{gap:28px;grid-template-columns:1.15fr 1fr;padding-block:36px 42px}
+  .branded .sampleSlip{padding:20px}
+  .branded #member #history>.row,.branded #member #comparison .cp-heading{padding-top:28px}
+  .branded #member #comparison .cp-layout{display:block;margin:22px auto}
+  .branded #member #comparison .cp-jump{display:block;position:sticky;top:0;z-index:1;margin:0 0 12px;min-height:44px;width:100%;font-size:.9rem;border-color:var(--ink);background:var(--ink);color:var(--cream)}
+  .branded #member #comparison .cp-layout:has(#comparisonClear:disabled) .cp-jump{display:none}
+  .branded #member #comparison .cp-choice{padding:11px 10px 11px 40px}
+  .branded #comparison .cp-choice:before{top:15px}
+  .branded #comparison .cp-choice[aria-pressed=true]:after{top:18px}
+  .branded #member #comparison .cp-result{margin-top:22px}
+}
+@media(max-width:700px){
+  .branded.practice header .bar{gap:12px}
+  .branded header .bar span{display:none}
+  .branded header .memberBrand b{font-size:1.18rem}
+  .branded .receiptStart{display:block;padding:34px 5% 38px}
+  .branded #submission .receiptLead p{font-size:.91rem;margin-top:12px}
+  .branded #submission .choosePhoto{margin-top:22px}
+  .branded #submission #pick,.branded #submission #practiceSample{font-size:.9rem;padding:12px 22px;min-height:46px}
+  /* 휴대폰 화면에서는 같은 예시를 짧게 그려 실제 내역이 아래로 밀리지 않게 한다. */
+  .branded .sampleSlip{transform:none;margin-top:22px;width:100%;max-width:none;padding:16px 18px 24px}
+  .branded .sampleSlip dl{margin:10px 0 0;padding:10px 0;gap:6px}
+  .branded #submission .recentList,.branded #member #upload{margin:24px auto}
+  .branded #member .recentList h3{font-size:1.15rem}
+  .branded #member .recentList .row{flex-direction:row;gap:8px}
+  .branded #showAllReceipts{font-size:.82rem}
+  .branded .recentLine{grid-template-columns:1fr auto;gap:6px 8px;padding:15px 0}
+  .branded .recentLine .badge{grid-row:1;grid-column:2}
+  .branded .recentLine strong{font-size:.93rem}
+  .branded .recentLine small{font-size:.78rem}
+  .branded .recentAmount{font-size:.86rem}
+  .branded #submission:has(#upload:not([hidden])) .receiptLead{display:block}
+  .branded #submission:has(#upload:not([hidden])) .choosePhoto{margin:12px 0 0}
+  .branded #member #submission:has(#upload:not([hidden])) h2{font-size:1.6rem}
+  .branded #submission:has(#upload:not([hidden])) .receiptStart{padding-block:24px}
+  .branded #member #upload .paper{margin-bottom:24px}
+  .branded #member #history>.row{padding-bottom:22px}
+  .branded #history>div[data-service]{padding:20px 0 0}
+  .branded #member #historyCounts{gap:8px 16px}
+  .branded #history .historyTools{width:100%;justify-content:space-between;align-items:center}
+  .branded #member #items article{padding:17px 16px}
+  .branded #member #items .remove{top:9px;right:16px}
+  .branded #member #items .showPhoto{margin:0;display:flex}
+  .branded #member #items .bill{display:block;padding:12px}
+  .branded #member #items .bill p{margin-top:6px;font-size:.8rem}
+  .branded #items .reviewDraft select,.branded #historyFilter{max-width:100%;font-size:1rem}
+  .branded #member #comparison #clinicSearch{font-size:16px}
+  .branded #member #comparison .cp-table :is(th,td){padding:11px 6px;font-size:.86rem}
+  .branded #member #comparison .cp-table thead th,.branded #member #comparison .cp-table tr>:first-child{font-size:.8rem}
+  .branded #member #comparison .cp-table small{display:block;margin:0}
+  .branded #member #comparison [data-reviews-for]{padding:16px}
+}
+@media(max-width:370px){
+  .branded header #account{max-width:20vw}
+  .branded header .quick button{font-size:.83rem}
+  .branded #member #items article>small:first-child{font-size:.76rem}
+  .branded #member #items .remove{font-size:.78rem}
+  .branded #member #comparison .cp-table :is(th,td){font-size:.78rem;padding:10px 3px}
+}

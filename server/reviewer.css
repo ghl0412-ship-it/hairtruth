@@ -1,0 +1,263 @@
+/* 영수증 사진과 신고 내역이 다른 메뉴 뒤에 남지 않도록 한 화면만 표시한다. */
+.branded #member:not([data-panel="review"]) #reviewAccess,
+.branded #member:not([data-panel="review"],[data-panel="issues"]) :is(#review,.reviewRetry),
+.branded #member:is([data-panel="review"],[data-panel="issues"]) #settings,
+.branded #member:not([data-panel="issues"]) :is(#issues,.opsReload),
+.branded #member[data-panel="issues"] :is(.queueHead,.queueColumns,#queue,#queueRefresh),
+.branded #member #review:has(#case:not([hidden])) :is(.queueHead,.queueColumns,#queue,#queueRefresh),
+.branded #review:has(#case[hidden]) #closeCase,
+.branded #review:has(#case:not([hidden])) .reviewTools,
+.branded #member:has(:is(#reviewAccess,#review):not([hidden])) .reviewRetry,
+.branded.staffPractice .quick:before{display:none}
+/* 연습용 임의 아이디와 로그인 설명은 검수에 쓰지 않는다. 약관과 개인정보 링크는 그대로 둔다. */
+.branded.staffPractice header #account,
+.branded main:has(#member[data-panel="review"]:not([hidden])) footer{display:none}
+.branded .reviewRetry{width:min(90%,1360px);margin:32px auto}
+.branded.staffPractice header .quick #toCompare{color:#d6d1cc}
+.branded.staffPractice header .quick #toCompare[aria-current],.branded.staffPractice header .quick #toCompare:hover{color:var(--accent-soft)}
+.branded header #lockReview{font-size:.84rem;color:var(--accent-soft);font-weight:400;text-decoration:none;padding:0;white-space:nowrap}
+.branded header #lockReview:hover{text-decoration:underline;text-underline-offset:4px}
+.branded.staffPractice header .quick #toCompare{font-size:.86rem}
+.branded #member>#review{width:100%;padding:0;margin:0;border:0}
+.branded #review .reviewTitle,.branded #review .reviewTools{
+  width:100%;margin:0;background:var(--ink);color:var(--cream);padding-inline:var(--gutter);
+  display:flex;align-items:center;flex-direction:row;flex-wrap:wrap;
+}
+.branded #review .reviewTitle{padding-top:26px;gap:14px;justify-content:space-between}
+.branded #member #review .reviewTitle h2{flex:1;min-width:0;overflow-wrap:anywhere;font:700 clamp(1.6rem,2.5vw,2rem)/1.4 'Noto Serif KR',serif;letter-spacing:normal}
+.branded #member #review .reviewTitle button{
+  color:var(--cream);border:1px solid #555;background:none;padding:6px 16px;border-radius:4px;
+  min-height:44px;font-size:.85rem;font-weight:400;text-decoration:none;white-space:nowrap;
+}
+.branded #member #review .reviewTitle button:hover{border-color:var(--cream)}
+.branded #review .reviewTools{padding-top:6px;padding-bottom:22px;gap:2px 16px}
+.branded #review .reviewTools :is(p,small,span){margin:0;color:#c5beb6;font-size:.86rem;line-height:1.75}
+.branded #review:has(#case:not([hidden])) .reviewTitle{padding-block:16px 20px}
+.branded #review :is(.queueHead,.queueColumns,#queue,#issues),.branded #member #case{width:min(90%,1360px);margin-inline:auto}
+.branded #member #review h3,.branded #member #review #priceReview>b{font:700 1.22rem/1.55 'Noto Serif KR',serif;letter-spacing:normal;color:var(--ink)}
+/* 병원명과 후기부터 읽고, 같은 줄에서 접수일과 검수 기한을 비교한다. */
+.branded #review .queueHead{padding:26px 0 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.branded #review .queueHead #queueRefresh{min-height:44px;padding:8px 4px;background:none;color:var(--teal);font-size:.9rem;font-weight:500;text-decoration:underline;text-underline-offset:5px}
+.branded #review .queueHead #queueRefresh:hover{color:var(--ink)}
+.branded #member #review .queueHead h3{font-size:1.4rem}
+/* 작은 글씨로 보이는 대기 건수는 크림색 바탕에서도 구분되도록 한 톤 진하게 쓴다. */
+.branded #review .queueHead h3 span{color:#aa3f28;font:500 1.05rem/1.5 'DM Mono','Noto Sans KR',sans-serif;margin-left:5px}
+.branded #review .queueColumns,.branded #review #queue article{
+  display:grid;grid-template-columns:minmax(0,1.7fr) minmax(150px,1fr) minmax(150px,1fr) 140px;
+  align-items:center;gap:18px;padding:19px 18px;border:0;margin:0;border-bottom:1px solid var(--line);
+}
+.branded #review .queueColumns{margin-inline:auto;padding:12px 18px;border-top:1px solid var(--ink);font-size:.83rem;background:var(--warm);color:var(--mid)}
+.branded #review #queue article:is(:hover,:focus-within){background:#fffaf180}
+.branded #member #queue .queueClinic h3{font-size:1.04rem;margin:0 0 5px;overflow-wrap:anywhere}
+.branded #review #queue article p{font-size:.89rem;margin:0;color:var(--mid);line-height:1.7}
+/* 목록에선 두 줄, 영수증을 열면 작성한 그대로 보여 준다. */
+.branded #queue .queueClinic{min-width:0}
+.branded #queue .reviewCopy{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.branded #review #queue article small{font-size:.9rem;line-height:1.6;margin:0;font-variant-numeric:tabular-nums}
+.branded #review #queue article small:last-of-type{color:var(--ink)}
+.branded #review #queue article small span{display:none}
+/* 넓은 화면의 표 머리글은 시각용이므로 각 시간의 뜻은 화면 읽기 도구에도 따로 전달한다. */
+@media(min-width:850px){
+  .branded #review #queue article small span{display:block;position:absolute;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap;overflow:hidden}
+}
+.branded #review #queue .inspect{
+  position:static;justify-self:end;min-height:44px;padding:11px 20px;background:var(--accent);color:white;
+  font-size:.88rem;font-weight:500;line-height:1.6;border-radius:6px;text-decoration:none;
+}
+.branded #review #queue .inspect:hover{background:#a83d24}
+.branded #queue>p:only-child,.branded #review #issues>small{display:block;font-size:.92rem;border-block:1px solid var(--line);padding:30px 0}
+.branded #review #queue,.branded #review #issues{margin-bottom:56px}
+/* 검수 상세 화면에서는 금액을 입력하는 동안에도 왼쪽 사진을 볼 수 있다. */
+.branded #member #review #case{margin:24px auto 44px;padding:0;border:0;background:transparent;gap:clamp(28px,4vw,60px)}
+.branded #case .evidenceTitle{display:flex;justify-content:space-between;gap:14px;align-items:baseline}
+.branded #case .evidenceTitle button{font-size:.86rem;min-width:44px;min-height:44px;padding:0;text-align:right;font-weight:500}
+.branded #member #review #case .receiptDate{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin:0 0 12px}
+.branded #case .receiptDate span,.branded #case .receiptDate small{font:500 .9rem/1.55 'Noto Sans KR',sans-serif;color:var(--mid);margin:0}
+.branded #case .receiptDate strong{font:600 1.32rem/1.55 'Noto Sans KR',sans-serif;letter-spacing:-.025em;color:var(--ink)}
+.branded #case .receiptDate small{color:#913519;font-size:.82rem}
+/* 사진과 후기를 보며 남은 시간을 확인한다. 글자가 커지면 두 줄로 나뉜다. */
+.branded #case .reviewLine{display:flex;justify-content:space-between;align-items:baseline;gap:4px 14px;flex-wrap:wrap;margin:16px 0 5px}
+.branded #member #review #case .reviewLabel{font-size:1.05rem;margin:0}
+.branded #case .photoClock{font-size:.86rem;color:var(--mid);font-variant-numeric:tabular-nums}
+.branded #case .photoClock.ending{color:#913519;font-weight:600}
+.branded #member #case #selected{font-size:1rem;line-height:1.8;color:var(--ink);margin:0}
+.branded #case .reviewGuide{border-top:1px solid var(--line);margin:14px 0 0;padding:0}
+.branded #case .reviewGuide summary{font-size:.88rem;min-height:44px;padding:11px 0;color:var(--teal)}
+.branded #case .reviewGuide :is(p,small){display:block;margin:0 0 6px;color:var(--mid)}
+.branded #case :is(#costSummary,#summary,#reviewAddress,#duplicateHint,#differenceHint,#clinicChange):empty{display:none}
+.branded #case .evidenceTitle button{flex-shrink:0}
+.branded #case>div:first-child:has(.reviewGuide[open]){position:static}
+.branded .evidenceBox{max-height:55dvh;overflow:auto;background:var(--warm);padding:18px;border-block:1px solid var(--line);overscroll-behavior:contain}
+/* 키보드로 확대 사진을 움직일 때 방향키가 적용되는 영역을 표시한다. */
+.branded #case .evidenceBox:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+/* 원본 사진 위에 별도 테두리만 올린다. 검수한 사진 파일이나 픽셀은 바꾸지 않는다. */
+.branded #case .receiptPaper{position:relative;width:fit-content;max-width:100%;margin:auto}
+/* 검수자가 지정한 숫자에만 표시하는 테두리다. 영수증 원본은 바뀌지 않는다. */
+.branded #case #evidence{display:block}
+.branded .readingPick{touch-action:none;cursor:crosshair}
+.branded #case .readSnippet{width:100%;max-width:220px;max-height:65px;height:auto;object-fit:contain;object-position:left center;margin:0;box-shadow:none;border:0}
+.branded .readingMark{position:absolute;pointer-events:none;outline:2px solid var(--teal);background:#14736e1f}
+.branded .chooseReading:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:0 14px;margin-bottom:10px}
+.branded .chooseReading button{min-height:42px;font-size:.9rem;background:none;color:var(--mid);padding:0 2px}
+.branded .chooseReading [aria-pressed=true]{font-weight:700;color:var(--teal);text-decoration:underline;text-underline-offset:5px}
+.branded .chooseReading span{flex-basis:100%;color:var(--ink);font-size:.875rem;line-height:1.5}
+.branded #case #evidence{width:auto;max-width:100%;height:auto;max-height:48dvh;border:0;margin:0;box-shadow:0 2px 8px #38280412}
+.branded #case .evidenceBox.enlarged .receiptPaper{width:175%;max-width:none}
+.branded #case .evidenceBox.enlarged #evidence{width:100%;max-height:none}
+.branded #case .paidMark{position:absolute;display:none;outline:2px solid var(--accent);outline-offset:1px;border-radius:2px;pointer-events:none;scroll-margin:8px}
+.branded #case [data-mark="hospital"] .paidMark{display:block;left:76%;top:80%;width:23.7%;height:8.5%}
+.branded #case [data-mark="pharmacy"] .paidMark{display:block;left:42%;top:89%;width:44%;height:9%}
+.branded #case :is(p,small){font-size:.86rem;line-height:1.65}
+.branded #case #summary{margin:16px 0 6px;font-weight:550;color:var(--ink);font-variant-numeric:tabular-nums}
+.branded #case :is(#differenceHint,#duplicateHint,#clinicChange):not(:empty){color:#963618;padding:10px 0;font-weight:500}
+/* 판독값과 등록값을 한 줄씩 맞춘다. 휴대폰에서도 금액과 날짜가 잘리지 않는다. */
+.branded #member #case :is(#differenceHint,#clinicChange):not(:empty){
+  white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;
+  margin:14px 0 0;padding:10px 12px;background:var(--warm);border-left:3px solid var(--accent)
+}
+/* 병원과 금액을 함께 변경했다면 한 번에 읽을 수 있게 같은 배경으로 잇는다. */
+.branded #member #case #clinicChange:not(:empty,[hidden])+#differenceHint:not(:empty){margin-top:0;padding-top:0}
+.branded #member #case #priceReview{margin:0}
+.branded #review #priceReview label,.branded #review #case label[for=reason]{display:block;font-size:.86rem;font-weight:500;line-height:1.6;margin-top:12px}
+.branded #member #case :is(input:not([type=checkbox]),select){
+  margin:5px 0 0;padding:10px 13px;min-height:44px;background:var(--paper);border:1px solid #c7bfaf;border-radius:7px;
+  font-size:.92rem;line-height:1.5;letter-spacing:normal;
+}
+.branded #member #case input[inputmode=numeric]{font-family:'DM Mono','Noto Sans KR',monospace}
+.branded #case #priceReview input::placeholder{font:400 .82rem 'Noto Sans KR',sans-serif;color:#776f64}
+.branded #case #reviewAddress{margin-top:6px;font-size:.82rem}
+/* 하나뿐인 필수 금액은 영수증의 납부 합계다. 큰 숫자와 오른쪽의 원 표시를 한 줄에 둔다. */
+.branded #member #review #priceReview .mainAmount{margin:0;font:700 1.2rem/1.6 'Noto Serif KR',serif}
+.branded #case .moneyInput{display:block;position:relative;margin-top:10px}
+.branded #case .moneyInput>span{position:absolute;top:50%;right:16px;transform:translateY(-50%);font:500 1rem 'Noto Sans KR',sans-serif}
+.branded #member #case #priceReview #total{margin:0;padding:10px 44px 10px 15px;font:600 1.35rem/1.5 'Noto Sans KR',sans-serif;letter-spacing:0;text-align:right;font-variant-numeric:tabular-nums}
+.branded #member #case #priceReview #total::placeholder{font-size:.94rem}
+.branded #case #priceReview .amountHint{display:block;margin:6px 0 4px;color:var(--mid);font-size:.875rem;word-break:keep-all;font-variant-numeric:tabular-nums}
+.branded #member #case #priceReview .readTools button{min-height:44px}
+.branded #case .amountHint:empty,.branded #case #priceReview .amountHint:empty{display:none}
+/* 금액이나 결제 월의 오류를 바로잡는 동안에는 같은 안내를 두 번 보여 주지 않는다. */
+.branded #case #priceReview:has(:is(#total,#reviewMonth)[aria-invalid=true]) .amountHint{display:none}
+.branded #case #priceReview:has(~.actions #approve:disabled) .amountHint{color:#963618}
+.branded #case .paymentFields{grid-template-columns:minmax(0,1.15fr) minmax(165px,1fr);align-items:start}
+.branded #case .paymentFields>*{min-width:0}
+.branded #case .extraCosts{padding:0;margin:16px 0 0;border-block:1px solid var(--line)}
+.branded #case .extraCosts summary{padding:12px 0;min-height:44px;font-weight:500;font-size:.88rem;color:var(--teal);cursor:pointer;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.branded #case .extraCosts[open]{padding-bottom:15px}
+.branded #member #case .extraCosts label{margin-top:0}
+.branded #case .extraCosts label:only-child,.branded #case .extraCosts label:has(+label[hidden]){grid-column:1/-1}
+.branded #case #approve:disabled{cursor:not-allowed;color:#665e52;background:#e1dbd0}
+.branded #case .actions .cancelReject{flex:1;background:transparent;color:var(--mid);border:1px solid #aa9c87}
+.branded #case #reject[aria-expanded=true]{flex:2;color:var(--paper);background:#923819;border-color:#923819}
+.branded #member #costSummary:not(:empty){margin:12px 0 0;padding:10px 14px;background:var(--warm);border-radius:6px;font-size:.9rem;font-weight:500}
+.branded #member #costSummary.error{background:#f9e6dd;color:#953318}
+.branded #case .agree{min-height:44px;align-items:center;margin-top:8px;font-size:.9rem;line-height:1.65;font-weight:500;gap:10px;cursor:pointer}
+.branded #case .agree input{width:19px;height:19px;flex-shrink:0;margin:0}
+.branded #case .actions{flex-direction:row;gap:12px;align-items:center;margin-top:10px}
+.branded #case .actions button{min-height:48px;font-size:.93rem;font-weight:500;letter-spacing:normal;border-radius:6px}
+.branded #case #approve{background:var(--accent);color:white;flex:2}
+.branded #case #approve:hover{background:#a83d24}
+.branded #case #reject{flex:1;background:transparent;border:1px solid #aa9c87;color:var(--ink)}
+.branded #case #reject:hover{background:var(--warm)}
+.branded #case #decisionError:empty{display:none}
+/* 오류가 나면 수정할 칸과 안내가 같은 색으로 표시되며, 키보드 포커스 테두리도 유지한다. */
+.branded #member #case [aria-invalid=true]{border-color:#953318;scroll-margin-block:64px}
+.branded #member #case .agree:has([aria-invalid=true]){color:#953318}
+.branded #member #case #decisionError:not(:empty){margin:4px 0 0;border-left:3px solid var(--accent);padding:9px 12px;background:#f9e6dd;color:#953318;font-size:.9rem}
+/* 신고 관련 숫자는 한 줄에서 대조하고 처리할 신고는 그 아래에만 보여 준다. */
+.branded #member #issues .opsStats{margin:36px 0 42px;border-block:1px solid var(--line);padding:20px 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));row-gap:20px}
+.branded #issues .opsStats div{border-left:1px solid var(--line);padding-left:clamp(14px,2vw,30px)}
+.branded #issues .opsStats div:first-child{border:0;padding-left:0}
+.branded #issues dt{font-size:.86rem;color:var(--mid);margin-bottom:6px}
+.branded #issues dd{margin:0;font:500 1.35rem/1.5 'DM Mono','Noto Sans KR',monospace}
+.branded #issues>h3{margin:0 0 16px}
+.branded #issues .issue{border:1px solid var(--line);background:var(--paper);padding:20px 24px;border-radius:12px}
+.branded #member #issues .issue h3{font-size:1.04rem}
+.branded #issues .issue p{margin:8px 0}
+.branded #issues .issue button{margin:8px 12px 0 0;border:1px solid var(--line);padding:9px 16px;border-radius:6px;text-decoration:none;font-size:.9rem}
+.branded #issues .issue button.hide{color:#963618}
+.branded #issues .issue button.keep{color:var(--teal)}
+/* 인증 앱 설정과 잠금 해제는 회원 로그인 양식과 같은 폭의 짧은 창에 둔다. */
+.branded #member #reviewAccess{margin:48px auto;width:min(90%,440px);padding:30px;background:var(--paper);border:1px solid var(--line);border-radius:16px}
+.branded #member #reviewAccess h2{font-size:1.3rem;line-height:1.55}
+.branded #reviewAccess label{font-weight:500;font-size:.9rem}
+.branded #reviewAccess :is(small,p){font-size:.84rem;line-height:1.7;margin-top:8px}
+.branded #reviewAccess button{width:100%;margin-top:18px;min-height:46px;font-size:.9rem;background:var(--ink);border-radius:8px}
+.branded #reviewAccess #practiceVerify{background:var(--accent)}
+.branded #reviewAccess #practiceVerify:hover{background:#a83d24}
+.branded #reviewAccess #otp{font-size:1rem;letter-spacing:.22em}
+.branded #reviewAccess #setupKey{font-size:.88rem}
+/* 휴대폰과 작은 노트북에서는 회원 메뉴와 검수 메뉴가 서로 겹치지 않게 한다. */
+@media(max-width:1120px){
+  .branded body:has(#toReview:not([hidden])) .memberTop{display:grid;grid-template-columns:1fr auto;gap:0 12px;padding-top:10px}
+  .branded body:has(#toReview:not([hidden])) .memberTop .accountLine{grid-column:2;grid-row:1;gap:14px}
+  .branded body:has(#toReview:not([hidden])) .quick{grid-column:1/-1;grid-row:2;justify-content:space-between;gap:2px 16px;flex-wrap:wrap;margin:6px 0;padding:0}
+}
+@media(max-width:920px){
+  .branded #review .queueColumns,.branded #review #queue article{padding-inline:6px;gap:12px;grid-template-columns:minmax(0,1fr) 144px 144px 120px}
+  .branded #review #queue .inspect{padding-inline:12px}
+  .branded #member #issues .opsStats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .branded #issues .opsStats div:nth-child(4){padding:0;border:0}
+}
+@media(max-width:849px){
+  .branded #review .reviewTitle{padding-top:18px}
+  .branded #review .reviewTools{padding-bottom:16px}
+  .branded #review .queueHead{padding:14px 0 10px}
+  .branded #review .queueColumns{display:none}
+  .branded #review #queue{border-top:1px solid var(--ink)}
+  .branded #review #queue>p:only-child{border-top:0}
+  .branded #review #queue article{grid-template-columns:minmax(0,1fr) auto;padding:22px 0;gap:7px 20px}
+  .branded #review #queue .queueClinic{grid-column:1;grid-row:1;margin-bottom:5px}
+  .branded #review #queue .inspect{grid-column:2;grid-row:1/4;align-self:center}
+  .branded #review #queue article small{display:flex;align-items:baseline;gap:12px;grid-column:1;font-size:.85rem}
+  .branded #review #queue article small span{display:block;min-width:64px;font-size:.8rem;color:var(--mid)}
+  .branded #member #review #case{margin-top:14px}
+  .branded #member #case #priceReview{margin-top:12px;padding-top:16px;border-top:1px solid var(--line)}
+  .branded #member #case :is(input:not([type=checkbox]),select){font-size:1rem}
+  .branded #member #case .evidenceBox{padding:12px}
+}
+@media(max-width:600px){
+  .branded header:has(#lockReview:not([hidden])) #account{display:none}
+  .branded header #lockReview{font-size:.8rem}
+  .branded body:has(#toReview:not([hidden])) .quick{gap:0 10px}
+  /* 일반 회원 메뉴까지 함께 쓰는 검수자는 첫 줄에 접수와 내역을, 둘째 줄에 검수와 비교를 둔다. */
+  .branded:not(.staffPractice) body:has(#toReview:not([hidden])) .quick{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));justify-items:start;gap:0 8px;
+  }
+  .branded:not(.staffPractice) header .quick #toReview{grid-row:2;grid-column:1}
+  .branded:not(.staffPractice) header .quick :is(#issuesRefresh,#toCompare){grid-row:2}
+  .branded #review .reviewTools{flex-direction:column;align-items:start;gap:0;padding-top:8px}
+  .branded #review .reviewTools :is(p,small,span){font-size:.8rem}
+  .branded #member #review .reviewTitle h2{font-size:1.5rem}
+  .branded #member #review .reviewTitle button{font-size:.81rem;padding:6px 10px}
+  .branded #member #review .queueHead h3{font-size:1.16rem}
+  .branded #review .queueHead h3 span{font-size:.95rem}
+  /* 한 줄에 병원과 열기 버튼을 두고 그 아래에서 두 시각을 같은 기준으로 비교한다. */
+  .branded #review #queue article{padding:16px 0;gap:3px 12px}
+  .branded #review #queue .inspect{grid-row:1;align-self:start}
+  .branded #review #queue article small{grid-column:1/-1}
+  .branded #review #queue .queueClinic{margin-bottom:6px}
+  .branded #review:has(#case:not([hidden])) .reviewTitle{padding-block:8px 14px}
+  .branded #member #review #case{margin:10px auto 32px}
+  .branded #member #review #case .receiptDate{margin-bottom:8px}
+  .branded #case .reviewLine{margin:12px 0 2px}
+  .branded #case .reviewGuide{border-top:0;margin:2px 0 0}
+  .branded #member #case #priceReview{margin-top:6px;padding-top:14px}
+  .branded #case .moneyInput{margin-top:6px}
+  .branded #member #review h3,.branded #member #review #priceReview>b{font-size:1.1rem}
+  .branded #member #issues .opsStats{margin:20px 0 28px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .branded #issues .opsStats div:nth-child(even){border-left:1px solid var(--line);padding-left:14px}
+  .branded #issues .opsStats div:nth-child(odd){border:0;padding:0}
+  .branded #member #issues .issue{padding:16px}
+  .branded #member #reviewAccess{padding:22px 20px;margin:26px auto}
+}
+@media(max-width:400px){
+  .branded #review #case .fieldGrid:has(#reviewMonth){grid-template-columns:minmax(0,1fr)}
+  .branded #member #review #case .receiptDate{gap:0 8px}
+  .branded #case .receiptDate strong{font-size:1.06rem}
+  .branded #member #review .reviewTitle h2{font-size:1.34rem}
+  .branded #member #review .reviewTitle{gap:10px}
+  .branded #member #review .reviewTitle button{font-size:.8rem}
+  .branded #member #review .reviewTitle #closeCase{padding-inline:8px}
+  .branded body:has(#toReview:not([hidden])) .memberTop .accountLine{gap:10px}
+  .branded #case .actions{gap:8px}
+}

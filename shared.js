@@ -1,350 +1,445 @@
-
-// ── 헤어트루스 공통 JS ──
-const BETA_COLLECTION_NOTICE = '베타 데이터 수집 준비 중입니다. 안전한 서버 기반 기능이 준비되면 안내드리겠습니다.';
-
-function getUsers() {
-  return [];
-}
-function getCurrentUser() {
-  return null;
-}
-function setSession() {}
-function clearSession() {}
-function getReviews() {
-  return [];
-}
-function hashPw(pw) {
-  var h = 0;
-  for (var i = 0; i < pw.length; i++) {
-    h = ((h << 5) - h) + pw.charCodeAt(i);
-    h |= 0;
+'use strict';
+// 기존 링크가 회원 정보나 영수증을 저장하지 않도록 안내만 제공한다.
+const BETA_COLLECTION_NOTICE='회원가입과 후기 접수는 준비 중입니다. 채팅방에 영수증을 올리지 마세요.';
+function showToast(message){
+  let note=document.getElementById('beta-notice');
+  if(!note){
+    note=document.createElement('p');
+    note.id='beta-notice';
+    note.className='note wrap';
+    note.setAttribute('role','status');
+    document.querySelector('main').prepend(note);
   }
-  return h.toString(36);
+  note.textContent=message;
 }
+function doLogin(){ showToast(BETA_COLLECTION_NOTICE); return; }
+function doRegister(){ showToast(BETA_COLLECTION_NOTICE); return; }
+function approveReview(id){ showToast(BETA_COLLECTION_NOTICE); }
+function rejectReview(id){ showToast(BETA_COLLECTION_NOTICE); }
+function openHospitalForm(id){ showToast(BETA_COLLECTION_NOTICE); return; }
+function saveHospital(){ showToast(BETA_COLLECTION_NOTICE); return; }
+function deleteHospital(id){ showToast(BETA_COLLECTION_NOTICE); return; }
 
-// 네비 UI 업데이트
-function updateNavUI() {
-  var betaAuthBtn = document.getElementById('navAuthBtn');
-  var betaMobileAuthBtn = document.getElementById('mobileAuthBtn');
-  var betaAdminBtn = document.getElementById('navAdminBtn');
-  if (betaAuthBtn) betaAuthBtn.textContent = '베타 준비 중';
-  if (betaMobileAuthBtn) betaMobileAuthBtn.textContent = '베타 데이터 수집 준비 중';
-  if (betaAdminBtn) betaAdminBtn.remove();
-  return;
-  var user = getCurrentUser();
-  var authBtn = document.getElementById('navAuthBtn');
-  var mobileAuthBtn = document.getElementById('mobileAuthBtn');
-  if (!authBtn) return;
-  if (user) {
-    authBtn.textContent = user.name + ' ▾';
-    authBtn.style.color = 'var(--accent-soft)';
-    if (mobileAuthBtn) mobileAuthBtn.textContent = user.name + ' (로그아웃)';
-  } else {
-    authBtn.textContent = '로그인';
-    authBtn.style.color = '#aaa';
-    if (mobileAuthBtn) mobileAuthBtn.textContent = '로그인 / 회원가입';
-  }
-  // 관리자 버튼
-  var adminBtn = document.getElementById('navAdminBtn');
-  if (false) {
-    if (!adminBtn) {
-      var btn = document.createElement('a');
-      btn.id = 'navAdminBtn';
-      btn.href = 'index.html#admin';
-      btn.textContent = '⚙️ 관리';
-      btn.style.cssText = 'color:var(--accent-soft);text-decoration:none;font-size:0.85rem;';
-      if (authBtn.parentNode) authBtn.parentNode.insertBefore(btn, authBtn);
-    }
-  } else if (adminBtn) {
-    adminBtn.remove();
-  }
+// 메뉴는 헤더 바로 아래에 붙이고 화면 크기나 포커스가 바뀌면 닫는다.
+const toggle=document.querySelector('.toggle');
+const menu=document.querySelector('#menu');
+function setMenu(open){
+  toggle.setAttribute('aria-expanded',String(open));
+  toggle.textContent=open?'닫기':'메뉴';
+  menu.classList.toggle('open',open);
 }
-
-function handleNavAuth() {
-  alert(BETA_COLLECTION_NOTICE);
-  return;
-  var user = getCurrentUser();
-  if (user) {
-    if (confirm(user.name + '님, 로그아웃 하시겠어요?')) {
-      clearSession();
-    }
-  } else {
-    // auth 모달이 있으면 열기, 없으면 index.html로
-    if (document.getElementById('authModal')) {
-      openAuthModal('login');
-    } else {
-      location.href = 'index.html?open=auth';
-    }
-  }
-}
-
-// 후기 모달 열기
-// 후기 수집은 수집 항목 안내·동의 절차·개인정보 처리방침이 준비될 때까지 닫아 둔다.
-const REVIEW_PAUSED_NOTICE = '후기 수집 준비 중입니다. 수집 항목 안내와 동의 절차를 마련한 뒤 다시 열겠습니다.';
-
-function openReviewModal() {
-  // 안내 버튼 클릭 횟수일 뿐이다. 후기 제출이나 수요가 검증된 것으로 해석하지 않는다.
-  if (typeof window.gtag === 'function') window.gtag('event', 'review_notice_click', { page_path: window.location.pathname });
-  alert(REVIEW_PAUSED_NOTICE);
-}
-
-// 자가진단 모달
-function openDiag() {
-  if (document.getElementById('diagModal')) {
-    document.getElementById('diagModal').classList.add('open');
-  } else {
-    location.href = 'index.html?open=diag';
-  }
-}
-
-function closeHtModal(id) {
-  var modal = document.getElementById(id);
-  if (modal) { modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true'); }
-}
-
-function openHtModal(id) {
-  var modal = document.getElementById(id);
-  if (modal) { modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false'); }
-}
-
-function openAuthModal(mode) {
-  alert(BETA_COLLECTION_NOTICE);
-  return;
-  var nameField = document.getElementById('authNameField');
-  var title = document.getElementById('authTitle');
-  var description = document.getElementById('authDescription');
-  var submit = document.getElementById('authSubmit');
-  var switcher = document.getElementById('authSwitch');
-  if (!nameField || !title || !description || !submit || !switcher) { location.href = 'index.html?open=auth'; return; }
-  window.htAuthMode = mode === 'register' ? 'register' : 'login';
-  var register = window.htAuthMode === 'register';
-  nameField.hidden = !register;
-  nameField.querySelector('input').required = register;
-  title.textContent = register ? '회원가입' : '로그인';
-  description.textContent = register ? '닉네임과 이메일을 등록하면 후기와 Q&A를 이용할 수 있어요.' : '영수증 후기와 Q&A를 이용하려면 로그인해주세요.';
-  submit.textContent = register ? '회원가입' : '로그인';
-  switcher.textContent = register ? '이미 계정이 있나요? 로그인' : '처음이신가요? 회원가입';
-  openHtModal('authModal');
-}
-
-function switchAuthMode() { openAuthModal(window.htAuthMode === 'register' ? 'login' : 'register'); }
-
-function submitAuth(event) {
-  event.preventDefault();
-  alert(BETA_COLLECTION_NOTICE);
-  return;
-  event.preventDefault();
-  var email = document.getElementById('authEmail').value.trim().toLowerCase();
-  var password = document.getElementById('authPassword').value;
-  var name = document.getElementById('authName').value.trim();
-  var users = getUsers();
-  if (window.htAuthMode === 'register') {
-    if (!name) { alert('닉네임을 입력해주세요.'); return; }
-    if (users.some(function(u){ return u.email === email; })) { alert('이미 가입된 이메일입니다.'); return; }
-    var user = { id: Date.now(), name: name, email: email, password: hashPw(password) };
-    void user;
-    closeHtModal('authModal'); alert('회원가입이 완료됐어요!');
-  } else {
-    var found = users.find(function(u){ return u.email === email && u.password === hashPw(password); });
-    if (!found) { alert('이메일 또는 비밀번호를 확인해주세요.'); return; }
-    setSession({id:found.id,name:found.name,email:found.email}); closeHtModal('authModal'); alert(found.name + '님, 로그인됐어요!');
-  }
-}
-
-function submitReview(event) {
-  event.preventDefault();
-  alert(BETA_COLLECTION_NOTICE);
-  return;
-  event.preventDefault();
-  var user = getCurrentUser();
-  if (!user) { openAuthModal('login'); return; }
-  var file = document.getElementById('reviewReceipt').files[0];
-  if (!file) { alert('영수증 이미지를 첨부해주세요.'); return; }
-  var reader = new FileReader();
-  reader.onload = function(){
-    var reviews = getReviews();
-    reviews.unshift({id:Date.now(),nickname:user.name,region:'',gender:'',hospitalName:document.getElementById('reviewHospital').value.trim(),treatment:document.getElementById('reviewTreatment').value.trim(),amount:Number(document.getElementById('reviewAmount').value),rating:Number(document.getElementById('reviewRating').value),content:document.getElementById('reviewContent').value.trim(),receiptImg:reader.result,status:'pending',date:new Date().toLocaleDateString('ko-KR')});
-    void reviews; closeHtModal('reviewModal'); event.target.reset(); alert(BETA_COLLECTION_NOTICE);
-  };
-  reader.readAsDataURL(file);
-}
-
-function runDiagnosis(event) {
-  event.preventDefault();
-  var score = Number(document.getElementById('diagDuration').value) + Number(document.getElementById('diagShedding').value) + Number(document.getElementById('diagFamily').value);
-  var message = score >= 4 ? '최근 변화가 있거나 가족력이 있어 피부과·탈모 전문의 상담을 권장해요.' : score >= 2 ? '생활 습관과 두피 상태를 관찰하면서 필요하면 전문가와 상담해보세요.' : '현재 답변 기준으로 급한 신호는 적어 보여요. 변화가 지속되면 상담을 권장해요.';
-  var result = document.getElementById('diagResult');
-  result.hidden = false; result.innerHTML = '<strong>참고 결과</strong><br>' + message + '<br><small>이 결과는 의료 진단이 아니며 참고용입니다.</small>';
-}
-
-function handleDeepLink() {
-  var open = new URLSearchParams(location.search).get('open');
-  if (open === 'auth') openAuthModal('login');
-  if (open === 'review') openReviewModal();
-  if (open === 'diag') openDiag();
-}
-
-// 모바일 메뉴
-document.addEventListener('DOMContentLoaded', function() {
-  updateNavUI();
-  handleDeepLink();
-  // 모바일 메뉴 닫기
-  document.querySelectorAll('.mobile-nav a').forEach(function(a) {
-    a.addEventListener('click', function() {
-      var mn = document.getElementById('mn');
-      if (mn) mn.classList.remove('open');
-    });
+toggle.addEventListener('click',()=>setMenu(!menu.classList.contains('open')));
+for(const type of ['click','focusin']){
+  // 메뉴를 벗어나 로그인 링크나 본문으로 이동하면 목록이 내용을 덮지 않게 닫는다.
+  document.addEventListener(type,e=>{
+    if(menu.classList.contains('open')&&!menu.contains(e.target)&&!toggle.contains(e.target))setMenu(false);
   });
+}
+menu.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&menu.classList.contains('open')){
+    setMenu(false);
+    toggle.focus();
+  }
 });
-// ── 비교함 (Compare) 스크립트 ──
-let compareList = JSON.parse(localStorage.getItem('hairtruth_compare') || '[]');
+matchMedia('(max-width:1000px)').addEventListener('change',()=>setMenu(false));
 
-function toggleCompare(hospitalData) {
-  const index = compareList.findIndex(item => item.id === hospitalData.id);
-  
-  if (index > -1) {
-    compareList.splice(index, 1);
-  } else {
-    if (compareList.length >= 3) {
-      alert('비교함에는 최대 3개까지만 담을 수 있습니다.');
-      return;
+// 링크와 본문에 동일한 식별자를 사용한다. 잘못된 주소는 첫 항목으로 복구한다.
+const links=[...document.querySelectorAll('[data-guide] a')];
+function selectGuide(){
+  if(!links.length)return;
+  const selected=links.find(link=>link.hash===location.hash)||links[0];
+  for(const link of links){
+    const panel=document.getElementById(link.hash.slice(1));
+    panel.hidden=link!==selected;
+    if(link===selected)link.setAttribute('aria-current','true');
+    else link.removeAttribute('aria-current');
+  }
+}
+links.forEach(link=>link.addEventListener('click',e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();
+  if(location.hash!==link.hash)history.pushState(null,'',link.hash);
+  selectGuide();
+}));
+window.addEventListener('hashchange',selectGuide);
+window.addEventListener('popstate',selectGuide);
+selectGuide();
+const ranks=document.querySelectorAll('[data-rank] button');
+ranks.forEach(item=>item.addEventListener('click',()=>{
+  ranks.forEach(button=>button.setAttribute('aria-pressed',String(item===button)));
+  document.querySelector('#count').textContent=item.textContent+' · 인증 후기 0건';
+}));
+
+// 진단명이나 추정 금액을 만들지 않고 방문자가 고른 조건을 질문 목록으로 바꾼다.
+const steps=[
+  ['어떤 상담을 준비하나요?',['처음 방문','다른 병원과 비교','재방문','아직 미정']],
+  ['어떤 변화가 궁금한가요?',['이마선 변화','정수리 변화','전체적인 변화','부분적으로 빠짐','잘 모르겠어요']],
+  ['변화를 처음 느낀 시기는 언제인가요?',['6개월 미만','6개월 이상 1년 미만','1년 이상','정확히 모름']],
+  ['어떤 항목을 알아보고 있나요?',['진찰과 검사','약물치료','시술','모발이식','아직 미정']],
+  ['비용을 어느 단위로 비교할까요?',['1회','한 달','전체 치료 기간']],
+  ['비용에서 가장 궁금한 점은 무엇인가요?',['검사비','약값','사후 관리비','추가 비용 전체']],
+  ['예산에 맞춰 상담할까요?',['예산 상한이 있어요','총액을 먼저 알고 싶어요','아직 모르겠어요']]
+];
+const dialog=document.querySelector('dialog');
+const area=document.querySelector('#steps');
+let current=0,answers=[],opener;
+function make(tag,text,cls=''){
+  const el=document.createElement(tag);
+  el.textContent=text;
+  el.className=cls;
+  return el;
+}
+function button(label,action,cls){
+  const el=make('button',label,cls);
+  el.addEventListener('click',action);
+  return el;
+}
+function render(){
+  area.replaceChildren();
+  const done=current===steps.length;
+  const title=make('h3',done?'병원에 물어볼 질문':steps[current][0]);
+  title.tabIndex=-1;
+  area.append(make('small',done?'7 / 7':(current+1)+' / 7'),title);
+  const actions=make('div','','actions');
+  if(current)actions.append(button('이전',()=>{current--;render()}));
+  if(done){
+    const items=make('ul','');
+    const questions=[
+      answers[0]==='처음 방문'?'첫 방문에 필요한 검사와 진찰료는 얼마인가요?':'상담 전에 어떤 기록을 준비하면 좋을까요?',
+      '변화 양상과 시기를 어떻게 확인하면 좋을까요?',
+      (answers[3]==='아직 미정'?'진료':answers[3])+' 비용을 '+answers[4]+' 기준으로 알려주실 수 있나요?',
+      answers[5]+'도 견적에 포함되나요?',
+      answers[6]===steps[6][1][0]?'예산을 넘기 전에 선택 항목과 필수 항목을 나눠 안내받을 수 있나요?':'추가 비용까지 포함한 총액은 얼마인가요?'
+    ];
+    questions.forEach(text=>items.append(make('li',text)));
+    area.append(make('p','상담 메모 · '+answers.slice(0,3).join(' / ')),items,make('p','의료 진단이나 치료 추천 결과가 아닙니다.'));
+    const find=make('a','병원 찾기','primary');
+    find.href='hospitals.html';
+    actions.append(button('다시 시작',()=>{answers=[];current=0;render()}),find);
+  }else{
+    const next=button(current===steps.length-1?'질문 보기':'다음',()=>{current++;render()},'primary');
+    next.disabled=!answers[current];
+    for(const value of steps[current][1]){
+      const opt=button(value,()=>{
+        answers[current]=value;
+        area.querySelectorAll('.option').forEach(b=>b.setAttribute('aria-pressed',String(b===opt)));
+        next.disabled=false;
+      },'option');
+      opt.setAttribute('aria-pressed',String(answers[current]===value));
+      area.append(opt);
     }
-    compareList.push(hospitalData);
+    actions.append(next);
   }
-  
-  localStorage.setItem('hairtruth_compare', JSON.stringify(compareList));
-  updateCompareUI();
+  area.append(actions);
+  title.focus({preventScroll:true});
+  dialog.scrollTop=0;
+}
+function openDiag(trigger){
+  opener=trigger&&menu.contains(trigger)&&menu.classList.contains('open')?toggle:trigger;
+  setMenu(false);
+  current=0;
+  answers=[];
+  dialog.showModal();
+  render();
+}
+document.querySelectorAll('[data-check]').forEach(b=>b.addEventListener('click',()=>openDiag(b)));
+dialog.querySelector('[data-close]').addEventListener('click',()=>dialog.close());
+dialog.addEventListener('close',()=>{
+  answers=[];
+  area.replaceChildren();
+  opener?.focus();
+});
+const openMode=new URLSearchParams(location.search).get('open');
+if(openMode==='diag')openDiag();
+if(openMode==='auth'||openMode==='review')showToast(BETA_COLLECTION_NOTICE);
+
+// 지역 버튼은 검색어만 채운다. 구글 지도로 이동할 때는 사용자가 직접 검색 버튼을 누른다.
+for(const region of document.querySelectorAll('[data-region]')){
+  region.addEventListener('click',()=>{
+    const field=document.querySelector('#area');
+    field.value=region.dataset.region+' 피부과';
+    field.focus();
+  });
 }
 
-function updateCompareUI() {
-  const bar = document.getElementById('compareBar');
-  const count = document.getElementById('compareCount');
-  if (!bar || !count) return;
-  
-  if (compareList.length > 0) {
-    bar.style.display = 'flex';
-    count.textContent = compareList.length;
-  } else {
-    bar.style.display = 'none';
+// 병원 검색어는 브라우저 안에서만 사용한다. 비교할 때는 공개 목록 번호만 넘긴다.
+const localSearch=document.querySelector('#local-area');
+if(localSearch){
+  const clinics=[...document.querySelectorAll('[data-clinic]')];
+  const selected=new Set();
+  const pair=document.querySelector('[data-pair]');
+  const normalize=text=>text.normalize('NFC').replace(/\s/g,'').toLowerCase();
+  // 한글 한 글자마다 모음 21개와 받침 28가지 조합이 순서대로 놓인다.
+  // 글자의 순번을 그 묶음으로 나누면 첫 자음이 나온다. 숫자와 영문은 그대로 둔다.
+  const firstLetters='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+  const initialText=text=>text.replace(/[가-힣\u1100-\u1112]/gu,char=>{
+    const code=char.charCodeAt(0);
+    return firstLetters[code>=0xac00?Math.floor((code-0xac00)/(21*28)):code-0x1100];
+  });
+  // 병원명과 주소가 서로 이어져 우연히 검색되는 일을 막는다.
+  const searchable=new Map(clinics.map(clinic=>{
+    const parts=['h2','[itemprop="address"]'].map(selector=>normalize(clinic.querySelector(selector).textContent));
+    return [clinic,{parts:[...parts,clinic.dataset.clinic],initials:parts.map(initialText)}];
+  }));
+  const districts=[...document.querySelectorAll('[data-area]')];
+  const savedOnly=document.querySelector('[data-saved-only]');
+  const forget=document.querySelector('[data-forget]');
+  const noHits=document.querySelector('[data-no-hits]');
+  const saveNote=document.querySelector('[data-save-note]');
+  const chosen=document.querySelector('[data-chosen]');
+  const byId=new Map(clinics.map(c=>[c.dataset.clinic,c]));
+  const saved=new Set();
+  let district='',filterSaved=false;
+  // 찜한 목록에는 공개된 병원 번호만 넣는다. 회원 정보나 검색어, 개인별 비용은 저장하지 않는다.
+  const savedKey='ht.directory.tab.v1';
+  function restore(){
+    try{
+      const ids=JSON.parse(sessionStorage.getItem(savedKey)||'[]');
+      if(!Array.isArray(ids))return;
+      saved.clear();
+      for(const id of ids)if(byId.has(id))saved.add(id);
+    }catch{saveNote.textContent='이 브라우저에서는 현재 화면에서만 찜할 수 있어요.'}
   }
-}
-
-function openCompareModal() {
-  if (compareList.length < 2) {
-    alert('비교를 위해 최소 2개 이상의 병원을 선택해 주세요.');
-    return;
+  function persist(){
+    try{
+      if(saved.size)sessionStorage.setItem(savedKey,JSON.stringify([...saved]));
+      else sessionStorage.removeItem(savedKey);
+      saveNote.textContent=saved.size?'이 탭을 닫으면 찜한 병원은 지워져요.':'찜한 병원은 이 탭에서만 볼 수 있어요.';
+    }catch{saveNote.textContent='이 브라우저에서는 현재 화면에서만 찜할 수 있어요.'}
   }
-  
-  const wrapper = document.getElementById('compareTableWrapper');
-  if (!wrapper) return;
-  
-  let html = `<table class="compare-table">
-    <thead>
-      <tr>
-        <th>구분</th>
-        ${compareList.map(h => `<th>${h.name}</th>`).join('')}
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><strong>대표 시술/가격</strong></td>
-        ${compareList.map(h => `<td><strong style="color:var(--accent);">${h.price}</strong></td>`).join('')}
-      </tr>
-      <tr>
-        <td><strong>평점 / 후기수</strong></td>
-        ${compareList.map(h => `<td>★ ${h.rating} (${h.reviews}개)</td>`).join('')}
-      </tr>
-      <tr>
-        <td><strong>위치/지하철</strong></td>
-        ${compareList.map(h => `<td>${h.location}</td>`).join('')}
-      </tr>
-      <tr>
-        <td><strong>삭제</strong></td>
-        ${compareList.map(h => `<td><button onclick="removeItem('${h.id}')" style="border:none;background:none;color:#aaa;cursor:pointer;">삭제</button></td>`).join('')}
-      </tr>
-    </tbody>
-  </table>`;
-  
-  wrapper.innerHTML = html;
-  document.getElementById('compareModal').style.display = 'flex';
-}
-
-function closeCompareModal() {
-  const modal = document.getElementById('compareModal');
-  if (modal) modal.style.display = 'none';
-}
-
-function removeItem(id) {
-  compareList = compareList.filter(item => item.id !== id);
-  localStorage.setItem('hairtruth_compare', JSON.stringify(compareList));
-  updateCompareUI();
-  if (compareList.length < 2) {
-    closeCompareModal();
-  } else {
-    openCompareModal();
+  // 목록을 좁혀도 비교에 고른 병원을 잃지 않도록 위쪽에 따로 표시한다.
+  function pick(id){
+    if(selected.has(id))selected.delete(id);
+    else if(selected.size<2)selected.add(id);
+    updateList();
   }
-}
-
-// 기존 shared.js의 DOMContentLoaded와 통합하거나 아래와 같이 추가
-document.addEventListener('DOMContentLoaded', updateCompareUI);
-
-
-// ── 공개 데이터 상태 안내 ──
-// 실제 영수증 검증 데이터가 축적되기 전에는 예상·예시 수치를 노출하지 않습니다.
-document.addEventListener('DOMContentLoaded', function () {
-  function replaceExactText(selector, from, to) {
-    document.querySelectorAll(selector).forEach(function (el) {
-      if (el.textContent.trim() === from) el.textContent = to;
+  function updateList(){
+    // 입력한 조건이 있을 때만 초기화 버튼을 보인다. 비교할 병원과 찜은 지우지 않는다.
+    document.querySelector('[data-all]').hidden=!localSearch.value&&!district&&!filterSaved;
+    saveNote.hidden=!saved.size&&!saveNote.textContent.includes('브라우저');
+    const words=localSearch.value.trim().split(/\s+/).map(w=>normalize(w).replaceAll('-',''));
+    districts.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.area===district)));
+    savedOnly.textContent='찜한 곳 '+saved.size;
+    savedOnly.setAttribute('aria-pressed',String(filterSaved));
+    forget.hidden=!saved.size;
+    let found=0,retained=0;
+    for(const clinic of clinics){
+      const name=clinic.querySelector('h2').textContent.trim();
+      const id=clinic.dataset.clinic;
+      const picked=selected.has(id);
+      const {parts,initials}=searchable.get(clinic);
+      const hit=(!filterSaved||saved.has(id))&&(!district||district===clinic.dataset.dong)&&words.every(w=>
+        parts.some(part=>part.includes(w))||
+        (/^[ㄱ-ㅎ\u1100-\u1112]+$/u.test(w)&&initials.some(part=>part.includes(initialText(w)))));
+      // 검색 중에는 먼저 고른 병원도 보이게 한다. 동별 필터나 찜 목록에서는 위의 선택 칸만 유지한다.
+      const keep=picked&&!district&&!filterSaved&&!hit;
+      clinic.hidden=!hit&&!keep;
+      if(keep)retained++;
+      if(hit)found++;
+      const control=clinic.querySelector('[data-select]');
+      control.setAttribute('aria-pressed',String(picked));
+      control.textContent=picked?'선택 해제':'비교 선택';
+      // 음성으로도 병원 이름과 현재 버튼의 동작을 함께 들을 수 있게 한다.
+      control.setAttribute('aria-label',clinic.querySelector('h2').textContent.trim()+' '+control.textContent);
+      control.disabled=!picked&&selected.size===2;
+      const heart=clinic.querySelector('[data-save]');
+      heart.setAttribute('aria-pressed',String(saved.has(id)));
+      heart.textContent=saved.has(id)?'♥ 찜 해제':'♡ 찜하기';
+      heart.setAttribute('aria-label',name+(saved.has(id)?' 찜 해제':' 찜하기'));
+    }
+    document.querySelector('#matches').textContent='검색 결과 '+found+'곳 · 비교 '+selected.size+'/2'+(retained?' · 선택 '+retained+'곳 추가 표시':'');
+    noHits.hidden=found>0;
+    noHits.querySelector('p').textContent=filterSaved&&!saved.size?'아직 찜한 곳이 없어요. 병원 이름 아래의 찜하기를 눌러 보세요.':'조건에 맞는 병원이 없어요. 동네나 병원 이름을 바꿔 보세요.';
+    chosen.replaceChildren();
+    for(const id of selected){
+      const name=byId.get(id).querySelector('h2').textContent;
+      const remove=button(name+' ×',()=>{
+        pick(id);
+        (chosen.querySelector('button')||localSearch).focus({preventScroll:true});
+      });
+      remove.setAttribute('aria-label',name+' 비교에서 제외');
+      chosen.append(remove);
+    }
+    pair.disabled=selected.size!==2;
+  }
+  for(const clinic of clinics){
+    const id=clinic.dataset.clinic;
+    clinic.querySelector('[data-select]').addEventListener('click',()=>pick(id));
+    clinic.querySelector('[data-save]').addEventListener('click',()=>{
+      if(saved.has(id))saved.delete(id);else saved.add(id);
+      persist();
+      updateList();
+      if(clinic.hidden)savedOnly.focus({preventScroll:true});
     });
   }
-
-  replaceExactText('.hero-badge', '100% 영수증 검증 기반', '영수증 후기 데이터 수집 중');
-  replaceExactText('.hero p', '수많은 광고성 후기 속에서 진짜 영수증으로 검증된 병원 가격과 치료 후기를 공개합니다.', '광고성 정보 대신 공개 자료와 이용자 영수증 제보를 구분해, 검토가 끝난 정보부터 공개합니다.');
-  replaceExactText('.section-sub', '헤어트루스는 과장된 광고 대신 실제 방문 고객의 데이터를 기반으로 정직한 정보를 안내합니다.', '헤어트루스는 공개 자료와 이용자 제보를 출처별로 구분해, 확인된 정보부터 투명하게 안내합니다.');
-
-  replaceExactText('.how-section .section-sub', '영수증 기반 3단계 검증 프로세스로 광고성 후기를 완전히 차단합니다.', '영수증 제보는 개인정보를 가린 뒤 운영자 검토를 거쳐 공개합니다.');
-  replaceExactText('.how-section .step:nth-child(2) h3', 'AI 진위 검증', '운영자 검토');
-  replaceExactText('.how-section .step:nth-child(2) p', 'AI가 영수증의 병원명, 진료일, 금액 등을 자동 분석해 위조 여부를 판별합니다.', '병원명·진료일·결제 정보의 일치 여부와 개인정보 가림 상태를 확인합니다.');
-  replaceExactText('.how-section .step:nth-child(3) h3', '투명한 정보 공개', '출처와 함께 공개');
-  replaceExactText('.how-section .step:nth-child(3) p', '검증된 후기와 실제 지불 금액이 병원 프로필에 정확히 반영됩니다.', '검토를 마친 제보만 등록하며, 데이터가 쌓이면 병원별 정보로 반영합니다.');
-  replaceExactText('.hospitals-section .section-title', '인증 후기 많은 탈모 기관', '탈모 치료 기관 찾기');
-  replaceExactText('.hospitals-section .section-sub', '병원·한의원까지, 영수증으로 검증된 실제 방문자 후기 기반 정보입니다.', '영수증 인증 후기 데이터는 현재 수집 중입니다. 검토 완료된 정보부터 순차적으로 공개합니다.');
-
-  document.querySelectorAll('.eff-row').forEach(function (row) {
-    if (row.textContent.indexOf('만족도 (후기 기반)') !== -1) row.remove();
+  for(const b of districts)b.addEventListener('click',()=>{
+    district=b.dataset.area;
+    localSearch.value='';
+    updateList();
   });
-  document.querySelectorAll('.gstat-row').forEach(function (row) {
-    if (row.textContent.indexOf('영수증 인증 후기') !== -1) row.remove();
+  savedOnly.addEventListener('click',()=>{filterSaved=!filterSaved;updateList()});
+  forget.addEventListener('click',()=>{
+    saved.clear();
+    filterSaved=false;
+    persist();
+    updateList();
+    savedOnly.focus({preventScroll:true});
   });
-
-  var price = document.querySelector('.price-section');
-  if (price) {
-    var title = price.querySelector('.section-title');
-    var sub = price.querySelector('.section-sub');
-    if (title) title.textContent = '영수증 기반 가격 데이터 준비 중';
-    if (sub) sub.textContent = '현재는 공개 자료와 이용자 제보를 분리해 확인하고 있습니다. 실제 결제 데이터가 충분히 쌓인 뒤 표본 수·지역·시점과 함께 공개합니다.';
-    var charts = price.querySelector('.chart-row');
-    var table = price.querySelector('.price-table-wrap');
-    if (charts) charts.style.display = 'none';
-    if (table) table.style.display = 'none';
+  localSearch.addEventListener('input',updateList);
+  // 빈 목록에서도 검색창으로 돌아가 같은 동작을 할 수 있다.
+  function resetSearch(){
+    district='';
+    filterSaved=false;
+    localSearch.value='';
+    updateList();
+    localSearch.focus();
   }
-
-  replaceExactText('.price-section .section-title', '실제 지불 금액 & 가격 변동 추이', '영수증 기반 가격 데이터 준비 중');
-  replaceExactText('.price-section .section-sub', '영수증 인증 데이터를 집계한 실제 비급여 진료비와 최근 6개월 가격 변동입니다.', '현재는 공개 자료와 이용자 제보를 분리해 확인하고 있습니다. 실제 결제 데이터가 충분히 쌓인 뒤 표본 수·지역·시점과 함께 공개합니다.');
-  replaceExactText('.section-sub', '탈모 유형과 진행 단계에 따라 적합한 치료법이 다릅니다. 영수증 후기 데이터를 기반으로 정리했습니다.', '탈모 유형과 진행 단계에 따라 적합한 치료법이 다릅니다. 아래 내용은 일반적인 참고 정보이며, 치료 선택은 의료진과 상담하세요.');
-});
-
-
-// ── 공식 블로그 링크 통일 ──
-document.addEventListener('DOMContentLoaded', function () {
-  var blogUrl = 'https://blog.naver.com/hair_truth';
-  document.querySelectorAll('a').forEach(function (link) {
-    var label = link.textContent.trim();
-    var href = link.getAttribute('href');
-    if (href === 'https://blog.naver.com/ghl0412' || label === '네이버 블로그') {
-      link.href = blogUrl;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-    }
+  document.querySelector('[data-all]').addEventListener('click',resetSearch);
+  document.querySelector('[data-again]').addEventListener('click',resetSearch);
+  pair.addEventListener('click',()=>{
+    if(selected.size===2)location.href='price.html?pair='+[...selected].join(',')+'#compare';
   });
-});
+  restore();
+  updateList();
+  window.addEventListener('pageshow',e=>{if(e.persisted){restore();updateList()}});
+}
+
+// 금액이 하나라도 비었거나 올바르지 않으면 가격 차이를 확정하지 않는다.
+const costs=document.querySelector('.cost-grid');
+if(costs){
+  const names=new Map(costs.dataset.names.split('|').map(item=>item.split(':')));
+  const pair=(new URLSearchParams(location.search).get('pair')||'').split(',');
+  const labels=['병원 A','병원 B'];
+  if(pair.length===2&&pair[0]!==pair[1]&&pair.every(n=>names.has(n))){
+    costs.querySelectorAll('[data-name]').forEach((node,i)=>{
+      labels[i]=names.get(pair[i]);
+      for(const field of costs.querySelectorAll('input')){
+        const key='병원 '+(i===0?'A':'B');
+        field.setAttribute('aria-label',field.getAttribute('aria-label').replace(key,labels[i]));
+      }
+      node.textContent=labels[i];
+    });
+  }
+  const money=n=>n.toLocaleString('ko-KR')+'원';
+  const fields=[...costs.querySelectorAll('input')];
+  const summaries=costs.querySelectorAll('[data-total]');
+  const difference=document.querySelector('#difference');
+  const breakdown=document.querySelector('#per-item');
+  const unit=document.querySelector('#quote-unit');
+  // 금액을 잘못 적었을 때 화면 아래까지 내려가지 않아도 잘못된 칸과 고치는 방법을 볼 수 있다.
+  const warning='0부터 999,999,999까지 원 단위 숫자로 적어 주세요.';
+  const hints=new Map();
+  fields.forEach((field,index)=>{
+    const wrap=make('div','','cost-field');
+    const hint=make('small','숫자만 입력 (최대 9자리)');
+    hint.id='amount-help-'+index;
+    hint.hidden=true;
+    field.before(wrap);
+    wrap.append(field,hint);
+    hints.set(field,hint);
+  });
+  let completed=false;
+  function recalculate(){
+    const sums=[0,0],counts=[0,0],invalid=[false,false];
+    for(const field of fields){
+      const side=field.dataset.cost==='A'?0:1;
+      const raw=field.value.trim();
+      const value=Number(raw.replaceAll(',',''));
+      const valid=/^(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(raw)&&value<=999999999;
+      field.setAttribute('aria-invalid',String(!!raw&&!valid));
+      const hint=hints.get(field);
+      hint.hidden=!raw||valid;
+      field.setAttribute('aria-describedby',hint.hidden?'cost-help':hint.id);
+      if(valid){sums[side]+=value;counts[side]++}
+      else if(raw)invalid[side]=true;
+    }
+    summaries.forEach((el,i)=>{
+      el.textContent=invalid[i]?'입력 확인':counts[i]===4?money(sums[i]):'미확인';
+    });
+    const gap=Math.abs(sums[0]-sums[1]);
+    // 각 병원의 같은 항목이 모두 확인돼야 항목별 차액을 보여 준다.
+    const ready=!invalid.some(Boolean)&&counts.every(n=>n===4);
+    breakdown.hidden=!ready;
+    const list=breakdown.querySelector('ul');
+    list.replaceChildren();
+    if(ready){
+      ['진찰료','검사비','약값','시술·기타'].forEach((item,i)=>{
+        const delta=Number(fields[i*2].value.replaceAll(',',''))-Number(fields[i*2+1].value.replaceAll(',',''));
+        list.append(make('li',item+' · '+(delta===0?'같은 금액':labels[delta<0?0:1]+' 쪽이 '+money(Math.abs(delta))+' 낮음')));
+      });
+      // 이용 횟수만 알린다. 같은 견적을 고칠 때마다 중복 집계하지 않는다.
+      if(!completed)document.dispatchEvent(new Event('ht:comparison-complete'));
+      completed=true;
+    }
+    difference.textContent=invalid.some(Boolean)?warning:
+      counts.some(n=>n!==4)?'두 병원의 항목을 모두 입력하면 차액이 표시됩니다.':
+      unit.value+' 기준 · '+(gap?labels[sums[0]<sums[1]?0:1]+'의 입력 합계가 '+money(gap)+' 더 낮습니다.':'입력한 두 금액이 같습니다.');
+  }
+  unit.addEventListener('change',recalculate);
+  costs.addEventListener('input',recalculate);
+  function clearQuote(){
+    completed=false;
+    fields.forEach(field=>field.value='');
+    recalculate();
+  }
+  document.querySelector('[data-clear]').addEventListener('click',()=>{
+    clearQuote();
+    fields[0].focus();
+  });
+  window.addEventListener('pagehide',clearQuote);
+  recalculate();
+}
+
+// 질문 본문도 함께 검색한다. 검색어는 주소나 서버에 기록하지 않는다.
+const findGuide=document.querySelector('#find-guide');
+if(findGuide){
+  const output=document.querySelector('#guide-result');
+  const clean=t=>t.toLowerCase().replace(/\s/g,'');
+  const panels=links.map(a=>document.getElementById(a.hash.slice(1)));
+  function filter(){
+    const term=clean(findGuide.value);
+    // 검색어를 썼을 때만 지우기 동작을 제공한다.
+    document.querySelector('#reset-guide').hidden=!findGuide.value;
+    let count=0;
+    panels.forEach((p,i)=>{
+      const hit=clean(p.textContent).includes(term);
+      links[i].hidden=!hit;
+      if(hit)count++;
+      if(term){
+        links[i].removeAttribute('aria-current');
+        p.hidden=!hit;
+      }
+    });
+    if(!term)selectGuide();
+    output.textContent=term?(count?'관련 항목 '+count+'개 · 이름을 누르면 해당 항목만 봅니다.':'검색 결과가 없습니다. 약물, 검사, 비용 등으로 검색해 보세요.'):'';
+  }
+  function reset(){findGuide.value='';filter()}
+  findGuide.addEventListener('input',filter);
+  document.querySelector('#reset-guide').onclick=()=>{reset();findGuide.focus()};
+  for(const a of links)a.addEventListener('click',reset);
+  window.addEventListener('popstate',reset);
+  window.addEventListener('pageshow',filter);
+}
+// 시험판에서만 생성되는 영역. 승인된 문장만 표시하고 삭제·만료를 반영한다.
+const feed=document.querySelector('#experiences');
+if(feed){
+  let version=0;
+  async function readFeed(){
+    const turn=++version;
+    try{
+      const response=await fetch('/api/experiences',{cache:'no-store'});
+      if(!response.ok)throw Error();
+      const rows=await response.json();
+      if(turn!==version)return;
+      const items=rows.map(value=>{const p=document.createElement('p');p.textContent=value;return p});
+      feed.replaceChildren(...items);
+      if(!rows.length)feed.textContent='승인된 시험 후기가 없습니다.';
+    }catch{if(turn===version)feed.textContent='시험 후기를 불러오지 못했습니다.'}
+  }
+  const changes=new BroadcastChannel('hairtruth-local-account');
+  changes.onmessage=readFeed;
+  window.addEventListener('pageshow',readFeed);
+  window.addEventListener('focus',readFeed);
+  setInterval(()=>{if(!document.hidden)readFeed()},15000);
+}

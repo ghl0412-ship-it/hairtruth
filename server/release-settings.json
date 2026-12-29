@@ -1,0 +1,20 @@
+{
+  "operator": null,
+  "privacyOfficer": null,
+  "contact": null,
+  "age": 14,
+  "visibility": "individual",
+  "processingPartners": null,
+  "transfers": null,
+  "backupPolicy": null,
+  "effectiveDate": null,
+  "project": null,
+  "verified": {
+    "policy": false,
+    "intake": false,
+    "infrastructure": false,
+    "recovery": false,
+    "operations": false,
+    "field": false
+  }
+}

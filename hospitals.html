@@ -1,453 +1,371 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="naver-site-verification" content="b8cba84b3f635f6add33efc51ef47979f31ca9a1"/>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-T0L14PBQVW"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-T0L14PBQVW');</script>
-<script src="analytics-events.js" defer></script>
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>병원 찾기 — 헤어트루스</title>
-<meta name="description" content="탈모 병원 실제 가격을 영수증으로 인증해 공개하는 플랫폼.">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-:root{--ink:#1a1a1a;--cream:#f5f0e8;--warm:#f0e8d5;--accent:#c84b2f;--accent-soft:#e8a090;--teal:#2a6b6e;--teal-light:#e0f0f0;--gold:#b8932a;--mid:#6b6355;--line:#d4ccc0;--white:#fefefe;--verified:#2a7a4b;--verified-bg:#e8f5ee;}
-*{margin:0;padding:0;box-sizing:border-box;}
-body{background:var(--cream);color:var(--ink);font-family:'Noto Sans KR',sans-serif;line-height:1.6;overflow-x:hidden;}
-
-.notif-banner{background:linear-gradient(90deg,#1a1a1a 0%,#2a1a14 100%);padding:10px 5%;display:flex;align-items:center;justify-content:center;gap:16px;position:relative;}
-.notif-banner p{color:#ccc;font-size:0.78rem;}
-.notif-banner strong{color:var(--accent-soft);}
-.notif-badge{background:var(--accent);color:white;padding:2px 8px;border-radius:10px;font-size:0.7rem;font-weight:700;animation:pulse 2s infinite;}
-.notif-close{position:absolute;right:5%;background:none;border:none;color:#555;cursor:pointer;font-size:1rem;}
-@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.6;}}
-
-header{background:var(--ink);padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:64px;position:sticky;top:0;z-index:200;}
-.logo{font-family:'Noto Serif KR',serif;font-size:1.3rem;color:var(--cream);}
-.logo span{color:var(--accent-soft);}
-nav{display:flex;gap:1.8rem;align-items:center;}
-nav a{color:#aaa;text-decoration:none;font-size:0.85rem;transition:color 0.2s;}
-nav a:hover{color:var(--cream);}
-.nav-cta{background:var(--accent)!important;color:var(--white)!important;padding:8px 18px;border-radius:4px;}
-.mobile-menu-btn{display:none;background:none;border:none;color:var(--cream);font-size:1.4rem;cursor:pointer;}
-.mobile-nav{display:none;position:fixed;top:64px;left:0;right:0;background:var(--ink);border-top:1px solid #333;z-index:199;padding:20px 5%;flex-direction:column;gap:0;}
-.mobile-nav a{color:#aaa;text-decoration:none;font-size:0.95rem;padding:14px 0;border-bottom:1px solid #222;display:block;}
-.mobile-nav.open{display:flex;}
-
-.hero{background:var(--ink);padding:80px 5% 70px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative;overflow:hidden;}
-.hero::before{content:'';position:absolute;top:-40%;right:-10%;width:500px;height:500px;background:radial-gradient(circle,rgba(200,75,47,0.12) 0%,transparent 70%);pointer-events:none;}
-.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(200,75,47,0.15);border:1px solid rgba(200,75,47,0.35);color:var(--accent-soft);padding:6px 14px;border-radius:20px;font-size:0.78rem;margin-bottom:24px;}
-.hero-badge::before{content:'●';font-size:0.5rem;}
-.hero h1{font-family:'Noto Serif KR',serif;font-size:clamp(2rem,3.5vw,2.8rem);color:var(--cream);line-height:1.35;margin-bottom:20px;}
-.hero h1 em{color:var(--accent-soft);font-style:normal;border-bottom:2px solid var(--accent);}
-.hero>div>p{color:#8a8278;font-size:0.95rem;line-height:1.8;margin-bottom:36px;}
-.hero-actions{display:flex;gap:14px;flex-wrap:wrap;}
-.btn-primary{background:var(--accent);color:white;padding:13px 28px;border-radius:6px;border:none;cursor:pointer;font-size:0.9rem;font-family:'Noto Sans KR',sans-serif;font-weight:500;transition:all 0.2s;text-decoration:none;display:inline-block;}
-.btn-primary:hover{background:#a83d24;transform:translateY(-1px);}
-.btn-secondary{background:transparent;color:var(--cream);padding:13px 28px;border-radius:6px;border:1px solid #444;font-size:0.9rem;font-family:'Noto Sans KR',sans-serif;text-decoration:none;display:inline-block;transition:all 0.2s;}
-
-section{padding:70px 5%;}
-.section-label{font-family:'DM Mono',monospace;font-size:0.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:10px;}
-.section-title{font-family:'Noto Serif KR',serif;font-size:clamp(1.5rem,2.5vw,2rem);color:var(--ink);margin-bottom:12px;line-height:1.4;}
-.section-sub{color:var(--mid);font-size:0.9rem;max-width:540px;line-height:1.7;margin-bottom:40px;}
-
-/* SEARCH */
-.search-section{background:var(--white);padding:48px 5%;}
-.search-center{text-align:center;margin-bottom:28px;}
-.search-center .section-title{margin-bottom:6px;}
-.search-center .section-sub{margin:0 auto 0;}
-.search-box{background:var(--cream);border:2px solid var(--line);border-radius:12px;padding:16px 20px;display:flex;gap:12px;align-items:center;max-width:760px;margin:0 auto 24px;transition:border-color 0.2s;}
-.search-box:focus-within{border-color:var(--teal);}
-.search-box input{flex:1;border:none;background:transparent;font-size:0.95rem;font-family:'Noto Sans KR',sans-serif;color:var(--ink);outline:none;}
-.search-box input::placeholder{color:#bbb;}
-.search-btn{background:var(--ink);color:var(--cream);padding:10px 22px;border-radius:8px;border:none;cursor:pointer;font-family:'Noto Sans KR',sans-serif;font-size:0.85rem;white-space:nowrap;transition:background 0.2s;}
-.search-btn:hover{background:#333;}
-
-/* FILTER PANEL */
-.filter-panel{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:0;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:var(--white);}
-.fp-row{display:flex;align-items:stretch;border-bottom:1px solid var(--line);}
-.fp-row:last-child{border-bottom:none;}
-.fp-label{width:72px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:0.72rem;font-weight:700;color:var(--mid);font-family:'DM Mono',monospace;letter-spacing:0.5px;text-transform:uppercase;background:var(--warm);border-right:1px solid var(--line);padding:12px 8px;text-align:center;}
-.fp-chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px;align-items:center;flex:1;}
-.fp-chip{padding:6px 14px;border-radius:20px;border:1.5px solid var(--line);background:var(--white);font-size:0.8rem;cursor:pointer;color:#555;transition:all 0.18s;font-family:'Noto Sans KR',sans-serif;font-weight:400;white-space:nowrap;line-height:1;}
-.fp-chip:hover{border-color:var(--teal);color:var(--teal);background:var(--teal-light);}
-.fp-chip.on{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:600;}
-
-.fp-slider-row{display:flex;align-items:stretch;border-bottom:1px solid var(--line);}
-.fp-slider-body{flex:1;display:flex;align-items:center;gap:14px;padding:12px 16px;flex-wrap:wrap;}
-.fp-slider-body span{font-size:0.8rem;color:var(--mid);}
-.fp-slider-body input[type=range]{flex:1;min-width:100px;accent-color:var(--teal);}
-.fp-range-val{font-family:'DM Mono',monospace;color:var(--teal);font-size:0.82rem;min-width:58px;font-weight:600;}
-
-.fp-reset{display:flex;align-items:center;justify-content:flex-end;max-width:760px;margin:10px auto 0;}
-.fp-reset-btn{background:none;border:none;font-size:0.78rem;color:#aaa;cursor:pointer;font-family:'Noto Sans KR',sans-serif;display:flex;align-items:center;gap:4px;transition:color 0.2s;}
-.fp-reset-btn:hover{color:var(--accent);}
-
-/* HOW */
-.how-section{background:var(--white);}
-.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;}
-.step{background:var(--white);padding:40px 32px;}
-.step-num{font-family:'DM Mono',monospace;font-size:3rem;color:var(--line);line-height:1;margin-bottom:20px;}
-.step-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:16px;}
-.step h3{font-size:1rem;font-weight:700;margin-bottom:10px;}
-.step p{font-size:0.85rem;color:var(--mid);line-height:1.7;}
-
-/* HOSPITALS */
-.hospitals-section{background:#f7f8fa;}
-.filter-bar{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap;align-items:center;}
-.filter-chip{padding:7px 15px;border-radius:20px;border:1.5px solid #e0e0e0;background:#fff;font-size:0.8rem;cursor:pointer;color:#666;transition:all 0.2s;font-family:'Noto Sans KR',sans-serif;font-weight:500;}
-.filter-chip:hover,.filter-chip.active{background:var(--ink);color:#fff;border-color:var(--ink);}
-
-.hospital-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;}
-
-.stat-dashboard{background:#fff;border:1.5px solid #ebebeb;border-radius:14px;padding:24px 28px;display:flex;gap:0;margin-top:28px;}
-.stat-dash-item{flex:1;padding:0 20px;border-right:1px solid #ebebeb;}
-.stat-dash-item:first-child{padding-left:0;}
-.stat-dash-item:last-child{border-right:none;}
-.sd-label{font-size:0.78rem;color:#888;margin-bottom:4px;}
-.sd-val{font-size:1.5rem;font-weight:800;color:#111;font-family:'DM Mono',monospace;line-height:1.1;}
-.sd-unit{font-size:0.78rem;color:#555;font-weight:400;margin-left:2px;}
-
-footer{background:#111;padding:48px 5% 32px;color:#555;}
-.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px;}
-.footer-brand .logo{font-size:1.1rem;display:block;margin-bottom:10px;}
-.footer-brand p{font-size:0.8rem;line-height:1.7;color:#444;}
-.footer-col h4{font-size:0.75rem;letter-spacing:1px;text-transform:uppercase;color:#555;margin-bottom:12px;font-family:'DM Mono',monospace;}
-.footer-col a{display:block;color:#3a3a3a;text-decoration:none;font-size:0.8rem;margin-bottom:8px;transition:color 0.2s;}
-.footer-col a:hover{color:#777;}
-.footer-bottom{border-top:1px solid #1a1a1a;padding-top:22px;display:flex;justify-content:space-between;font-size:0.72rem;color:#2a2a2a;flex-wrap:wrap;gap:10px;}
-.disclaimer{background:#1a1a1a;border:1px solid #222;border-radius:6px;padding:9px 13px;font-size:0.7rem;color:#333;margin-top:14px;line-height:1.6;}
-
-@media(max-width:900px){
-  .hero{grid-template-columns:1fr;gap:36px;}
-  .steps-grid{grid-template-columns:1fr;}
-  .footer-grid{grid-template-columns:1fr 1fr;}
-  nav{display:none;}
-  .mobile-menu-btn{display:block;}
-}
-</style>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="naver-site-verification" content="b8cba84b3f635f6add33efc51ef47979f31ca9a1">
+<title>목포시 피부과 찾기와 견적 비교 | 헤어트루스</title>
+<meta name="description" content="목포시 보건소 공개 목록에서 동 이름과 도로명으로 피부과를 찾아보세요. 탈모 진료 여부는 방문 전 병원에 확인하세요.">
+<link rel="canonical" href="https://hairtruth.kr/hospitals.html">
+<meta property="og:url" content="https://hairtruth.kr/hospitals.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="헤어트루스">
+<meta property="og:title" content="목포시 피부과 찾기와 견적 비교 | 헤어트루스">
+<meta property="og:description" content="목포시 보건소 공개 목록에서 동 이름과 도로명으로 피부과를 찾아보세요. 탈모 진료 여부는 방문 전 병원에 확인하세요.">
+<link rel="stylesheet" href="site.css">
+<script defer src="shared.js">
+</script>
+<script defer src="price-data-status.js">
+</script>
+<script defer src="analytics-events.js">
+</script>
 </head>
 <body>
-<div class="notif-banner" id="nb">
-  <span class="notif-badge">알림</span>
-  <p>🧾 <strong>영수증 인증</strong> 기반 탈모 병원 정보 — <a href="https://open.kakao.com/o/gSX50zki" target="_blank" style="color:var(--accent-soft)">채팅방 참여하기 →</a></p>
-  <button class="notif-close" onclick="document.getElementById('nb').style.display='none'">✕</button>
-</div>
+<a class="skip" href="#main">본문으로 이동</a>
+<div class="notice-bar">접수 준비 중 · 영수증은 보내지 마세요.</div>
+<a data-member-link hidden>회원 서비스</a>
 <header>
-  <div class="logo" onclick="location.href='index.html'" style="cursor:pointer;">헤어<span>트루스</span></div>
-  <nav>
-    <a href="hospitals.html">병원 찾기</a>
-    <a href="ranking.html">랭킹</a>
-    <a href="price.html">가격표</a>
-    <a href="guide.html">치료 가이드</a>
-    <a href="reviews.html">후기</a>
-    <a href="qa.html">Q&A</a>
-    <a href="#" onclick="openDiag();return false;" style="color:var(--accent-soft)!important">🔬 자가진단</a>
-    <a href="#" id="navAuthBtn" onclick="handleNavAuth();return false;" style="border:1px solid #444;padding:7px 16px;border-radius:4px;color:#aaa;text-decoration:none;">로그인</a>
-    <a href="#" onclick="openReviewModal();return false;" class="nav-cta">후기 수집 안내</a>
-  </nav>
-  <button class="mobile-menu-btn" onclick="document.getElementById('mn').classList.toggle('open')">☰</button>
+<div class="wrap bar">
+<a class="logo" href="index.html" aria-label="헤어트루스 홈">헤어<span>트루스</span>
+</a>
+<button class="toggle" aria-expanded="false" aria-controls="menu">메뉴</button>
+<nav id="menu" aria-label="주 메뉴">
+<a href="hospitals.html" aria-current="page">병원 찾기</a>
+<a href="ranking.html">랭킹</a>
+<a href="price.html">진료비 비교</a>
+<a href="guide.html">치료 가이드</a>
+<a href="reviews.html">후기</a>
+<a href="qa.html">Q&A</a>
+<a class="out mobile-only" href="https://docs.google.com/forms/d/e/1FAIpQLSfzLDILyNgFxTaTLzO3Gt4l86FhPUPzcrwuTO4UfRlKgAgMlQ/viewform" target="_blank" rel="noopener noreferrer">베타 설문<span class="sr"> (새 창)</span>
+</a>
+<button class="check" data-check>상담 준비하기</button>
+</nav>
+</div>
 </header>
-<div class="mobile-nav" id="mn">
-  <a href="hospitals.html">병원 찾기</a>
-  <a href="ranking.html">병원 랭킹</a>
-  <a href="price.html">비급여 가격표</a>
-  <a href="guide.html">치료 가이드</a>
-  <a href="reviews.html">후기</a>
-  <a href="qa.html">Q&A 커뮤니티</a>
+<main id="main" class="inside wrap">
+<h1>병원 찾기</h1>
+<p class="lead">목포시 피부과 6곳 중 두 곳을 골라 견적을 비교해 보세요. <a href="#nationwide">다른 지역 찾기</a>
+</p>
+<div class="lookup">
+<h2 class="sr">목포시 피부과 검색</h2>
+<div class="place">
+<div>
+<input type="search" id="local-area" placeholder="병원명·동네·초성 검색" aria-label="목포시 병원명 또는 동네 검색, 초성 입력 가능" maxlength="60" autocomplete="off">
+<button data-all hidden>초기화</button>
 </div>
-
-<!-- SEARCH -->
-<div class="search-section" id="search" style="display:none">
-  <div class="search-center">
-    <div class="section-label">병원 검색</div>
-    <div class="section-title">원하는 조건으로 병원 찾기</div>
-    <div class="section-sub">지역, 시술, 가격대로 조건에 맞는 병원을 검색하세요.</div>
-  </div>
-  <div class="search-box">
-    <span style="font-size:1.1rem;color:#aaa">🔍</span>
-    <input type="text" id="searchInput" placeholder="병원명, 지역, 시술명 (예: 강남 모발이식, PRP 피부과)" onkeyup="if(event.key==='Enter') searchHospitals()">
-    <button class="search-btn" onclick="searchHospitals()">검색</button>
-  </div>
-  <div class="filter-panel">
-    <!-- 지역 -->
-    <div class="fp-row">
-      <div class="fp-label">지역</div>
-      <div class="fp-chips" id="fp-region" style="flex-direction:column;gap:8px;padding:12px 14px;">
-        <div style="display:flex;flex-wrap:wrap;gap:6px;" id="fp-sido-row">
-          <button class="fp-chip on" onclick="selectSido(this,'전체')">전체</button>
-          <button class="fp-chip" onclick="selectSido(this,'서울특별시')">서울</button>
-          <button class="fp-chip" onclick="selectSido(this,'경기도')">경기</button>
-          <button class="fp-chip" onclick="selectSido(this,'인천광역시')">인천</button>
-          <button class="fp-chip" onclick="selectSido(this,'부산광역시')">부산</button>
-          <button class="fp-chip" onclick="selectSido(this,'대구광역시')">대구</button>
-          <button class="fp-chip" onclick="selectSido(this,'대전광역시')">대전</button>
-          <button class="fp-chip" onclick="selectSido(this,'광주광역시')">광주</button>
-          <button class="fp-chip" onclick="selectSido(this,'전라남도')">전남</button>
-          <button class="fp-chip" onclick="selectSido(this,'경상북도')">경북</button>
-          <button class="fp-chip" onclick="selectSido(this,'제주특별자치도')">제주</button>
-        </div>
-      </div>
-    </div>
-    <!-- 슬라이더 -->
-    <div class="fp-row fp-slider-row">
-      <div class="fp-label">조건</div>
-      <div class="fp-slider-body">
-        <span>💰 상한</span>
-        <input type="range" min="10" max="500" value="200" step="10" oninput="document.getElementById('pv2').textContent=this.value+'만원'">
-        <span class="fp-range-val" id="pv2">200만원</span>
-        <span style="margin-left:12px">🚇 거리</span>
-        <input type="range" min="1" max="30" value="10" oninput="document.getElementById('dv2').textContent=this.value+'km'">
-        <span class="fp-range-val" id="dv2">10km</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="fp-reset">
-    <button class="fp-reset-btn" onclick="fpResetAll()">↺ 필터 초기화</button>
-  </div>
 </div>
-
-<!-- HOW IT WORKS -->
-<section class="how-section">
-  <div class="section-label">How It Works</div>
-  <div class="section-title">어떻게 신뢰할 수 있나요?</div>
-  <div class="section-sub">영수증 제보는 개인정보를 가린 뒤 운영자 검토를 거쳐 공개합니다.</div>
-  <div class="steps-grid">
-    <div class="step"><div class="step-num">01</div><div class="step-icon" style="background:#fef3f0">📋</div><h3>영수증 업로드</h3><p>탈모 병원 방문 후 발급받은 진료비 영수증을 사진으로 업로드합니다.</p></div>
-    <div class="step"><div class="step-num">02</div><div class="step-icon" style="background:#e8f5ee">🔎</div><h3>운영자 검토</h3><p>병원명·진료일·결제 정보의 일치 여부와 개인정보 가림 상태를 확인합니다.</p></div>
-    <div class="step"><div class="step-num">03</div><div class="step-icon" style="background:#e8f0fe">📊</div><h3>출처와 함께 공개</h3><p>검토를 마친 제보만 등록하며, 데이터가 쌓이면 병원별 정보로 반영합니다.</p></div>
-  </div>
-</section>
-
-<!-- HOSPITAL CARDS -->
-<section class="hospitals-section">
-  <div class="section-label">병원 찾기</div>
-  <div class="section-title">탈모 치료 기관 찾기</div>
-  <div class="section-sub">기관 정보와 후기 데이터는 준비 중입니다. 확인을 마친 정보부터 순서대로 공개합니다.</div>
-
-  <div class="filter-bar" style="display:none">
-    <button class="filter-chip active" onclick="filterType(this, '')">전체</button>
-    <button class="filter-chip" onclick="filterType(this, 'hair')">모발이식</button>
-    <button class="filter-chip" onclick="filterType(this, 'clinic')">피부과·클리닉</button>
-    <button class="filter-chip" onclick="filterType(this, 'oriental')">한의원</button>
-    <button id="favFilterBtn" onclick="toggleFavFilter(this)" class="filter-chip" style="display:flex;align-items:center;gap:5px;">
-      <span>♡</span> 즐겨찾기만
-    </button>
-  </div>
-
-  <div id="pendingNotice" style="text-align:center;padding:60px 20px;background:var(--white);border:2px dashed var(--line);border-radius:16px;margin-top:16px;">
-    <div style="font-size:1.2rem;font-weight:700;color:var(--ink);margin-bottom:8px;">기관 정보를 확인 중입니다</div>
-    <div style="font-size:0.88rem;color:var(--mid);line-height:1.7;">주소·전화번호·진료 여부를 확인한 기관부터 다시 공개합니다.</div>
-  </div>
-  <div class="hospital-grid" id="instGrid"></div>
-
-  <div id="emptyState" style="text-align:center;padding:60px 20px;background:var(--white);border:2px dashed var(--line);border-radius:16px;margin-top:16px;display:none;">
-    <div style="font-size:3.5rem;margin-bottom:16px;">🧾</div>
-    <div style="font-size:1.2rem;font-weight:700;color:var(--ink);margin-bottom:8px;">등록된 정보가 없습니다</div>
-    <div style="font-size:0.88rem;color:var(--mid);">검색 조건이나 필터를 변경해보세요.</div>
-  </div>
-
-  <div class="stat-dashboard" style="display:none">
-    <div class="stat-dash-item"><div class="sd-label">등록 기관 수</div><div class="sd-val" id="statHospitals">0<span class="sd-unit">곳</span></div></div>
-  </div>
-  <p style="margin-top:14px;font-size:0.85rem;color:var(--mid);line-height:1.7;">병원 광고비를 받지 않습니다. 영수증을 확인한 후기만 게재합니다.</p>
-</section>
-
+<div class="districts" role="group" aria-label="목포시 동별 검색">
+<button data-area="" aria-pressed="true">전체</button>
+<button data-area="상동" aria-pressed="false">상동</button>
+<button data-area="옥암동" aria-pressed="false">옥암동</button>
+<button data-area="산정동" aria-pressed="false">산정동</button>
+<button data-area="대안동" aria-pressed="false">대안동</button>
+<button data-saved-only aria-pressed="false">찜한 곳 0</button>
+</div>
+<p>
+<a class="out " href="https://health.mokpo.go.kr/health/hospitals/current_state/dermatology" target="_blank" rel="noopener noreferrer">목포시 보건소 공개 목록<span class="sr"> (새 창)</span>
+</a> · 2026.11.13 갱신<br>탈모 진료 여부와 비용은 전화로 확인해 주세요.</p>
+<div class="saved-tools">
+<span role="status" data-save-note>찜한 병원은 이 탭에서만 볼 수 있어요.</span>
+<button data-forget hidden>찜 모두 지우기</button>
+</div>
+</div>
+<div class="directory-results">
+<div class="selection">
+<div>
+<p role="status" id="matches">
+</p>
+<div data-chosen>
+</div>
+</div>
+<button class="primary" data-pair disabled>두 곳 비교</button>
+</div>
+<div class="clinics">
+<article class="row" data-clinic="0612837675" data-dong="상동" itemscope itemtype="https://schema.org/MedicalClinic">
+<div class="clinic-info">
+<h2 itemprop="name">미세상피부과의원</h2>
+<p itemprop="address">목포시 신흥로 50, 2층 (상동)</p>
+<div class="contacts">
+<a itemprop="telephone" href="tel:061-283-7675" aria-label="미세상피부과의원에 전화 061-283-7675">061-283-7675</a>
+<a class="out " href="https://www.google.com/maps/search/?api=1&query=%EB%AF%B8%EC%84%B8%EC%83%81%ED%94%BC%EB%B6%80%EA%B3%BC%EC%9D%98%EC%9B%90%20%EB%AA%A9%ED%8F%AC%EC%8B%9C%20%EC%8B%A0%ED%9D%A5%EB%A1%9C%2050%2C%202%EC%B8%B5%20(%EC%83%81%EB%8F%99)" target="_blank" rel="noopener noreferrer">지도 보기<span class="sr"> (새 창)</span>
+</a>
+</div>
+</div>
+<div class="clinic-actions">
+<button data-select aria-pressed="false" aria-label="미세상피부과의원 비교 선택">비교 선택</button>
+<button data-save aria-pressed="false" aria-label="미세상피부과의원 찜하기">♡ 찜하기</button>
+</div>
+<details class="clinic-detail">
+<summary aria-label="미세상피부과의원 상세 정보와 전화 문의">상세 정보 · 전화로 확인할 내용</summary>
+<div class="clinic-profile">
+<div>
+<h3>방문 전 확인</h3>
+<p>탈모 진료 여부, 진료 시간과 비용은 아직 확인되지 않았어요. 예약 전에 미세상피부과의원에 문의하세요.</p>
+<a href="tel:061-283-7675">061-283-7675 전화하기</a>
+</div>
+<div>
+<h3>이렇게 물어보세요</h3>
+<ul>
+<li>탈모로 처음 방문하는데 예약이 필요한가요?</li>
+<li>진찰료 외에 검사비가 따로 있나요?</li>
+<li>약값은 약국에서 따로 내나요?</li>
+</ul>
+</div>
+</div>
+</details>
+</article>
+<article class="row" data-clinic="0612430096" data-dong="옥암동" itemscope itemtype="https://schema.org/MedicalClinic">
+<div class="clinic-info">
+<h2 itemprop="name">서울피부과의원</h2>
+<p itemprop="address">목포시 백년대로 391, 3층 (옥암동)</p>
+<div class="contacts">
+<a itemprop="telephone" href="tel:061-243-0096" aria-label="서울피부과의원에 전화 061-243-0096">061-243-0096</a>
+<a class="out " href="https://www.google.com/maps/search/?api=1&query=%EC%84%9C%EC%9A%B8%ED%94%BC%EB%B6%80%EA%B3%BC%EC%9D%98%EC%9B%90%20%EB%AA%A9%ED%8F%AC%EC%8B%9C%20%EB%B0%B1%EB%85%84%EB%8C%80%EB%A1%9C%20391%2C%203%EC%B8%B5%20(%EC%98%A5%EC%95%94%EB%8F%99)" target="_blank" rel="noopener noreferrer">지도 보기<span class="sr"> (새 창)</span>
+</a>
+</div>
+</div>
+<div class="clinic-actions">
+<button data-select aria-pressed="false" aria-label="서울피부과의원 비교 선택">비교 선택</button>
+<button data-save aria-pressed="false" aria-label="서울피부과의원 찜하기">♡ 찜하기</button>
+</div>
+<details class="clinic-detail">
+<summary aria-label="서울피부과의원 상세 정보와 전화 문의">상세 정보 · 전화로 확인할 내용</summary>
+<div class="clinic-profile">
+<div>
+<h3>방문 전 확인</h3>
+<p>탈모 진료 여부, 진료 시간과 비용은 아직 확인되지 않았어요. 예약 전에 서울피부과의원에 문의하세요.</p>
+<a href="tel:061-243-0096">061-243-0096 전화하기</a>
+</div>
+<div>
+<h3>이렇게 물어보세요</h3>
+<ul>
+<li>탈모로 처음 방문하는데 예약이 필요한가요?</li>
+<li>진찰료 외에 검사비가 따로 있나요?</li>
+<li>약값은 약국에서 따로 내나요?</li>
+</ul>
+</div>
+</div>
+</details>
+</article>
+<article class="row" data-clinic="0612793355" data-dong="산정동" itemscope itemtype="https://schema.org/MedicalClinic">
+<div class="clinic-info">
+<h2 itemprop="name">우리고운피부과의원</h2>
+<p itemprop="address">목포시 영산로 246 (산정동, 경훈빌딩)</p>
+<div class="contacts">
+<a itemprop="telephone" href="tel:061-279-3355" aria-label="우리고운피부과의원에 전화 061-279-3355">061-279-3355</a>
+<a class="out " href="https://www.google.com/maps/search/?api=1&query=%EC%9A%B0%EB%A6%AC%EA%B3%A0%EC%9A%B4%ED%94%BC%EB%B6%80%EA%B3%BC%EC%9D%98%EC%9B%90%20%EB%AA%A9%ED%8F%AC%EC%8B%9C%20%EC%98%81%EC%82%B0%EB%A1%9C%20246%20(%EC%82%B0%EC%A0%95%EB%8F%99%2C%20%EA%B2%BD%ED%9B%88%EB%B9%8C%EB%94%A9)" target="_blank" rel="noopener noreferrer">지도 보기<span class="sr"> (새 창)</span>
+</a>
+</div>
+</div>
+<div class="clinic-actions">
+<button data-select aria-pressed="false" aria-label="우리고운피부과의원 비교 선택">비교 선택</button>
+<button data-save aria-pressed="false" aria-label="우리고운피부과의원 찜하기">♡ 찜하기</button>
+</div>
+<details class="clinic-detail">
+<summary aria-label="우리고운피부과의원 상세 정보와 전화 문의">상세 정보 · 전화로 확인할 내용</summary>
+<div class="clinic-profile">
+<div>
+<h3>방문 전 확인</h3>
+<p>탈모 진료 여부, 진료 시간과 비용은 아직 확인되지 않았어요. 예약 전에 우리고운피부과의원에 문의하세요.</p>
+<a href="tel:061-279-3355">061-279-3355 전화하기</a>
+</div>
+<div>
+<h3>이렇게 물어보세요</h3>
+<ul>
+<li>탈모로 처음 방문하는데 예약이 필요한가요?</li>
+<li>진찰료 외에 검사비가 따로 있나요?</li>
+<li>약값은 약국에서 따로 내나요?</li>
+</ul>
+</div>
+</div>
+</details>
+</article>
+<article class="row" data-clinic="0612826855" data-dong="상동" itemscope itemtype="https://schema.org/MedicalClinic">
+<div class="clinic-info">
+<h2 itemprop="name">차피부과의원</h2>
+<p itemprop="address">목포시 백년대로 327, 3층 (상동)</p>
+<div class="contacts">
+<a itemprop="telephone" href="tel:061-282-6855" aria-label="차피부과의원에 전화 061-282-6855">061-282-6855</a>
+<a class="out " href="https://www.google.com/maps/search/?api=1&query=%EC%B0%A8%ED%94%BC%EB%B6%80%EA%B3%BC%EC%9D%98%EC%9B%90%20%EB%AA%A9%ED%8F%AC%EC%8B%9C%20%EB%B0%B1%EB%85%84%EB%8C%80%EB%A1%9C%20327%2C%203%EC%B8%B5%20(%EC%83%81%EB%8F%99)" target="_blank" rel="noopener noreferrer">지도 보기<span class="sr"> (새 창)</span>
+</a>
+</div>
+</div>
+<div class="clinic-actions">
+<button data-select aria-pressed="false" aria-label="차피부과의원 비교 선택">비교 선택</button>
+<button data-save aria-pressed="false" aria-label="차피부과의원 찜하기">♡ 찜하기</button>
+</div>
+<details class="clinic-detail">
+<summary aria-label="차피부과의원 상세 정보와 전화 문의">상세 정보 · 전화로 확인할 내용</summary>
+<div class="clinic-profile">
+<div>
+<h3>방문 전 확인</h3>
+<p>탈모 진료 여부, 진료 시간과 비용은 아직 확인되지 않았어요. 예약 전에 차피부과의원에 문의하세요.</p>
+<a href="tel:061-282-6855">061-282-6855 전화하기</a>
+</div>
+<div>
+<h3>이렇게 물어보세요</h3>
+<ul>
+<li>탈모로 처음 방문하는데 예약이 필요한가요?</li>
+<li>진찰료 외에 검사비가 따로 있나요?</li>
+<li>약값은 약국에서 따로 내나요?</li>
+</ul>
+</div>
+</div>
+</details>
+</article>
+<article class="row" data-clinic="0612852000" data-dong="상동" itemscope itemtype="https://schema.org/MedicalClinic">
+<div class="clinic-info">
+<h2 itemprop="name">하당맑은피부과의원</h2>
+<p itemprop="address">목포시 백년대로 295, 3층 (상동)</p>
+<div class="contacts">
+<a itemprop="telephone" href="tel:061-285-2000" aria-label="하당맑은피부과의원에 전화 061-285-2000">061-285-2000</a>
+<a class="out " href="https://www.google.com/maps/search/?api=1&query=%ED%95%98%EB%8B%B9%EB%A7%91%EC%9D%80%ED%94%BC%EB%B6%80%EA%B3%BC%EC%9D%98%EC%9B%90%20%EB%AA%A9%ED%8F%AC%EC%8B%9C%20%EB%B0%B1%EB%85%84%EB%8C%80%EB%A1%9C%20295%2C%203%EC%B8%B5%20(%EC%83%81%EB%8F%99)" target="_blank" rel="noopener noreferrer">지도 보기<span class="sr"> (새 창)</span>
+</a>
+</div>
+</div>
+<div class="clinic-actions">
+<button data-select aria-pressed="false" aria-label="하당맑은피부과의원 비교 선택">비교 선택</button>
+<button data-save aria-pressed="false" aria-label="하당맑은피부과의원 찜하기">♡ 찜하기</button>
+</div>
+<details class="clinic-detail">
+<summary aria-label="하당맑은피부과의원 상세 정보와 전화 문의">상세 정보 · 전화로 확인할 내용</summary>
+<div class="clinic-profile">
+<div>
+<h3>방문 전 확인</h3>
+<p>탈모 진료 여부, 진료 시간과 비용은 아직 확인되지 않았어요. 예약 전에 하당맑은피부과의원에 문의하세요.</p>
+<a href="tel:061-285-2000">061-285-2000 전화하기</a>
+</div>
+<div>
+<h3>이렇게 물어보세요</h3>
+<ul>
+<li>탈모로 처음 방문하는데 예약이 필요한가요?</li>
+<li>진찰료 외에 검사비가 따로 있나요?</li>
+<li>약값은 약국에서 따로 내나요?</li>
+</ul>
+</div>
+</div>
+</details>
+</article>
+<article class="row" data-clinic="0612432074" data-dong="대안동" itemscope itemtype="https://schema.org/MedicalClinic">
+<div class="clinic-info">
+<h2 itemprop="name">하얀피부과의원</h2>
+<p itemprop="address">목포시 호남로64번길 27, 2층 (대안동)</p>
+<div class="contacts">
+<a itemprop="telephone" href="tel:061-243-2074" aria-label="하얀피부과의원에 전화 061-243-2074">061-243-2074</a>
+<a class="out " href="https://www.google.com/maps/search/?api=1&query=%ED%95%98%EC%96%80%ED%94%BC%EB%B6%80%EA%B3%BC%EC%9D%98%EC%9B%90%20%EB%AA%A9%ED%8F%AC%EC%8B%9C%20%ED%98%B8%EB%82%A8%EB%A1%9C64%EB%B2%88%EA%B8%B8%2027%2C%202%EC%B8%B5%20(%EB%8C%80%EC%95%88%EB%8F%99)" target="_blank" rel="noopener noreferrer">지도 보기<span class="sr"> (새 창)</span>
+</a>
+</div>
+</div>
+<div class="clinic-actions">
+<button data-select aria-pressed="false" aria-label="하얀피부과의원 비교 선택">비교 선택</button>
+<button data-save aria-pressed="false" aria-label="하얀피부과의원 찜하기">♡ 찜하기</button>
+</div>
+<details class="clinic-detail">
+<summary aria-label="하얀피부과의원 상세 정보와 전화 문의">상세 정보 · 전화로 확인할 내용</summary>
+<div class="clinic-profile">
+<div>
+<h3>방문 전 확인</h3>
+<p>탈모 진료 여부, 진료 시간과 비용은 아직 확인되지 않았어요. 예약 전에 하얀피부과의원에 문의하세요.</p>
+<a href="tel:061-243-2074">061-243-2074 전화하기</a>
+</div>
+<div>
+<h3>이렇게 물어보세요</h3>
+<ul>
+<li>탈모로 처음 방문하는데 예약이 필요한가요?</li>
+<li>진찰료 외에 검사비가 따로 있나요?</li>
+<li>약값은 약국에서 따로 내나요?</li>
+</ul>
+</div>
+</div>
+</details>
+</article>
+<div hidden data-no-hits class="note">
+<p>
+</p>
+<div class="actions">
+<button data-again>전체 병원 보기</button>
+<a href="hospitals.html#nationwide">다른 지역 검색</a>
+</div>
+</div>
+</div>
+</div>
+<h2 id="nationwide">전국 지도 검색</h2>
+<p>아래 지역을 선택하면 검색어가 입력돼요. 지도에서 검색을 눌러야 외부로 연결돼요.</p>
+<div class="districts map-presets" role="group" aria-label="다른 지역 빠른 입력">
+<button data-region="광주광역시">광주광역시</button>
+<button data-region="전남 무안군">전남 무안군</button>
+<button data-region="전남 순천시">전남 순천시</button>
+<button data-region="서울특별시">서울특별시</button>
+<button data-region="부산광역시">부산광역시</button>
+</div>
+<form class="place" action="https://www.google.com/maps/search/" target="_blank" rel="noopener noreferrer" method="get">
+<label for="area">지역과 진료 과목</label>
+<input type="hidden" name="api" value="1">
+<div>
+<input id="area" name="query" type="search" placeholder="예) 목포 피부과" required maxlength="60" pattern=".*\S.*" autocomplete="off" aria-describedby="map-note">
+<button class="primary">지도에서 검색</button>
+</div>
+<p id="map-note">검색어는 구글 지도로 전달됩니다. 지역명과 진료 과목만 입력해 주세요.</p>
+</form>
+<div class="actions">
+<a class="out " href="https://www.google.com/maps/search/탈모+피부과" target="_blank" rel="noopener noreferrer">구글 지도에서 주변 검색<span class="sr"> (새 창)</span>
+</a>
+<a href="price.html">진료비 확인</a>
+</div>
+<div class="row">
+<div>
+<h2>방문 전 확인 사항</h2>
+<p>예약이 필요한지, 초진 비용과 별도 검사비는 얼마인지 물어보세요.</p>
+</div>
+<button class="check" data-check>상담 준비하기</button>
+</div>
+<div class="row">
+<div>
+<h2>병원 순위</h2>
+<p>검토를 마친 영수증 후기가 쌓이면 집계 기준과 함께 공개할 예정입니다.</p>
+</div>
+<a href="ranking.html">집계 현황</a>
+</div>
+</main>
 <footer>
-  <div class="footer-grid">
-    <div class="footer-brand">
-      <span class="logo">헤어<span style="color:var(--accent-soft)">트루스</span></span>
-      <p>영수증 인증 기반 탈모 병원 정보 플랫폼.<br>광고 없는 투명한 탈모 정보를 제공합니다.</p>
-      <div class="disclaimer">⚠️ 본 사이트의 정보는 의학적 조언을 대체하지 않습니다.</div>
-    </div>
-    <div class="footer-col">
-      <h4>서비스</h4>
-      <a href="hospitals.html">병원 찾기</a>
-      <a href="ranking.html">병원 랭킹</a>
-    </div>
-    <div class="footer-col">
-      <h4>정보</h4>
-      <a href="guide.html">탈모 치료 가이드</a>
-    </div>
-    <div class="footer-col">
-      <h4>채널</h4>
-      <a href="https://open.kakao.com/o/gSX50zki" target="_blank">카카오 오픈채팅</a>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <span>© 2026 헤어트루스. All rights reserved.</span>
-  </div>
+<div class="wrap">
+<div class="bottom">
+<a class="logo" href="index.html" aria-label="헤어트루스 홈">헤어<span>트루스</span>
+</a>
+<nav aria-label="관련 링크">
+<a href="terms.html">이용약관(초안)</a>
+<a href="privacy.html">개인정보 처리방침(초안)</a>
+<a class="out " href="https://blog.naver.com/hair_truth" target="_blank" rel="noopener noreferrer">블로그<span class="sr"> (새 창)</span>
+</a>
+<a class="out " href="https://open.kakao.com/o/gSX50zki" target="_blank" rel="noopener noreferrer">오픈채팅<span class="sr"> (새 창)</span>
+</a>
+<a class="out " href="https://docs.google.com/forms/d/e/1FAIpQLSfzLDILyNgFxTaTLzO3Gt4l86FhPUPzcrwuTO4UfRlKgAgMlQ/viewform" target="_blank" rel="noopener noreferrer">베타 설문<span class="sr"> (새 창)</span>
+</a>
+</nav>
+</div>
+<p>헤어트루스는 일반 정보를 제공합니다. 진단과 치료 결정은 의료진과 상담하세요.</p>
+<p>오픈채팅과 설문에 영수증 사진이나 진료기록을 올리지 마세요.</p>
+<details class="diagnostics">
+<summary>이 탭의 이용 횟수 확인</summary>
+<p>직접 켜면 페이지 열기와 기능별 이용 횟수만 이 탭에 남아요. 검색어, 병원명, 금액은 기록하지 않고 외부로 전송하지 않아요. 끄거나 탭을 닫으면 지워져요.</p>
+<button data-count-toggle aria-pressed="false">횟수 기록 시작</button>
+<p data-count-status role="status">
+</p>
+<ul data-count-list hidden>
+</ul>
+</details>
+</div>
 </footer>
-
-<script>
-var HOSP_DATA = [
-  {name:'맥스웰피부과 강남', addr:'서울 강남구 강남대로 476', region:'서울', type:'clinic', spec:'탈모치료 전문 20년', tel:'02-512-1110'},
-  {name:'모아이의원', addr:'서울 강남구 테헤란로 151', region:'서울', type:'clinic', spec:'모발이식·두피문신 전문', tel:'02-501-7575'},
-  {name:'모나라피부과', addr:'서울 강남구 압구정로 46길 47', region:'서울', type:'hair', spec:'모발이식 전문', tel:'02-8282-8282'},
-  {name:'모제림성형외과', addr:'서울 강남구 논현로 842', region:'서울', type:'hair', spec:'모발이식 전문', tel:'1600-5827'},
-  {name:'포헤어의원 압구정', addr:'서울 강남구 압구정로 50길 32', region:'서울', type:'hair', spec:'비절개 모발이식', tel:'02-546-3333'},
-  {name:'DA클리닉 강남', addr:'서울 강남구 역삼로 175', region:'서울', type:'hair', spec:'모발이식 전문', tel:'02-555-9007'},
-  {name:'맥스웰피부과 홍대', addr:'서울 마포구 양화로 161', region:'서울', type:'clinic', spec:'탈모치료 전문', tel:'02-334-8110'},
-  {name:'모리한의원 홍대', addr:'서울 마포구 와우산로 21', region:'서울', type:'oriental', spec:'한방 탈모 전문', tel:'02-322-3900'},
-  {name:'경희탈모한의원 강남', addr:'서울 서초구 강남대로 479', region:'서울', type:'oriental', spec:'한방 탈모 전문', tel:'02-595-0075'},
-  {name:'분당 탈모피부과', addr:'경기 성남시 분당구 황새울로 360', region:'경기', type:'clinic', spec:'탈모·두피', tel:'031-715-5757'},
-  {name:'수원 모발이식센터', addr:'경기 수원시 팔달구 인계로 178', region:'경기', type:'hair', spec:'모발이식', tel:'031-222-7575'},
-  {name:'인천 탈모클리닉', addr:'인천 남동구 인주대로 570', region:'인천', type:'clinic', spec:'탈모 전문', tel:'032-466-5500'},
-  {name:'맥스웰피부과 부산', addr:'부산 부산진구 서면로 68', region:'부산', type:'clinic', spec:'탈모치료 전문 20년', tel:'051-806-8110'},
-  {name:'부산 모발이식센터', addr:'부산 해운대구 센텀서로 30', region:'부산', type:'hair', spec:'모발이식 전문', tel:'051-746-7575'},
-  {name:'대구 탈모피부과', addr:'대구 중구 동성로 2길 21', region:'대구', type:'clinic', spec:'탈모 전문', tel:'053-422-5500'},
-  {name:'광주 탈모클리닉', addr:'광주 서구 상무대로 980', region:'광주', type:'clinic', spec:'탈모·두피', tel:'062-374-5757'},
-  {name:'대전 모발이식센터', addr:'대전 서구 둔산로 100', region:'대전', type:'hair', spec:'모발이식', tel:'042-484-5500'},
-  {name:'목포 탈모피부과', addr:'전남 목포시 영산로 61', region:'전남', type:'clinic', spec:'탈모·두피', tel:'061-285-5500'},
-  {name:'제주 탈모클리닉', addr:'제주 제주시 연동 281-1', region:'제주', type:'clinic', spec:'탈모·두피', tel:'064-745-5500'}
-];
-
-// 주소·전화번호·진료 여부를 직접 확인한 기관만 공개한다.
-// 다시 공개하려면 HOSP_DATA의 해당 항목에 아래 세 가지를 모두 적는다. 하나라도 없으면 공개되지 않는다.
-//   verified:true, source:'확인한 출처(공식 누리집 주소 또는 "전화 확인")', checkedAt:'YYYY-MM-DD'(확인한 날짜)
-// verified만 바꾼다고 확인이 끝난 것이 아니다. 실제로 확인한 뒤에 출처와 날짜를 함께 기록한다.
-function isVerifiedRecord(h) {
-  return h.verified === true
-    && typeof h.source === 'string' && h.source.trim() !== ''
-    && /^\d{4}-\d{2}-\d{2}$/.test(h.checkedAt || '');
-}
-var VERIFIED_HOSP = HOSP_DATA.filter(isVerifiedRecord);
-var typeLabel = { hair:'모발이식', clinic:'피부과·클리닉', oriental:'한의원' };
-var currentFilter = { region:'', type:'', keyword:'', favOnly: false };
-var FAV_KEY = 'hairtruth_favorites';
-
-function getFavs() {
-  try { return JSON.parse(localStorage.getItem(FAV_KEY) || '[]'); } catch(e) { return []; }
-}
-
-function toggleFav(name) {
-  var favs = getFavs();
-  var idx = favs.indexOf(name);
-  if (idx > -1) { favs.splice(idx, 1); }
-  else { favs.push(name); }
-  localStorage.setItem(FAV_KEY, JSON.stringify(favs));
-  renderHospitals();
-}
-
-function renderHospitals() {
-  var grid = document.getElementById('instGrid');
-  var empty = document.getElementById('emptyState');
-  var statCount = document.getElementById('statHospitals');
-  if (!grid) return;
-
-  var kw = currentFilter.keyword.toLowerCase();
-  var favs = getFavs();
-  var filtered = VERIFIED_HOSP.filter(function(h) {
-    var matchRegion = !currentFilter.region || h.region === currentFilter.region;
-    var matchType   = !currentFilter.type   || h.type   === currentFilter.type;
-    var matchKw     = !kw || h.name.toLowerCase().includes(kw)
-                          || h.addr.toLowerCase().includes(kw)
-                          || h.spec.toLowerCase().includes(kw);
-    var matchFav    = !currentFilter.favOnly || favs.includes(h.name);
-    return matchRegion && matchType && matchKw && matchFav;
-  });
-
-  if (statCount) statCount.innerHTML = filtered.length + '<span class="sd-unit">곳</span>';
-
-  if (filtered.length === 0) {
-    grid.innerHTML = '';
-    if (empty) empty.style.display = 'block';
-    return;
-  }
-  if (empty) empty.style.display = 'none';
-
-  grid.innerHTML = filtered.map(function(h) {
-    var typeTag = typeLabel[h.type] || h.type;
-    var tagColor = h.type === 'hair' ? 'var(--accent)' : h.type === 'oriental' ? 'var(--verified)' : 'var(--teal)';
-    var faved = favs.includes(h.name);
-
-    return '<div style="background:var(--white);border:1px solid '+(faved?'var(--accent)':'var(--line)')+';border-radius:14px;padding:20px;position:relative;">'
-      + '<button onclick="toggleFav(\''+h.name.replace(/'/g,"\\'")+'\')" title="즐겨찾기" style="position:absolute;top:14px;right:14px;background:none;border:none;cursor:pointer;font-size:1.3rem;">'
-      + (faved ? '<span style="color:var(--accent);">♥</span>' : '<span style="color:#ccc;">♡</span>')
-      + '</button>'
-      + '<div style="margin-bottom:12px;">'
-      + '<span style="background:'+tagColor+';color:white;padding:3px 10px;border-radius:10px;font-size:0.72rem;font-weight:700;">'+typeTag+'</span>'
-      + '</div>'
-      + '<h3 style="font-size:1.05rem;font-weight:700;margin-bottom:6px;">'+h.name+'</h3>'
-      + '<p style="font-size:0.82rem;color:var(--mid);margin-bottom:8px;">📍 '+h.addr+'</p>'
-      + '<p style="font-size:0.8rem;color:#666;background:var(--warm);padding:6px 10px;border-radius:6px;margin-bottom:10px;">'+h.spec+'</p>'
-      + '<a href="tel:'+h.tel+'" style="font-size:0.82rem;color:var(--teal);text-decoration:none;font-weight:600;">📞 '+h.tel+'</a>'
-      + '</div>';
-  }).join('');
-}
-
-function selectSido(btn, sido) {
-  document.querySelectorAll('#fp-sido-row .fp-chip').forEach(function(b){ b.classList.remove('on'); });
-  btn.classList.add('on');
-  var regionMap = {
-    '전체':'', '서울특별시':'서울', '경기도':'경기', '인천광역시':'인천',
-    '부산광역시':'부산', '대구광역시':'대구', '대전광역시':'대전',
-    '광주광역시':'광주', '전라남도':'전남', '경상북도':'경북',
-    '제주특별자치도':'제주'
-  };
-  currentFilter.region = regionMap[sido] || '';
-  renderHospitals();
-}
-
-function filterType(btn, type) {
-  document.querySelectorAll('.filter-bar .filter-chip').forEach(function(b){
-    if(b.id !== 'favFilterBtn') b.classList.remove('active');
-  });
-  if(btn) btn.classList.add('active');
-  currentFilter.type = type;
-  renderHospitals();
-}
-
-function toggleFavFilter(btn) {
-  currentFilter.favOnly = !currentFilter.favOnly;
-  if (currentFilter.favOnly) {
-    btn.style.background = 'var(--accent)';
-    btn.style.color = 'white';
-    btn.style.borderColor = 'var(--accent)';
-    btn.innerHTML = '<span>♥</span> 즐겨찾기만';
-  } else {
-    btn.style.background = '';
-    btn.style.color = '';
-    btn.style.borderColor = '';
-    btn.innerHTML = '<span>♡</span> 즐겨찾기만';
-  }
-  renderHospitals();
-}
-
-function searchHospitals() {
-  var val = document.getElementById('searchInput').value;
-  currentFilter.keyword = val;
-  renderHospitals();
-}
-
-function fpResetAll() {
-  currentFilter = { region:'', type:'', keyword:'', favOnly: false };
-  document.getElementById('searchInput').value = '';
-  document.querySelectorAll('.fp-chip').forEach(function(c){ c.classList.remove('on'); });
-  var firstSido = document.querySelector('#fp-sido-row .fp-chip');
-  if(firstSido) firstSido.classList.add('on');
-  renderHospitals();
-}
-
-document.addEventListener('DOMContentLoaded', function() {
-  // 확인된 기관이 없으면 처음 화면(안내)을 그대로 둔다.
-  if (VERIFIED_HOSP.length === 0) return;
-  ['#search', '.filter-bar', '.stat-dashboard'].forEach(function(selector) {
-    var el = document.querySelector(selector);
-    if (el) el.style.display = '';
-  });
-  var pending = document.getElementById('pendingNotice');
-  if (pending) pending.style.display = 'none';
-  var query = new URLSearchParams(window.location.search).get('q') || '';
-  var searchInput = document.getElementById('searchInput');
-  if (query && searchInput) {
-    currentFilter.keyword = query;
-    searchInput.value = query;
-  }
-  renderHospitals();
-});
-</script>
-<script src="shared.js"></script>
+<dialog aria-labelledby="dialogTitle">
+<div class="bar">
+<h2 id="dialogTitle">상담 준비하기</h2>
+<button data-close aria-label="상담 준비 닫기">닫기</button>
+</div>
+<p>병원에 가져갈 질문을 정리해요. 답변은 이 창을 닫으면 사라집니다.</p>
+<div id="steps" aria-live="polite">
+</div>
+</dialog>
 </body>
 </html>
