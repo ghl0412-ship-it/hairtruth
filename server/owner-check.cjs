@@ -40,6 +40,16 @@ function showExamples(renderComparison){
   if(matchMedia('(max-width:900px)').matches)panel.querySelector('.cp-result').scrollIntoView({block:'start'});
 }
 
+// 같은 메일 확인이나 본인 인증을 기술 항목마다 반복해서 부탁하지 않는다.
+// 이 목록을 열거나 연습을 해도 서버 설정과 실제 확인 상태는 변하지 않는다.
+function ownerSteps(missing){
+  const pending=pattern=>missing.some(label=>pattern.test(label));
+  const steps=[];
+  if(pending(/실물 자료/))steps.push(['지금 준비','두 사람이 봐도 되는 사본에서 개인 정보·결제 번호·바코드·QR·병명·약 이름을 완전히 지우세요. 두 사람이 종류·결제일·실납부액을 따로 읽어요. 원본은 보내지 마세요.']);
+  if(pending(/본인 확인|긴급 중단|시행일·담당자/))steps.push(['연결 후','관리자 인증은 본인 기기에서 하고, 문의 메일과 장애 알림이 실제로 오는지 확인하세요. 인증번호는 공유하지 마세요.']);
+  if(pending(/최종 약관|의료광고|시행일·담당자/))steps.push(['공개 직전','검토가 끝난 약관과 후기 공개 범위를 확인하고 시작일을 정하세요. 실제 공개는 별도 승인 후 진행해요.']);
+  return steps;
+}
 // 미확인 항목의 정확한 이름은 실제 준비 검사에서 받는다. 설명은 쉬운 말로 덧붙인다.
 function explain(label){
   const steps=[
@@ -78,7 +88,7 @@ async function addGuide(test){
     return true;
   });
   // 뒤로 가기와 새로고침으로 되돌아와도 같은 안내와 버튼을 쓸 수 있게 한다.
-  await page.addInitScript(({start,checks})=>{
+  await page.addInitScript(({start,checks,steps})=>{
     if(window!==top)return;
     addEventListener('DOMContentLoaded',()=>{
       if(location.href!==start){
@@ -93,6 +103,14 @@ async function addGuide(test){
       }
       const list=document.getElementById('checks');
       document.getElementById('count').textContent='· 미확인 '+checks.length+'개';
+      // 설명만 보여 준다. 실물 자료나 인증번호를 이 화면으로 받지 않는다.
+      document.getElementById('ownerCount').textContent='· '+steps.length+'가지';
+      for(const [when,task] of steps){
+        const line=document.createElement('p'),time=document.createElement('strong');
+        time.textContent=when+'  ';
+        line.append(time,task);
+        document.getElementById('ownerSteps').append(line);
+      }
       for(const [label,tip] of checks){
         const title=document.createElement('dt'),description=document.createElement('dd');
         title.textContent=label;
@@ -110,13 +128,14 @@ async function addGuide(test){
         });
       }
     },{once:true});
-  },{start,checks:missing.map(label=>[label,explain(label)])});
+  },{start,checks:missing.map(label=>[label,explain(label)]),steps:ownerSteps(missing)});
   // 이 탭의 비교 예시에만 회원 화면과 같은 함수를 연결한다. 외부 스크립트와 통신 차단은 계속 유지한다.
   await page.addInitScript({content:`if(window===top&&location.href===${JSON.stringify(compare)}){
     addEventListener('DOMContentLoaded',()=>{(${showExamples})(${renderComparison})},{once:true});
   }`});
   await page.goto(start);
-  await page.waitForSelector('#count:not(:empty)');
+  // 전체 항목 수는 접혀 있다. 처음부터 보이는 운영자 항목 수로 준비 여부를 판단한다.
+  await page.waitForSelector('#ownerCount:not(:empty)');
   await page.bringToFront();
   // 창을 만든 것만으로 준비 완료라고 하지 않는다. 안내 탭에 비교 버튼이 보이는지도 확인한다.
   await page.waitForFunction(()=>document.visibilityState==='visible'&&
@@ -131,7 +150,14 @@ async function main(){
     const {page,missing}=await addGuide(test);
     if(checking){
       // 실제 연락처와 비밀번호는 출력하지 않고 화면 배치, 문서 종류, 탭 이동만 확인한다.
-      await page.click('summary');
+      await page.click('details:has(> #ownerSteps)>summary');
+      assert.deepEqual(await page.locator('#ownerSteps strong').allTextContents().then(rows=>rows.map(v=>v.trim())),ownerSteps(missing).map(([label])=>label));
+      // 기술 확인만 남은 경우와 여러 항목이 같은 본인 확인을 요구하는 경우를 검사한다.
+      assert.deepEqual(ownerSteps(['독립된 기록 보관 및 실제 복원·재삭제 검증']),[]);
+      assert.equal(ownerSteps(['본인 확인','긴급 중단']).length,1);
+      assert.equal(ownerSteps(['실물 자료','최종 약관','본인 확인']).length,3);
+      await page.click('details:has(> #checks)>summary');
+      assert.equal(await page.innerText('#count'),'· 미확인 '+missing.length+'개');
       assert.deepEqual(await page.locator('dt').allTextContents(),missing);
       // 예시에서 나가는 요청은 현재 탭의 페이지 이동 한 건뿐이어야 한다.
       const traffic=[];
@@ -162,7 +188,7 @@ async function main(){
         assert.deepEqual(traffic,[['GET',compare]]);
         assert.equal(page.context().pages().length,tabs);
         await page.click('main a:first-child');
-        await page.waitForSelector('#count:not(:empty)');
+        await page.waitForSelector('#ownerCount:not(:empty)');
         assert.equal(page.url(),start);
       }
       console.log('PASS 가입 없이 두 병원 비교, 병원 교체, 같은 탭 복귀, 외부 요청·신고·사진 없음');
@@ -171,7 +197,7 @@ async function main(){
         await page.waitForSelector('main[data-notice]');
         assert.ok(page.url().endsWith('/owner/'+name+'.html'));
         await page.click('main a:first-child');
-        await page.waitForSelector('#count:not(:empty)');
+        await page.waitForSelector('#ownerCount:not(:empty)');
       }
       await page.reload();
       for(const [i,target] of [test.member,test.staff,test.member].entries()){

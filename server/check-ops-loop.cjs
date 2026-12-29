@@ -129,7 +129,7 @@ function checkBoundaries(id,evaluateHealth){
   for(const invalid of samples.slice(2))assert.deepEqual(evaluateHealth(invalid),{status:'critical',reasons:['invalid']});
   console.log('PASS 5분 1초 정리 지연과 만료 2시간 경계, 미래·누락된 정리 시각은 긴급 처리');
 }
-async function monitorLoop(evaluateHealth){
+async function monitorLoop(evaluateHealth,intake){
   phase='대기·정리 지연·복구';
   await expect('healthy',[],'quiet');
   const id=addPending();
@@ -153,6 +153,12 @@ async function monitorLoop(evaluateHealth){
   assert.deepEqual(call(writer,'photo',{id}),{error:'missing'});
   assert.match(alerts[1],/긴급.*보관 기한.*정리 작업/);
 
+  // 긴급 알림을 받고 운영자가 새 접수만 막은 상황이다. 회원 서버와 감시기는 같은 연습 설정을 읽는다.
+  intake.settings.HT_INTAKE='paused';
+  const beforePause=intake.count();
+  assert.equal((await intake.request('upload',503)).code,'intake_paused');
+  assert.equal(intake.count(),beforePause);
+
   // 운영용 정리 함수를 직접 실행하면 만료된 사진만 지워지고 복구 알림을 한 번만 보내야 한다.
   db.exec('select ht_care_ops.cleanup();');
   const recovered=await expect('healthy',[],'sent');
@@ -163,6 +169,16 @@ async function monitorLoop(evaluateHealth){
   await expect('healthy',[],'quiet');
   assert.equal(alerts.length,3);
   console.log('PASS 대기 20건·임박 1건 주의, 7분 정리 지연 긴급, 만료 전송 차단·정리 후 19건 유지와 복구 통지');
+  // 복구 통지는 점검 결과다. 담당자가 재개하기 전까지는 서버가 사진을 받거나 검수를 처리하면 안 된다.
+  assert.equal(intake.settings.HT_INTAKE,'paused');
+  for(const action of ['signup','upload','feedback','decide']){
+    assert.equal((await intake.request(action,503)).code,'intake_paused');
+  }
+  assert.equal(intake.count(),beforePause);
+  const own=await intake.request('status',200);
+  assert.equal(own.items.find(row=>row.id===id).state,'expired');
+  assert.equal(own.items.filter(row=>row.state==='pending').length,9);
+  console.log('PASS 긴급 중단 후 복구 알림이 와도 접수는 닫힌 채 유지, 본인 만료 1건과 대기 9건 조회 가능');
 }
 
 // 관리자 지정은 소유자만 수행한다. 할당된 계정이 직접 앱으로 번호를 확인해야 열람할 수 있다.
@@ -215,9 +231,8 @@ async function reviewLoop(){
   console.log('PASS 검수자 교체·등록 회수, 기존 검수표 거부, 후임 검수 및 계정별 접근 이력·권한 거절 경보');
 }
 
-// 운영용 접수 중단 스위치를 임시 회원 서버에서만 바꾼다. 운영자가 직접 열어야 새 검수를 요청할 수 있다.
-async function intakeLoop(){
-  phase='접수 중단과 수동 재개';
+// 장애가 발생하기 전부터 수동으로 다시 열 때까지 같은 임시 서버를 써서 중단 상태를 이어서 확인한다.
+async function makeIntake(){
   const {hosted}=await import('./hosted-member.mjs');
   const settings={...env,HT_SCOPE_KEY:scopeKey,SB_REGION:'ap-northeast-2',HT_TRUSTED_IP_HEADER:'x-verified-ip'};
   let calls=0;
@@ -236,20 +251,26 @@ async function intakeLoop(){
     assert.equal(response.status,status);
     return response.json();
   }
+  return {settings,request,count:()=>calls};
+}
+
+// 실제 운영자 설정은 건드리지 않는다. 임시 설정이 바뀔 때마다 회원이 할 수 있는 일을 확인한다.
+async function intakeLoop({settings,request,count}){
+  phase='접수 중단과 수동 재개';
   // 미설정과 오타도 중단으로 처리한다. 본인 내역 조회와 검수 취소는 그대로 가능하다.
   const pending=(await request('status',200)).items.find(item=>item.state==='pending');
   assert.ok(pending);
   const id=pending.id;
   await request('revise',200,{id});
   const submit={id,clinic:1,choice:1,share:true,priceConsent:true,visibility:'private'};
-  const before=calls;
+  const before=count();
   for(const mode of [undefined,'OPEN','paused']){
     settings.HT_INTAKE=mode;
     for(const action of ['signup','upload','feedback','decide']){
       assert.equal((await request(action,503,action==='feedback'?submit:{})).code,'intake_paused');
     }
   }
-  assert.equal(calls,before);
+  assert.equal(count(),before);
   assert.equal((await request('status',200)).items.find(row=>row.id===id).state,'private');
   // 운영자가 직접 열었을 때만 동일한 요청이 등록된다. 재중단해도 본인 삭제는 허용한다.
   settings.HT_INTAKE='open';
@@ -264,11 +285,12 @@ async function intakeLoop(){
 async function run(){
   // 감시기는 비동기 모듈이다. 실제 환경변수 대신 이 파일 안의 가상 설정만 건넨다.
   const {createMonitor,evaluateHealth}=await import('./monitor.mjs');
-  check=createMonitor({env,transport:localRequest,now:()=>0});
+  const intake=await makeIntake();
+  check=createMonitor({env:intake.settings,transport:localRequest,now:()=>0});
   setup();
-  await monitorLoop(evaluateHealth);
+  await monitorLoop(evaluateHealth,intake);
   await reviewLoop();
-  await intakeLoop();
+  await intakeLoop(intake);
   assert.equal(unexpected,0);
   console.log('PASS 가상 수신처에만 알림 4건, 외부 요청 없음');
 }

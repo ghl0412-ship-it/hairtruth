@@ -92,6 +92,9 @@ async function check(){
     assert.equal(await member.inputValue('#items .correctClinic'),'1');
     assert.equal(requests,0);
     const scope='#items .scopeDetails';
+    // 세부 안내를 펼치지 않아도 공개하지 않을 선택이 있음을 첫 화면에서 알려야 한다.
+    assert.ok(await member.isVisible('#items .reviewNext'));
+    assert.match(await member.innerText('#items .reviewNext'),/동의하지 않으면 비공개/);
     assert.match(await member.innerText('#items .reviewAudience'),/승인 후 회원/);
     await member.click(scope+' summary');
     assert.match(await member.innerText(scope),/직접 쓴 후기/);

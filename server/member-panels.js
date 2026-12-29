@@ -148,7 +148,8 @@ memberPanels=(()=>{
     // 작성하던 화면과 동의 사이에서 정정한 병원명과 다음 행동을 다시 확인할 수 있다.
     const correction=node('strong','','clinicCorrection');
     const next=permission.querySelector(':scope > small');
-    const prompt=text?'공개하려면 두 항목에 동의해 주세요.':next.textContent;
+    // 공개하지 않아도 본인 접수 내역은 남는다는 점을 동의 전에 알려 준다.
+    const prompt=text?'둘 다 동의해야 검수를 요청할 수 있어요. 동의하지 않으면 비공개로 남아요.':next.textContent;
     next.textContent=prompt;
     next.classList.add('reviewNext');
     next.setAttribute('role','status');

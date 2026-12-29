@@ -86,6 +86,15 @@ async function test(){
   assert.match(final[0],/치료 효과를 단정하는 글은 반려/);
   assert.match(final[1],/표시되는 동안만 병원별 비용·안내 경험 비교/);
   assert.match(final[1],/신고로 게시가 중단되면 결제 월·구분·금액도 지웁니다/);
+  // 확인되지 않은 업체나 보관 방법이 적힌 문서는 날짜가 있어도 최종본으로 쓰지 않는다.
+  for(const [key,value] of [['processingPartners','회원 화면 제공 업체 미확정'],['transfers','국외 처리 경로 미확인'],['backupPolicy','삭제 절차 확인 중']]){
+    const pending={...fixture,[key]:value};
+    assert.ok(documents(pending).every(body=>body.includes('비공개 검토안')));
+    assert.ok(reviewForm(pending).length>0);
+  }
+  const draftPrivacy=documents({...fixture,processingPartners:null})[1];
+  assert.match(draftPrivacy,/회원 화면 제공 업체/);
+  assert.match(draftPrivacy,/문의 메일의 보관 기간과 휴지통/);
   for(const visibility of ['individual','grouped','private']){
     const [terms,privacy]=documents({...fixture,visibility});
     assert.match(privacy,/병원과 검수 결과, 승인된 결제 월·구분·금액은 내역 삭제 또는 탈퇴까지/);

@@ -3,6 +3,7 @@
 const assert=require('node:assert/strict');
 const {openLab}=require('./receipt-lab.cjs');
 const {sample}=require('./care-samples.mjs');
+const {render,cases}=require('./check-care-print.cjs');
 const {sharp}=require('./app.cjs');
 const answers=[
   ['clinic','2026-01-15','10000'],['pharmacy','2026-02-28','24500']
@@ -122,6 +123,26 @@ async function test(){
     assert.equal(sums.reduce((a,b)=>a+b,0),18);
     assert.equal(sums[1],0);
     assert.ok(result[0]>0);
+    // 앞에서는 자료 구분을 고른 뒤 제외 동작만 시험했다. 이번에는 가상 인쇄물로 실제 판독 경로를 확인한다.
+    // 두 사람이 똑같이 잘못 적어도 진료일·조제일을 결제일의 정답으로 세면 안 된다.
+    await page.click('#wipe');
+    await page.selectOption('#collection','redacted');
+    for(const day of ['수납일','조제일','진료일']){
+      const item=cases.find(row=>row.day===day);
+      const {image}=await render(item,'print');
+      const file={name:'synthetic-date.png',mimeType:'image/png',buffer:image};
+      const sameAnswer=[item.kind,item.date.replaceAll('.','-'),item.value.replace(/\D/g,'')];
+      await send(file,sameAnswer);
+      await send(file,sameAnswer);
+      // 수납일은 하나만 읽고, 다른 두 날짜는 판독 보류로 남겨 두어야 한다.
+      assert.match(await page.textContent('#status'),day==='수납일'?/결제일 일치/:/결제일 보류/);
+    }
+    assert.deepEqual((await counts('#stats')).slice(3,6),[1,0,2]);
+    // 설정만 바꾼 합성 시험 기록은 실물 검증 점수에 넣지 않고 곧바로 비운다.
+    await page.click('#wipe');
+    assert.ok(!await page.isVisible('#report'));
+    assert.equal(await page.inputValue('#collection'),'practice');
+    console.log('PASS 가상 인쇄물 3장으로 비식별 사본 설정 검사, 수납일 일치, 진료일·조제일 보류');
     assert.equal(attempted(),0);
     assert.deepEqual(problems,[]);
     console.log('PASS 1440px 가상 촬영 대조, 외부 요청·파일 내려받기·새 창 0건');
