@@ -106,9 +106,18 @@ let phase='PC 시험 서버 준비';
     await page.fill('#local-area','없는동');
     // 검색에 맞는 곳이 없을 때도 이전에 고른 한 곳은 비교 목록에 남아 있어야 한다.
     await page.locator('[data-no-hits]').waitFor({state:'visible'});
-    assert.match(await page.locator('[data-no-hits]').innerText(),/일치하는 병원이 없어요/);
+    // 현재 안내 문장 전체와 검색을 다시 시작할 두 경로를 확인한다.
+    assert.equal(await page.locator('[data-no-hits] p').innerText(),'조건에 맞는 병원이 없어요. 동네나 병원 이름을 바꿔 보세요.');
+    const nationwide=page.locator('[data-no-hits]').getByRole('link',{name:'다른 지역 검색',exact:true});
+    assert.equal(await nationwide.getAttribute('href'),'hospitals.html#nationwide');
     assert.match(await page.locator('#matches').innerText(),/검색 결과 0곳 · 비교 1\/2 · 선택 1곳 추가 표시/);
     assert.equal(await page.locator('[data-clinic]:visible h2').innerText(),name);
+    // 검색을 초기화해도 미리 비교할 병원은 사라지지 않아야 한다.
+    await page.locator('[data-no-hits]').getByRole('button',{name:'전체 병원 보기',exact:true}).click();
+    assert.equal(await page.inputValue('#local-area'),'');
+    assert.equal(await page.locator('#local-area:focus').count(),1);
+    assert.equal(await page.locator('[data-clinic]:visible').count(),6);
+    assert.equal(await page.locator('[data-clinic]:has([data-select][aria-pressed="true"]) h2').innerText(),name);
     await page.fill('#local-area','옥암동');
     await page.locator('[data-clinic]:visible button[data-select][aria-pressed=false]').first().click();
     await page.click('[data-pair]');

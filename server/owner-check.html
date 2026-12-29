@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>헤어트루스 · 배포 전 확인</title>
+<style>
+/* 연습 화면의 종이 색과 제목 글꼴을 따른다. 외부 글꼴과 그림은 요청하지 않는다. */
+:root{--ink:#1a1a1a;--cream:#f4efe6;--paper:#fffdf9;--teal:#246a6e;--accent:#bd4428;--line:#d8cdbd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.7 "Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+header{background:var(--ink);color:var(--paper)}
+.wrap,main{width:min(92%,1050px);margin:auto}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 0}
+strong,h1,h2{font-family:"Noto Serif KR","Batang",serif}
+header strong{font-size:21px;white-space:nowrap}
+em{color:#ff926c;font-style:normal}
+header span{font-size:14px;color:#e9ddc9;text-align:right}
+main{padding:32px 0}
+h1{font-size:clamp(26px,3vw,34px);line-height:1.4;margin:0 0 8px}
+p{margin:0;color:#52504b}
+ol{list-style:none;padding:0;border-top:2px solid var(--ink);margin:26px 0 18px}
+li{display:grid;grid-template-columns:32px 1fr 170px;align-items:center;gap:14px;padding:20px 0;border-bottom:1px solid var(--line)}
+li>span{align-self:start;color:var(--accent);font:600 16px/1.9 "DM Mono",monospace}
+h2{font-size:20px;margin:0 0 5px;line-height:1.5}
+li p{font-size:15px}
+button,summary{cursor:pointer;font:inherit;color:var(--teal);font-weight:600;min-height:46px}
+button{background:transparent;border:1px solid var(--teal);border-radius:6px;padding:10px 14px}
+li:first-child button{background:var(--accent);color:var(--paper);border-color:var(--accent)}
+button:hover,li:first-child button:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:4px}
+details{border-bottom:1px solid var(--line);padding-bottom:8px}
+summary{padding:10px 0}
+dl{margin:6px 0 17px;font-size:15px}
+dt{margin-top:12px;font-weight:600}
+dd{margin:0;color:#534b43}
+footer{display:flex;align-items:center;flex-wrap:wrap;gap:8px 22px;padding-top:12px;font-size:14px}
+a{color:var(--teal);padding:9px 0;text-underline-offset:4px}
+#problem{color:#9b331f}
+@media(max-width:760px){
+ main{padding-top:22px}
+ li{grid-template-columns:26px 1fr;gap:10px}
+ button{grid-column:2}
+ body{font-size:15px}
+ header span{font-size:13px}
+ h2{font-size:18px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap"><strong>헤어<em>트루스</em></strong><span>이 PC에서만 연습 중 · 실제 게시 안 됨</span></div></header>
+<main>
+  <h1>후기 한 건을 직접 등록해 보세요</h1>
+  <p>연습 계정과 가상 영수증만 사용하세요. 처음에는 검수 대기가 0건이에요.</p>
+  <!-- 버튼은 연습 탭으로 이동만 한다. 실제 계정이나 승인 상태는 바꾸지 않는다. -->
+  <ol>
+    <li><span>01</span><div><h2>회원가입부터 검수 요청까지</h2>
+      <p>회원가입 → 연습 계정 채우기 → 만 19세 이상을 선택하세요. 가입 후 가상 영수증을 불러와 병원을 고르고 후기를 써 보세요.</p>
+      <p><b>비공개로 접수</b>한 뒤 내역에서 후기와 비용 공개에 동의하고 <b>검수 요청</b>을 누르세요.</p>
+    </div><button data-go="member">회원 화면 열기 →</button></li>
+    <li><span>02</span><div><h2>영수증과 후기 대조</h2>
+      <p>검수 대기에서 새로고침을 누르고 사진을 여세요. 병원과 후기, <b>2026년 1월 · 10,000원</b>이 맞는지 확인하세요.</p>
+      <p>이 예시는 ‘진료·처방만’을 선택하고 세부 금액을 비워도 승인할 수 있어요.</p>
+    </div><button data-go="staff">검수자 화면 열기 →</button></li>
+    <li><span>03</span><div><h2>승인된 글을 확인하고 내리기</h2>
+      <p>내 접수 내역에서 새로고침 → <b>이 병원의 후기 보기</b>를 눌러 금액과 글을 확인하세요.</p>
+      <p>내역에서 공개를 철회하면 비교 화면에서도 글이 사라져야 해요.</p>
+    </div><button data-go="member">회원 탭으로 복귀 →</button></li>
+  </ol>
+  <p id="problem" role="alert"></p>
+  <!-- 남은 항목은 현재 준비 검사에서 가져온다. 이 화면에는 배포나 확인 완료 버튼이 없다. -->
+  <details><summary>배포 전 확인할 사항 <span id="count"></span></summary>
+    <p>아래 항목은 연습을 마쳐도 자동으로 완료되지 않아요.</p>
+    <dl id="checks"></dl>
+  </details>
+  <footer>
+    <a href="terms.html">이용약관 검토안</a><a href="privacy.html">개인정보 처리방침 검토안</a>
+    <p>연습 창 전체를 닫으면 연습용 계정과 사진이 삭제돼요.</p>
+  </footer>
+</main>
+</body>
+</html>

@@ -35,6 +35,8 @@ const checks=[
     .map(name=>['server/'+name+'.cjs']),
   // 연습 실행 파일과 같은 동작을 창 없이 검사한다. 별도로 보관하는 공개 비용표는 필요 없다.
   ['server/try-member.cjs','--check'],['server/preview-reviewer.cjs','--check'],
+  // 배포 전 안내에서 두 연습 탭으로 전환하고 실제 미확인 항목을 확인할 수 있어야 한다.
+  ['server/owner-check.cjs','--check'],
   // 예전 PC·인증서·임시 DB 화면도 공통 메뉴를 공유한다. 운영 서버 연결 옵션은 사용하지 않는다.
   ['server/browser-check.cjs'],['server/browser-check.cjs','--stage'],['server/browser-check.cjs','--pg']
 ];
